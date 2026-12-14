@@ -12,6 +12,19 @@
 
 ---
 
+<!-- quickstart:start -->
+## ⚡ 30 秒上手
+
+1. **让 Agent 自己装（推荐）**：把本仓库链接发给支持 `SKILL.md` 的 Agent（Claude Code / Codex / WorkBuddy 等），然后说：
+
+   > 帮我安装这个 Skill：https://github.com/xiaciyiding24/announcement-skill。阅读 SKILL.md 后，用 announcement-skill 帮我起草一份股东大会通知，并做一次合规审核。
+
+2. **或者手动加载**：`git clone https://github.com/xiaciyiding24/announcement-skill.git`，把仓库根目录（`SKILL.md` 所在处）放入你的 Agent Skills 目录。
+
+**环境**：Python · 默认无需 API Key · [English quick start ↓](#english) · [回到顶部 ↑](#top)
+<!-- quickstart:end -->
+
+---
 公告与合同生成管理（v1.5.1）。面向各类机构的公告、披露、公文、合同一体化生成与合规管理工具。
 
 ## 核心能力
