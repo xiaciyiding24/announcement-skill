@@ -164,8 +164,10 @@ class TestDistributionHygiene:
         """内容型二进制一律禁止。.pyc/__pycache__ 属跑测试的可再生缓存，
         由 build_skill_zip.py 在打包前清理，不在此列。"""
         content_binaries = BANNED_SUFFIXES - {".pyc", ".pyo"}
+        # README 的功能配图是唯一豁免的文档资产；其余内容二进制仍然禁止。
         hits = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
-                if p.is_file() and p.suffix.lower() in content_binaries]
+                if p.is_file() and p.suffix.lower() in content_binaries
+                and p.relative_to(ROOT).as_posix() != "assets/cover.png"]
         assert not hits, f"源目录存在平台禁止的内容文件：{hits}"
 
     def test_no_hook_state_dirs(self):
