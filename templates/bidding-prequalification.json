@@ -1,0 +1,118 @@
+{
+  "template_id": "bidding-prequalification",
+  "institution_type": "bidding",
+  "announcement_type": "prequalification",
+  "name_cn": "资格预审公告",
+  "name_en": "Prequalification Announcement",
+  "description": "工程/货物/服务招标资格预审公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《招标投标法》《招标投标法实施条例》《标准施工招标资格预审文件》",
+  "fields": [
+    {"key": "tenderer", "label": "招标人", "type": "string", "required": true},
+    {"key": "agency", "label": "招标代理机构", "type": "string"},
+    {"key": "project_name", "label": "招标项目名称", "type": "string", "required": true},
+    {"key": "project_no", "label": "项目编号", "type": "string", "required": true},
+    {"key": "project_location", "label": "项目地点", "type": "string"},
+    {"key": "project_scale", "label": "项目概况", "type": "text", "required": true},
+    {"key": "tender_category", "label": "招标类别", "type": "enum", "required": true, "options": ["工程招标", "货物招标", "服务招标", "勘察设计招标", "监理招标"]},
+    {"key": "tender_method", "label": "招标方式", "type": "enum", "required": true, "options": ["公开招标", "邀请招标"]},
+    {"key": "budget_amount", "label": "项目概算/预算金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "fund_source", "label": "资金来源", "type": "string", "required": true},
+    {"key": "construction_period", "label": "计划工期", "type": "string"},
+    {"key": "applicant_qualification", "label": "申请人资格要求", "type": "text", "required": true},
+    {"key": "qualification_grade", "label": "资质等级要求", "type": "text"},
+    {"key": "performance_requirement", "label": "业绩要求", "type": "text"},
+    {"key": "project_manager_requirement", "label": "项目经理资格要求", "type": "text"},
+    {"key": "credibility_requirement", "label": "信誉要求", "type": "text"},
+    {"key": "joint_bid_allowed", "label": "是否接受联合体申请", "type": "boolean", "required": true},
+    {"key": "qualification_method", "label": "资格审查方式", "type": "enum", "required": true, "options": ["合格制", "有限数量制"]},
+    {"key": "limited_number", "label": "通过资格审查的申请人数量上限", "type": "number", "unit": "家"},
+    {"key": "applicant_count_limit", "label": "每个申请人可申请标段数", "type": "number"},
+    {"key": "document_acquisition_method", "label": "资格预审文件获取方式", "type": "text", "required": true},
+    {"key": "document_acquisition_period", "label": "资格预审文件获取时间", "type": "date_range", "required": true},
+    {"key": "document_price", "label": "资格预审文件售价", "type": "currency", "unit": "元"},
+    {"key": "application_doc_deadline", "label": "资格预审申请文件递交截止时间", "type": "date", "required": true},
+    {"key": "application_doc_venue", "label": "资格预审申请文件递交地点", "type": "string", "required": true},
+    {"key": "review_time", "label": "资格审查时间", "type": "date"},
+    {"key": "review_venue", "label": "资格审查地点", "type": "string"},
+    {"key": "contact_person", "label": "招标人联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "招标人联系电话", "type": "string", "required": true},
+    {"key": "agency_contact_person", "label": "代理机构联系人", "type": "string"},
+    {"key": "agency_contact_phone", "label": "代理机构联系电话", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${project_name}资格预审公告", "level": "H1"},
+    "subtitle": {"text": "项目编号：${project_no}  招标方式：${tender_method}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、招标条件",
+        "level": "H2",
+        "body": "本招标项目${project_name}（项目编号：${project_no}）已由相关主管部门批准，招标人为${tenderer}，建设资金来自${fund_source}，项目概算/预算金额${budget_amount}元。项目已具备招标条件，现进行${tender_method}，特邀请有兴趣的潜在投标人（以下简称申请人）提出资格预审申请。",
+        "subsections": [
+          {
+            "heading": "项目基本信息",
+            "level": "H3",
+            "table": {
+              "caption": "项目基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["项目名称", "${project_name}"],
+                ["项目编号", "${project_no}"],
+                ["招标人", "${tenderer}"],
+                ["招标代理机构", "${agency}"],
+                ["招标方式", "${tender_method}"],
+                ["招标类别", "${tender_category}"],
+                ["预算金额", "${budget_amount}元"],
+                ["资金来源", "${fund_source}"],
+                ["计划工期", "${construction_period}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、项目概况与招标范围",
+        "level": "H2",
+        "body": "1.项目地点：${project_location}\n2.项目概况：${project_scale}\n3.招标范围：详见资格预审文件"
+      },
+      {
+        "heading": "三、申请人资格要求",
+        "level": "H2",
+        "body": "1.申请人资格要求：${applicant_qualification}\n2.资质等级要求：${qualification_grade}\n3.业绩要求：${performance_requirement}\n4.项目经理资格要求：${project_manager_requirement}\n5.信誉要求：${credibility_requirement}\n6.本次资格预审${joint_bid_allowed:+接受}{:不接受}联合体资格预审申请。\n7.各申请人可就上述标段中的${applicant_count_limit}个标段提出资格预审申请。"
+      },
+      {
+        "heading": "四、资格预审方法",
+        "level": "H2",
+        "body": "本次资格预审采用${qualification_method}。${limited_number:+通过资格审查的申请人数量上限为${limited_number}家。}"
+      },
+      {
+        "heading": "五、资格预审文件的获取",
+        "level": "H2",
+        "body": "1.获取时间：${document_acquisition_period}\n2.获取方式：${document_acquisition_method}\n3.售价：${document_price}元"
+      },
+      {
+        "heading": "六、资格预审申请文件的递交",
+        "level": "H2",
+        "body": "1.资格预审申请文件递交截止时间：${application_doc_deadline}\n2.资格预审申请文件递交地点：${application_doc_venue}\n3.逾期送达或者未送达指定地点的资格预审申请文件，招标人不予受理。"
+      },
+      {
+        "heading": "七、资格审查时间及地点",
+        "level": "H2",
+        "body": "1.资格审查时间：${review_time}\n2.资格审查地点：${review_venue}"
+      },
+      {
+        "heading": "八、联系方式",
+        "level": "H2",
+        "body": "招标人：${tenderer}\n联系人：${contact_person}\n电话：${contact_phone}\n招标代理机构：${agency}\n联系人：${agency_contact_person}\n电话：${agency_contact_phone}"
+      },
+      {
+        "heading": "九、发布公告的媒介",
+        "level": "H2",
+        "body": "本次资格预审公告同时在以下媒介发布：中国招标投标公共服务平台、相关行业主管部门指定媒介。"
+      }
+    ],
+    "signature": {"text_template": "招标人：${tenderer}\n代理机构：${agency}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["招投标", "资格预审"]}
+}

@@ -1,0 +1,56 @@
+{
+  "template_id": "soe-major-investment",
+  "institution_type": "soe",
+  "announcement_type": "major-investment",
+  "name_cn": "国有企业重大投资公告",
+  "name_en": "SOE Major Investment Announcement",
+  "description": "国企重大投资项目公告",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《企业国有资产法》、国资委《关于规范中央企业投资管理有关事项的通知》",
+  "fields": [
+    {"key": "enterprise_name", "label": "企业全称", "type": "string", "required": true},
+    {"key": "supervisor", "label": "所属国资委", "type": "string", "required": true},
+    {"key": "project_name", "label": "项目名称", "type": "string", "required": true},
+    {"key": "investment_amount", "label": "投资金额(元)", "type": "currency", "required": true},
+    {"key": "project_type", "label": "项目类型", "type": "enum", "options": ["固定资产投资", "股权投资", "基础设施建设", "技术研发", "并购重组"], "required": true},
+    {"key": "project_location", "label": "项目所在地", "type": "string", "required": false},
+    {"key": "project_period", "label": "项目建设期", "type": "string", "required": true},
+    {"key": "expected_return", "label": "预期收益", "type": "text", "required": false},
+    {"key": "funding_source", "label": "资金来源", "type": "string", "required": true},
+    {"key": "approval_authority", "label": "审批机关", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${enterprise_name}关于${project_name}重大投资公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、投资概况",
+        "level": "H2",
+        "body": "${enterprise_name}经${approval_authority}批准，决定投资建设${project_name}项目。项目类型：${project_type}，投资金额：${investment_amount}元，建设期：${project_period}。"
+      },
+      {
+        "heading": "二、项目基本情况",
+        "level": "H2",
+        "body": "项目名称：${project_name}\n项目类型：${project_type}\n项目所在地：${project_location}\n建设期：${project_period}"
+      },
+      {
+        "heading": "三、资金来源",
+        "level": "H2",
+        "body": "${funding_source}"
+      },
+      {
+        "heading": "四、预期收益",
+        "level": "H2",
+        "body": "${expected_return}"
+      },
+      {
+        "heading": "五、风险提示",
+        "level": "H2",
+        "body": "本次投资可能面临政策风险、市场风险、建设风险等，企业将严格执行投资管理制度，加强项目全过程管控。"
+      }
+    ],
+    "signature": {"text_template": "${enterprise_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "government-redhead"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["国企", "投资"]}
+}

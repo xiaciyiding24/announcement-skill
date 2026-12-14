@@ -1,0 +1,56 @@
+{
+  "template_id": "soe-personnel-appointment",
+  "institution_type": "soe",
+  "announcement_type": "personnel-appointment",
+  "name_cn": "国企人事任免公告",
+  "name_en": "SOE Personnel Appointment Announcement",
+  "description": "国有企业（央企/地方国企）人事任免公告模板",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《公司法》《企业国有资产法》《企业国有资产监督管理条例》",
+  "fields": [
+    {"key": "enterprise_name", "label": "企业名称", "type": "string", "required": true},
+    {"key": "enterprise_short", "label": "企业简称", "type": "string", "required": true},
+    {"key": "enterprise_nature", "label": "企业性质", "type": "enum", "required": true, "options": ["中央企业", "地方国有企业", "国有控股上市公司", "国有独资公司"]},
+    {"key": "supervisory_authority", "label": "监管机构", "type": "string", "required": true, "placeholder": "如：国务院国资委 / XX省国资委"},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "appointment_action", "label": "任免类型", "type": "enum", "required": true, "options": ["聘任", "解聘", "任命", "免职", "职务调整", "退休", "辞职"]},
+    {"key": "appointees", "label": "任免人员名单", "type": "table", "required": true},
+    {"key": "decision_authority", "label": "决定/聘任主体", "type": "enum", "required": true, "options": ["董事会", "党委会", "国资委", "党组会议", "总经理办公会"]},
+    {"key": "meeting_date", "label": "决策会议日期", "type": "date", "required": true},
+    {"key": "effective_date", "label": "生效日期", "type": "date", "required": true},
+    {"key": "appointment_basis", "label": "任免依据", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${enterprise_name}关于${appointment_action}人员的公告", "level": "H1"},
+    "subtitle": {"text": "监管机构：${supervisory_authority}  企业性质：${enterprise_nature}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、企业基本情况",
+        "level": "H2",
+        "body": "企业名称：${enterprise_name}\n简称：${enterprise_short}\n性质：${enterprise_nature}\n监管机构：${supervisory_authority}\n统一社会信用代码：${uscc}"
+      },
+      {
+        "heading": "二、任免决定",
+        "level": "H2",
+        "body": "经${decision_authority}于${meeting_date}决定，依据${appointment_basis}，对下列人员进行${appointment_action}："
+      },
+      {
+        "heading": "三、任免人员名单",
+        "level": "H2",
+        "table": {
+          "caption": "任免人员名单",
+          "columns": ["序号", "姓名", "原任职务", "新任职务", "任免类型", "生效日期"],
+          "rows_template": "${appointees}"
+        }
+      },
+      {
+        "heading": "四、其他事项",
+        "level": "H2",
+        "body": "1.上述任免自${effective_date}起执行。\n2.请相关人员按规定办理工作交接手续。\n3.本次任免已按规定报${supervisory_authority}备案。"
+      }
+    ],
+    "signature": {"text_template": "${enterprise_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["国企", "人事任免"]}
+}

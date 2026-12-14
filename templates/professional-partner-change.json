@@ -1,0 +1,59 @@
+{
+  "template_id": "professional-partner-change",
+  "institution_type": "professional",
+  "announcement_type": "partner-change",
+  "name_cn": "合伙人变动公告",
+  "name_en": "Partner Change Announcement",
+  "description": "专业服务机构（律所、会计师事务所、咨询机构等）合伙人新增或退出公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国合伙企业法》、本机构《合伙协议》及相关行业主管部门关于合伙人变动信息公示的规定",
+  "fields": [
+    {"key": "firm_name", "label": "机构全称", "type": "string", "required": true},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "firm_type", "label": "机构类型", "type": "enum", "required": true, "options": ["普通合伙", "特殊普通合伙", "有限合伙"]},
+    {"key": "partner_name", "label": "变动合伙人姓名", "type": "string", "required": true},
+    {"key": "change_type", "label": "变动类型", "type": "enum", "required": true, "options": ["新增合伙人", "合伙人退出", "合伙人转为退休合伙人", "合伙人转为授薪合伙人"]},
+    {"key": "partner_role", "label": "合伙人原/新角色", "type": "string", "placeholder": "如：管理合伙人 / 业务合伙人 / 主任律师"},
+    {"key": "change_date", "label": "变动日期", "type": "date", "required": true},
+    {"key": "change_reason", "label": "变动原因", "type": "text"},
+    {"key": "partner_count_before", "label": "变动前合伙人人数", "type": "number", "unit": "人"},
+    {"key": "partner_count_after", "label": "变动后合伙人人数", "type": "number", "unit": "人", "required": true},
+    {"key": "current_partners", "label": "变动后合伙人结构", "type": "text", "required": true},
+    {"key": "business_continuity", "label": "业务连续性说明", "type": "text", "required": true},
+    {"key": "client_arrangement", "label": "客户业务安排", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${firm_name}关于合伙人${change_type}的公告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${credit_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、合伙人变动情况",
+        "level": "H2",
+        "body": "变动合伙人：${partner_name}${partner_role:+\n合伙人角色：${partner_role}}\n变动类型：${change_type}\n变动日期：${change_date}${change_reason:+\n变动原因：${change_reason}}${partner_count_before:+\n变动前合伙人人数：${partner_count_before}人}\n变动后合伙人人数：${partner_count_after}人"
+      },
+      {
+        "heading": "二、变动后合伙人结构",
+        "level": "H2",
+        "body": "${current_partners}"
+      },
+      {
+        "heading": "三、业务连续性说明",
+        "level": "H2",
+        "body": "${business_continuity}${client_arrangement:+\n\n客户业务安排：${client_arrangement}}"
+      },
+      {
+        "heading": "四、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${firm_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["专业机构", "合伙人变动", "信息公示"]}
+}

@@ -1,0 +1,53 @@
+{
+  "template_id": "private-external-investment",
+  "institution_type": "private",
+  "announcement_type": "external-investment",
+  "name_cn": "民营企业对外投资公告",
+  "name_en": "Private Enterprise External Investment Announcement",
+  "description": "民营企业对外投资/设立子公司公告",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《公司法》及企业内部决策程序",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "investment_target", "label": "投资标的/被投资方", "type": "string", "required": true},
+    {"key": "investment_amount", "label": "投资金额(元)", "type": "currency", "required": true},
+    {"key": "shareholding_ratio", "label": "持股比例(%)", "type": "percentage", "required": true},
+    {"key": "investment_purpose", "label": "投资目的", "type": "text", "required": true},
+    {"key": "funding_source", "label": "资金来源", "type": "enum", "options": ["自有资金", "银行贷款", "股权融资", "其他"], "required": true},
+    {"key": "decision_date", "label": "决策日期", "type": "date", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于对外投资公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "1. 投资概述",
+        "level": "H2",
+        "body": "${company_name}于${decision_date}决定以${funding_source}方式，投资${investment_amount}元用于${investment_target}，投资后持股比例为${shareholding_ratio}%。"
+      },
+      {
+        "heading": "2. 投资标的",
+        "level": "H2",
+        "body": "投资标的：${investment_target}"
+      },
+      {
+        "heading": "3. 投资目的",
+        "level": "H2",
+        "body": "${investment_purpose}"
+      },
+      {
+        "heading": "4. 资金来源",
+        "level": "H2",
+        "body": "本次投资资金来源为${funding_source}。"
+      },
+      {
+        "heading": "5. 风险提示",
+        "level": "H2",
+        "body": "本次投资可能面临市场风险、经营风险等，公司将加强投后管理，积极防范和化解相关风险。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "commercial-clean"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["民企", "投资"]}
+}

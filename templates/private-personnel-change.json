@@ -1,0 +1,49 @@
+{
+  "template_id": "private-personnel-change",
+  "institution_type": "private",
+  "announcement_type": "personnel-change",
+  "name_cn": "民营企业人事变动公告",
+  "name_en": "Private Enterprise Personnel Change Announcement",
+  "description": "民企高管/董事/监事变动公告",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《公司法》及企业章程",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "person_name", "label": "变动人姓名", "type": "string", "required": true},
+    {"key": "former_position", "label": "原职务", "type": "string", "required": false},
+    {"key": "new_position", "label": "新职务", "type": "string", "required": false},
+    {"key": "change_type", "label": "变动类型", "type": "enum", "options": ["聘任", "解聘", "辞职", "退休", "调离", "免职"], "required": true},
+    {"key": "change_reason", "label": "变动原因", "type": "text", "required": true},
+    {"key": "effective_date", "label": "生效日期", "type": "date", "required": true},
+    {"key": "decision_meeting", "label": "决策会议", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于人事变动的公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "1. 人事变动情况",
+        "level": "H2",
+        "body": "${company_name}于${decision_meeting}审议通过以下人事变动：\n\n${person_name}，${change_type}其${new_position}职务。"
+      },
+      {
+        "heading": "2. 变动原因",
+        "level": "H2",
+        "body": "${change_reason}"
+      },
+      {
+        "heading": "3. 生效日期",
+        "level": "H2",
+        "body": "本次人事变动自${effective_date}起生效。"
+      },
+      {
+        "heading": "4. 其他说明",
+        "level": "H2",
+        "body": "上述人事变动不会对公司正常生产经营产生重大影响。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "commercial-clean"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["民企", "人事"]}
+}

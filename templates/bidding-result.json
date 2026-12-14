@@ -1,0 +1,119 @@
+{
+  "template_id": "bidding-result",
+  "institution_type": "bidding",
+  "announcement_type": "result",
+  "name_cn": "中标结果公告",
+  "name_en": "Bidding Result Announcement",
+  "description": "中标结果公告模板，依据《招标投标法实施条例》及《招标公告和公示信息发布管理办法》",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《招标投标法》《招标投标法实施条例》《招标公告和公示信息发布管理办法》",
+  "fields": [
+    {"key": "tenderer", "label": "招标人", "type": "string", "required": true},
+    {"key": "agency", "label": "招标代理机构", "type": "string"},
+    {"key": "project_name", "label": "招标项目名称", "type": "string", "required": true},
+    {"key": "project_no", "label": "项目编号", "type": "string", "required": true},
+    {"key": "tender_category", "label": "招标类别", "type": "enum", "required": true, "options": ["工程招标", "货物招标", "服务招标", "勘察设计招标", "监理招标"]},
+    {"key": "tender_method", "label": "招标方式", "type": "enum", "required": true, "options": ["公开招标", "邀请招标"]},
+    {"key": "bid_evaluation_method", "label": "评标办法", "type": "enum", "required": true, "options": ["综合评估法", "经评审的最低投标价法"]},
+    {"key": "winning_bidder", "label": "中标人名称", "type": "string", "required": true},
+    {"key": "winning_bidder_address", "label": "中标人地址", "type": "string", "required": true},
+    {"key": "winning_bidder_uscc", "label": "中标人统一社会信用代码", "type": "string"},
+    {"key": "winning_amount", "label": "中标金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "winning_price_basis", "label": "中标价格形式", "type": "enum", "options": ["总价", "单价", "费率", "下浮率"]},
+    {"key": "winning_project_manager", "label": "中标项目经理（如适用）", "type": "string"},
+    {"key": "winning_project_manager_cert", "label": "项目经理证书编号", "type": "string"},
+    {"key": "construction_period", "label": "中标工期/交货期/服务期", "type": "string", "required": true},
+    {"key": "quality_requirement", "label": "质量要求", "type": "text"},
+    {"key": "bid_opening_date", "label": "开标日期", "type": "date", "required": true},
+    {"key": "publicity_period", "label": "公示期", "type": "string", "default": "3个日历天"},
+    {"key": "evaluation_committee", "label": "评标委员会成员", "type": "text"},
+    {"key": "losing_bidders", "label": "未中标人名单及得分", "type": "table"},
+    {"key": "contact_person", "label": "招标人联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "招标人联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${project_name}中标结果公告", "level": "H1"},
+    "subtitle": {"text": "项目编号：${project_no}  招标方式：${tender_method}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、项目基本情况",
+        "level": "H2",
+        "body": "1.招标人：${tenderer}\n2.招标代理机构：${agency}\n3.项目名称：${project_name}\n4.项目编号：${project_no}\n5.招标方式：${tender_method}\n6.招标类别：${tender_category}\n7.评标办法：${bid_evaluation_method}\n8.开标日期：${bid_opening_date}",
+        "subsections": [
+          {
+            "heading": "项目基本信息表",
+            "level": "H3",
+            "table": {
+              "caption": "项目基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["项目名称", "${project_name}"],
+                ["项目编号", "${project_no}"],
+                ["招标人", "${tenderer}"],
+                ["招标方式", "${tender_method}"],
+                ["评标办法", "${bid_evaluation_method}"],
+                ["开标日期", "${bid_opening_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、中标人信息",
+        "level": "H2",
+        "body": "1.中标人名称：${winning_bidder}\n2.中标人地址：${winning_bidder_address}\n3.统一社会信用代码：${winning_bidder_uscc}\n4.中标金额：${winning_amount}元（${winning_price_basis}）\n5.中标项目经理：${winning_project_manager}（证书编号：${winning_project_manager_cert}）\n6.中标工期/交货期/服务期：${construction_period}\n7.质量要求：${quality_requirement}",
+        "subsections": [
+          {
+            "heading": "中标人信息表",
+            "level": "H3",
+            "table": {
+              "caption": "中标人信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["中标人名称", "${winning_bidder}"],
+                ["中标人地址", "${winning_bidder_address}"],
+                ["统一社会信用代码", "${winning_bidder_uscc}"],
+                ["中标金额", "${winning_amount}元"],
+                ["价格形式", "${winning_price_basis}"],
+                ["工期/交货期/服务期", "${construction_period}"],
+                ["项目经理", "${winning_project_manager}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、评标委员会成员",
+        "level": "H2",
+        "body": "${evaluation_committee}"
+      },
+      {
+        "heading": "四、未中标人名单及得分",
+        "level": "H2",
+        "table": {
+          "caption": "未中标人得分排名",
+          "columns": ["排名", "投标人名称", "投标报价（元）", "综合得分", "中标候选人顺序"],
+          "rows_template": "${losing_bidders}"
+        }
+      },
+      {
+        "heading": "五、公示期及异议",
+        "level": "H2",
+        "body": "1.公示期：${publicity_period}，自本公告发布之日起计算。\n2.投标人或其他利害关系人对中标结果有异议的，应当在公示期内以书面形式向招标人提出。招标人自收到异议之日起3日内作出答复；作出答复前，应当暂停招标投标活动。\n3.异议人对答复不满意或招标人未在规定时间内答复的，可在规定期限内向有关行政监督部门投诉。"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "招标人：${tenderer}\n联系人：${contact_person}\n电话：${contact_phone}\n招标代理机构：${agency}"
+      },
+      {
+        "heading": "七、发布公告的媒介",
+        "level": "H2",
+        "body": "本次中标结果公告同时在中国招标投标公共服务平台及指定媒介发布。"
+      }
+    ],
+    "signature": {"text_template": "招标人：${tenderer}\n代理机构：${agency}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["招投标", "中标结果"]}
+}

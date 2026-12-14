@@ -1,0 +1,219 @@
+{
+  "template_id": "listed-company-shareholders-meeting-resolution",
+  "institution_type": "listed-company",
+  "announcement_type": "shareholders-meeting-resolution",
+  "name_cn": "股东大会决议公告",
+  "name_en": "Shareholders' Meeting Resolution Announcement",
+  "description": "上市公司股东大会决议公告模板，含会议召开情况、出席情况、议案审议情况及律师见证情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及证监会《上市公司股东大会规则》、《上市公司信息披露管理办法》及沪深北交易所股票上市规则、《公司章程》",
+  "fields": [
+    {
+      "key": "company_name",
+      "label": "公司名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "stock_code",
+      "label": "证券代码",
+      "type": "string",
+      "required": true,
+      "pattern": "^\\d{6}$"
+    },
+    {
+      "key": "stock_abbreviation",
+      "label": "证券简称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "announcement_no",
+      "label": "公告编号",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "meeting_session",
+      "label": "会议届次",
+      "type": "string",
+      "required": true,
+      "placeholder": "如：2026年第一次临时股东大会"
+    },
+    {
+      "key": "meeting_date",
+      "label": "召开时间",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "meeting_method",
+      "label": "召开方式",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "现场投票",
+        "网络投票",
+        "现场结合网络投票"
+      ]
+    },
+    {
+      "key": "venue",
+      "label": "召开地点",
+      "type": "string"
+    },
+    {
+      "key": "shareholders_attended",
+      "label": "出席股东及股东代表人数",
+      "type": "number",
+      "required": true,
+      "unit": "人"
+    },
+    {
+      "key": "shares_attended",
+      "label": "出席股份数",
+      "type": "number",
+      "required": true,
+      "unit": "股"
+    },
+    {
+      "key": "shares_ratio",
+      "label": "出席股份占公司有表决权股份总数比例",
+      "type": "percentage",
+      "required": true,
+      "unit": "%"
+    },
+    {
+      "key": "onsite_shareholders",
+      "label": "现场出席股东及股东代表人数",
+      "type": "number",
+      "required": true,
+      "unit": "人"
+    },
+    {
+      "key": "onsite_shares",
+      "label": "现场出席代表股份数",
+      "type": "number",
+      "required": true,
+      "unit": "股"
+    },
+    {
+      "key": "online_shareholders",
+      "label": "网络投票出席股东人数",
+      "type": "number",
+      "required": true,
+      "unit": "人"
+    },
+    {
+      "key": "online_shares",
+      "label": "网络投票出席代表股份数",
+      "type": "number",
+      "required": true,
+      "unit": "股"
+    },
+    {
+      "key": "chairman",
+      "label": "主持人",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "voting_results",
+      "label": "表决结果汇总",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "motions",
+      "label": "议案列表",
+      "type": "table",
+      "required": true
+    },
+    {
+      "key": "law_firm",
+      "label": "见证律师事务所",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "lawyer_conclusion",
+      "label": "律师见证结论意见",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "publish_date",
+      "label": "披露日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "structure": {
+    "title": {
+      "text": "${company_name}${meeting_session}决议公告",
+      "level": "H1"
+    },
+    "subtitle": {
+      "text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}",
+      "level": "H2"
+    },
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、会议召开情况",
+        "level": "H2",
+        "body": "${company_name}${meeting_session}于${meeting_date}以${meeting_method}方式${venue:+在${venue}}召开。本次股东大会由董事会召集，由${chairman}主持。会议的召集、召开符合《公司法》《证券法》及证监会《上市公司股东大会规则》等法律法规、规范性文件和《公司章程》的规定，会议合法有效。"
+      },
+      {
+        "heading": "二、会议出席情况",
+        "level": "H2",
+        "body": "出席本次股东大会的股东及股东代表共${shareholders_attended}名，代表股份${shares_attended}股，占公司有表决权股份总数的${shares_ratio}%。其中：现场出席的股东及股东代表${onsite_shareholders}名，代表股份${onsite_shares}股；通过网络投票出席的股东${online_shareholders}名，代表股份${online_shares}股。公司部分董事、监事、高级管理人员及见证律师出席或列席了本次会议。"
+      },
+      {
+        "heading": "三、议案审议情况",
+        "level": "H2",
+        "body": "本次股东大会以现场投票与网络投票相结合的方式对议案进行了表决，具体表决结果如下：",
+        "table": {
+          "caption": "议案表决结果表",
+          "columns": [
+            "议案序号",
+            "议案名称",
+            "同意（股）",
+            "反对（股）",
+            "弃权（股）",
+            "表决结果"
+          ],
+          "rows_template": "${motions}"
+        }
+      },
+      {
+        "heading": "四、律师见证情况",
+        "level": "H2",
+        "body": "本次股东大会经${law_firm}见证，并出具了法律意见书。律师认为：${lawyer_conclusion}"
+      },
+      {
+        "heading": "五、备查文件",
+        "level": "H2",
+        "body": "1. 经与会股东签字确认的股东大会决议；\n2. 法律意见书；\n3. 其他相关文件。"
+      }
+    ],
+    "signature": {
+      "text_template": "${company_name}董事会\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-07-28",
+    "updated_at": "2026-07-28",
+    "source": "manual",
+    "tags": [
+      "上市公司",
+      "股东大会",
+      "决议"
+    ]
+  }
+}

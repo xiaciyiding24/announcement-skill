@@ -1,0 +1,59 @@
+{
+  "template_id": "charity-term-change",
+  "institution_type": "charity",
+  "announcement_type": "term-change",
+  "name_cn": "慈善组织换届公告",
+  "name_en": "Charity Organization Term Change Announcement",
+  "description": "慈善基金会、慈善组织理事会换届公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《基金会管理条例》（国务院令第400号）、《中华人民共和国慈善法》、《慈善组织章程示范文本》",
+  "fields": [
+    {"key": "organization_name", "label": "组织全称", "type": "string", "required": true},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "meeting_name", "label": "换届会议名称", "type": "string", "required": true, "placeholder": "如：第X届理事会第一次会议"},
+    {"key": "meeting_date", "label": "会议时间", "type": "date", "required": true},
+    {"key": "meeting_location", "label": "会议地点", "type": "string", "required": true},
+    {"key": "council_members", "label": "新一届理事会成员名单", "type": "text", "required": true},
+    {"key": "council_chair", "label": "理事长", "type": "string", "required": true},
+    {"key": "vice_chairs", "label": "副理事长", "type": "string"},
+    {"key": "secretary_general", "label": "秘书长", "type": "string", "required": true},
+    {"key": "supervisory_members", "label": "监事名单", "type": "text", "required": true},
+    {"key": "supervisory_chair", "label": "监事长", "type": "string"},
+    {"key": "legal_representative", "label": "法定代表人", "type": "string", "required": true},
+    {"key": "legal_representative_change", "label": "法定代表人变更情况", "type": "enum", "required": true, "options": ["未变更", "已变更"], "default": "未变更"},
+    {"key": "previous_legal_representative", "label": "原法定代表人", "type": "string"},
+    {"key": "term_period", "label": "本届任期", "type": "string", "required": true, "placeholder": "如：2026年至2030年"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${organization_name}换届公告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${credit_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、换届会议情况",
+        "level": "H2",
+        "body": "${organization_name}于${meeting_date}在${meeting_location}召开${meeting_name}，会议依法依章程完成换届选举工作，本届任期：${term_period}。"
+      },
+      {
+        "heading": "二、新一届理事会成员",
+        "level": "H2",
+        "body": "理事长：${council_chair}${vice_chairs:+\n副理事长：${vice_chairs}}\n秘书长：${secretary_general}\n\n理事会成员：${council_members}"
+      },
+      {
+        "heading": "三、监事会成员",
+        "level": "H2",
+        "body": "${supervisory_chair:+监事长：${supervisory_chair}\n}监事：${supervisory_members}"
+      },
+      {
+        "heading": "四、法定代表人变更情况",
+        "level": "H2",
+        "body": "法定代表人${legal_representative_change}。${previous_legal_representative:+原法定代表人：${previous_legal_representative}\n}现法定代表人：${legal_representative}"
+      }
+    ],
+    "signature": {
+      "text_template": "${organization_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["慈善", "换届", "理事会"]}
+}

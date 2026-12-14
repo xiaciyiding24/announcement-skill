@@ -1,0 +1,183 @@
+{
+  "_说明": "用户自定义审核规则库。可用 scripts/manage_audit_rules.py 增删查改，也可直接编辑本文件。规则 id 建议以 USER- 开头。详细 schema 与对话式添加方式见 references/custom-audit-rules.md。v1.0.8 新增 3 条默认规则（USER-005/006/007）。",
+  "_schema": {
+    "id": "规则唯一标识，建议 USER-001 形式",
+    "enabled": "true=启用 false=停用",
+    "name": "规则名称（人类可读）",
+    "type": "规则类型，11 选 1：forbidden_keyword | required_keyword | forbidden_regex | required_regex | length | numeric_range | date_order | pair | number_consistency | required_block | count_range",
+    "severity": "错误 | 警告 | 建议",
+    "message": "命中时展示给用户的问题描述",
+    "suggestion": "修改建议（可选）",
+    "basis": "规则依据（可选）",
+    "scope": {
+      "institution": "机构类型白名单数组，空数组=全部机构生效",
+      "template": "模板 id 白名单数组，空数组=全部模板生效",
+      "region": "生效范围：全文 | 标题 | 正文 | 文末"
+    },
+    "_类型专属字段": {
+      "forbidden_keyword": "keywords: 字符串数组，任一命中即报",
+      "required_keyword": "keywords: 字符串数组；match: any(默认,任一命中即通过) | all(须全部命中)",
+      "forbidden_regex": "pattern: 正则字符串，命中即报",
+      "required_regex": "pattern: 正则字符串，未命中即报",
+      "length": "target: title|body|paragraph；min / max 字数（可只给其一）",
+      "numeric_range": "pattern: 含一个捕获组的正则，捕获数字；min / max 数值边界",
+      "date_order": "earlier_pattern / later_pattern：各含一个捕获组，前者日期须 ≤ 后者",
+      "pair": "if_pattern 命中时，then_pattern 必须也命中",
+      "number_consistency": "patterns: 至少 2 个含捕获组的正则；各处提取的数值经归一化后应一致（自动做万/亿单位换算）",
+      "required_block": "keywords: 区块标题词数组；正文标题行须至少命中其一",
+      "count_range": "keyword: 目标词；出现次数须落在 min/max 之间（可只给其一）"
+    }
+  },
+  "rules": [
+    {
+      "id": "USER-001",
+      "enabled": false,
+      "name": "公告须留联系电话",
+      "type": "required_regex",
+      "pattern": "联系电话[:：]\\s*[0-9\\-() ]{7,}",
+      "severity": "错误",
+      "message": "公告未提供可核验的联系电话",
+      "suggestion": "在文末联系方式处补充『联系电话：XXX-XXXXXXXX』",
+      "basis": "示例规则：本机构内控要求对外公告须留联系方式",
+      "scope": {
+        "institution": [],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-002",
+      "enabled": false,
+      "name": "禁用内部项目代号",
+      "type": "forbidden_keyword",
+      "keywords": [
+        "星火计划",
+        "内部代号",
+        "Project X"
+      ],
+      "severity": "警告",
+      "message": "公告中出现内部项目代号，不宜对外披露",
+      "suggestion": "替换为对外正式名称或删除",
+      "basis": "示例规则：内部代号不对外披露",
+      "scope": {
+        "institution": [],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-003",
+      "enabled": false,
+      "name": "公告须含风险提示区块",
+      "type": "required_block",
+      "keywords": [
+        "风险提示",
+        "特别提示",
+        "重大风险"
+      ],
+      "severity": "警告",
+      "message": "公告缺少风险提示章节标题",
+      "suggestion": "在正文增设『风险提示』章节并披露相关风险",
+      "basis": "示例规则：涉及对外投资、并购、发行等事项的公告应设风险提示章节",
+      "scope": {
+        "institution": [
+          "listed-company",
+          "fund-public",
+          "fund-private",
+          "bank",
+          "insurance",
+          "securities"
+        ],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-004",
+      "enabled": false,
+      "name": "发行股份数量前后一致",
+      "type": "number_consistency",
+      "patterns": [
+        "(?:发行股份数量|本次发行数量)(?:为|是)?[:：]?\\s*([0-9,]+(?:\\.[0-9]+)?)\\s*万股",
+        "(?:发行股份总数|合计发行)(?:为|是)?[:：]?\\s*([0-9,]+(?:\\.[0-9]+)?)\\s*万股"
+      ],
+      "severity": "错误",
+      "message": "发行股份数量在正文各处表述不一致",
+      "suggestion": "统一各处发行股份数量表述",
+      "basis": "示例规则：同一公告内发行数量前后应一致",
+      "scope": {
+        "institution": [
+          "listed-company"
+        ],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-005",
+      "enabled": false,
+      "name": "公告须含董事会保证声明",
+      "type": "required_regex",
+      "pattern": "本公司(?:董事会|及全体董事|监事会|及全体监事).{0,40}保证.*?不存在(?:任何)?虚假记载",
+      "severity": "错误",
+      "message": "公告缺少董事会/监事会保证声明（规范性披露的必要组成部分）",
+      "suggestion": "在公告正文开头补充董事会及全体董事保证公告内容真实、准确、完整的声明",
+      "basis": "《证券法》及交易所上市规则：上市公司公告应包含董事会保证声明",
+      "scope": {
+        "institution": [
+          "listed-company",
+          "overseas-listed"
+        ],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-006",
+      "enabled": true,
+      "name": "禁用网络营销浮夸用语",
+      "type": "forbidden_keyword",
+      "keywords": [
+        "重磅",
+        "史诗级",
+        "炸裂",
+        "王炸",
+        "天花板",
+        "yyds",
+        "绝绝子",
+        "封神",
+        "逆天",
+        "碾压",
+        "吊打",
+        "暴打",
+        "太强了",
+        "赢麻了"
+      ],
+      "severity": "警告",
+      "message": "公告中出现网络营销浮夸用语，不符合公文语体规范",
+      "suggestion": "替换为客观中性的书面表述",
+      "basis": "公告属正式披露文书，不应使用网络流行语或营销浮夸词汇",
+      "scope": {
+        "institution": [],
+        "template": [],
+        "region": "全文"
+      }
+    },
+    {
+      "id": "USER-007",
+      "enabled": false,
+      "name": "大额数字须加千分位逗号",
+      "type": "forbidden_regex",
+      "pattern": "(?<![0-9,])\\d{5,}(?!\\s*[,，])",
+      "severity": "建议",
+      "message": "大额数字缺少千分位逗号分隔，可能被误读",
+      "suggestion": "为5位及以上数字添加千分位逗号（如 10000 → 10,000）",
+      "basis": "金融文书数字规范：5位及以上数字建议加千分位逗号",
+      "scope": {
+        "institution": [],
+        "template": [],
+        "region": "全文"
+      }
+    }
+  ]
+}

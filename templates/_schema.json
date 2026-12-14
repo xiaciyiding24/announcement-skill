@@ -1,0 +1,189 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Announcement Template Schema",
+  "description": "公告模板 JSON Schema，定义 assets/templates/<机构>/<类型>.json 的结构",
+  "type": "object",
+  "required": ["template_id", "institution_type", "announcement_type", "name_cn", "fields", "structure"],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "description": "模板唯一 ID，格式 <机构>-<类型>，如 listed-company-annual-report",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "institution_type": {
+      "type": "string",
+      "description": "机构类型，对应 assets/templates/ 下目录名",
+      "enum": [
+        "listed-company", "soe", "private", "foreign", "city-investment",
+        "internet", "bank", "securities", "fund-public", "fund-private",
+        "insurance", "trust", "futures", "pension", "sovereign-fund",
+        "government", "institution", "university", "association", "charity",
+        "professional", "judicial", "bidding", "overseas-listed", "reits"
+      ]
+    },
+    "announcement_type": {
+      "type": "string",
+      "description": "公告类型标识符，如 annual-report, board-resolution"
+    },
+    "name_cn": {"type": "string", "description": "公告中文名"},
+    "name_en": {"type": "string", "description": "公告英文名"},
+    "description": {"type": "string", "description": "模板说明"},
+    "style_preset": {
+      "type": "string",
+      "enum": ["government-redhead", "listed-disclosure", "commercial-clean"],
+      "description": "默认风格预设"
+    },
+    "regulation_basis": {"type": "string", "description": "监管依据"},
+    "fields": {
+      "type": "array",
+      "description": "公告需要收集的字段列表",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "type"],
+        "properties": {
+          "key": {"type": "string", "description": "字段标识符，如 company_name"},
+          "label": {"type": "string", "description": "字段中文名，如 公司名称"},
+          "type": {
+            "type": "string",
+            "enum": ["string", "text", "number", "date", "date_range", "enum", "boolean", "currency", "percentage", "table"],
+            "description": "字段类型"
+          },
+          "required": {"type": "boolean", "default": false},
+          "default": {"description": "默认值"},
+          "placeholder": {"type": "string", "description": "输入提示"},
+          "pattern": {"type": "string", "description": "正则校验，如证券代码 ^\\d{6}$"},
+          "options": {
+            "type": "array",
+            "description": "enum 类型的选项列表",
+            "items": {"type": "string"}
+          },
+          "unit": {"type": "string", "description": "单位，如 元、%、股"},
+          "help": {"type": "string", "description": "字段帮助说明"}
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "description": "公告文档结构定义",
+      "required": ["title", "sections"],
+      "properties": {
+        "title": {
+          "type": "object",
+          "description": "标题定义",
+          "properties": {
+            "text": {"type": "string", "description": "标题文本模板，支持 ${field_key} 变量"},
+            "level": {"type": "string", "enum": ["H1", "H2", "H3"]}
+          }
+        },
+        "subtitle": {
+          "type": "object",
+          "properties": {
+            "text": {"type": "string"},
+            "level": {"type": "string", "enum": ["H1", "H2", "H3"]}
+          }
+        },
+        "sections": {
+          "type": "array",
+          "description": "正文章节列表",
+          "items": {
+            "type": "object",
+            "required": ["heading"],
+            "properties": {
+              "heading": {"type": "string", "description": "章节标题"},
+              "level": {"type": "string", "enum": ["H1", "H2", "H3"], "default": "H2"},
+              "body": {"type": "string", "description": "章节正文模板，支持 ${field_key} 变量"},
+              "subsections": {
+                "type": "array",
+                "description": "子章节（递归结构）",
+                "items": {"$ref": "#/properties/structure/properties/sections/items"}
+              },
+              "table": {
+                "type": "object",
+                "description": "章节内表格",
+                "properties": {
+                  "columns": {
+                    "type": "array",
+                    "items": {"type": "string", "description": "列标题"}
+                  },
+                  "rows_template": {"type": "string", "description": "行数据模板，引用 ${field_key}"},
+                  "rows": {
+                    "type": "array",
+                    "description": "静态行数据",
+                    "items": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "caption": {"type": "string"}
+                }
+              },
+              "chart": {
+                "type": "object",
+                "description": "章节内图表",
+                "properties": {
+                  "type": {"type": "string", "enum": ["bar", "line", "pie", "grouped_bar", "box_plot", "radar", "heatmap"]},
+                  "title": {"type": "string"},
+                  "data_source": {"type": "string", "description": "数据来源字段 key"},
+                  "x_field": {"type": "string"},
+                  "y_field": {"type": "string"}
+                }
+              },
+              "numbering": {"type": "string", "description": "章节编号样式覆盖"}
+            }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "description": "落款",
+          "properties": {
+            "text_template": {"type": "string", "description": "如 ${company_name}\\n${publish_date}"},
+            "align": {"type": "string", "enum": ["left", "center", "right"], "default": "right"}
+          }
+        },
+        "disclosure_header": {
+          "type": "object",
+          "description": "披露头（上市公司专用）",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "text_template": {"type": "string"}
+          }
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "description": "字体配置，可继承预设并局部覆盖",
+      "properties": {
+        "inherits": {"type": "string", "enum": ["government-redhead", "listed-disclosure", "commercial-clean"]},
+        "title": {"type": "object"},
+        "subtitle": {"type": "object"},
+        "h1": {"type": "object"},
+        "h2": {"type": "object"},
+        "h3": {"type": "object"},
+        "body": {"type": "object"},
+        "table_header": {"type": "object"},
+        "table_cell": {"type": "object"},
+        "caption": {"type": "object"},
+        "signature": {"type": "object"}
+      }
+    },
+    "page": {
+      "type": "object",
+      "description": "页面设置覆盖",
+      "properties": {
+        "margin": {"type": "object"},
+        "header_distance": {"type": "number"},
+        "footer_distance": {"type": "number"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "元数据",
+      "properties": {
+        "version": {"type": "string"},
+        "created_at": {"type": "string", "format": "date"},
+        "updated_at": {"type": "string", "format": "date"},
+        "source": {"type": "string", "description": "模板来源：manual/crawled/uploaded"},
+        "source_url": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

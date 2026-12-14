@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "合同审核规则配置",
+  "description": "合同审核规则总开关与规则组配置",
+  "version": "1.1.0",
+  "coverage_note": "本文件是合同审核的规则目录。其中 implemented_rule_ids 登记 scripts/audit_contract.py 当前会实际发出的编号；目录里的其余条目是预留检查项，尚未实现，报告不会出现它们的编号。RISK-* 的实际命中由 rules/contract-risk-patterns.json 驱动，能对上目录的模式在代码里映射到对应编号，对不上的以 RISK-<模式id> 形式发出。分组的 enabled 为总开关，关掉后该组问题不再进入报告。",
+  "implemented_rule_ids": [
+    "COMP-C01", "COMP-C02", "COMP-C03", "COMP-C04", "COMP-C05", "COMP-C06",
+    "PARTY-001", "PARTY-002", "PARTY-005",
+    "AMT-001", "AMT-002", "AMT-003", "AMT-005",
+    "DATE-C01", "DATE-C03", "DATE-C04", "DATE-C08", "DATE-C09",
+    "BREACH-001", "BREACH-003", "BREACH-004",
+    "RISK-001", "RISK-002", "RISK-003", "RISK-004", "RISK-006", "RISK-007", "RISK-008", "RISK-010",
+    "LAW-001", "LAW-003", "LAW-004", "LAW-005",
+    "WORD-C01", "WORD-C03", "WORD-C07", "WORD-C09", "WORD-C10", "WORD-C11", "WORD-C12",
+    "FMT-C01", "FMT-C05"
+  ],
+  "rule_groups": {
+    "COMP-C": {
+      "name": "条款完整性",
+      "description": "检查合同必备条款是否齐全",
+      "enabled": true,
+      "severity": "error",
+      "rules": [
+        {"id": "COMP-C01", "name": "标的条款缺失", "description": "合同必须包含标的条款"},
+        {"id": "COMP-C02", "name": "价款条款缺失", "description": "合同必须包含价款或报酬条款"},
+        {"id": "COMP-C03", "name": "期限条款缺失", "description": "合同必须包含履行期限条款"},
+        {"id": "COMP-C04", "name": "违约责任缺失", "description": "合同必须包含违约责任条款"},
+        {"id": "COMP-C05", "name": "争议解决缺失", "description": "合同必须包含争议解决条款"},
+        {"id": "COMP-C06", "name": "签署栏缺失", "description": "合同必须包含签署栏"},
+        {"id": "COMP-C07", "name": "主体信息不完整", "description": "甲乙方名称、地址等基本信息缺失"},
+        {"id": "COMP-C08", "name": "交付条款缺失", "description": "合同必须包含交付或履行方式条款"},
+        {"id": "COMP-C09", "name": "验收条款缺失", "description": "合同必须包含验收或确认条款"},
+        {"id": "COMP-C10", "name": "保密条款缺失", "description": "建议合同包含保密条款"}
+      ]
+    },
+    "PARTY": {
+      "name": "主体信息",
+      "description": "检查合同主体信息的完整性和规范性",
+      "enabled": true,
+      "severity": "error",
+      "rules": [
+        {"id": "PARTY-001", "name": "甲方名称缺失", "description": "甲方（委托方/买方）名称不能为空"},
+        {"id": "PARTY-002", "name": "乙方名称缺失", "description": "乙方（服务方/卖方）名称不能为空"},
+        {"id": "PARTY-003", "name": "甲方地址缺失", "description": "甲方地址不能为空"},
+        {"id": "PARTY-004", "name": "乙方地址缺失", "description": "乙方地址不能为空"},
+        {"id": "PARTY-005", "name": "签章位置缺失", "description": "合同应预留签章位置"}
+      ]
+    },
+    "AMT": {
+      "name": "金额财务",
+      "description": "检查金额、付款、税务等财务相关内容",
+      "enabled": true,
+      "severity": "error",
+      "rules": [
+        {"id": "AMT-001", "name": "大小写不一致", "description": "金额大小写必须一致"},
+        {"id": "AMT-002", "name": "币种未明确", "description": "合同金额应明确币种"},
+        {"id": "AMT-003", "name": "税率未明确", "description": "含税金额应明确税率"},
+        {"id": "AMT-004", "name": "付款节点不明确", "description": "付款条件和时间节点应明确"},
+        {"id": "AMT-005", "name": "违约金比例过高", "description": "违约金比例不应超过法定上限"}
+      ]
+    },
+    "DATE-C": {
+      "name": "日期期限",
+      "description": "检查日期逻辑和期限合理性",
+      "enabled": true,
+      "severity": "error",
+      "rules": [
+        {"id": "DATE-C01", "name": "签订日期缺失", "description": "合同必须有签订日期"},
+        {"id": "DATE-C02", "name": "生效日期不明确", "description": "合同生效日期应明确"},
+        {"id": "DATE-C03", "name": "到期日期不明确", "description": "合同到期日期应明确"},
+        {"id": "DATE-C04", "name": "期限逻辑错误", "description": "到期日期应晚于起始日期"},
+        {"id": "DATE-C05", "name": "交货日期不明确", "description": "交货日期应具体明确"},
+        {"id": "DATE-C06", "name": "验收日期不明确", "description": "验收期限应明确"},
+        {"id": "DATE-C07", "name": "质保期不明确", "description": "质保期应明确起算点和时长"},
+        {"id": "DATE-C08", "name": "日期格式不统一", "description": "合同中的日期格式应统一"},
+        {"id": "DATE-C09", "name": "日期不存在", "description": "合同中的日期须是有效日历日期（2月30日 这类笔误要指出）"}
+      ]
+    },
+    "BREACH": {
+      "name": "违约责任",
+      "description": "检查违约责任条款的合理性",
+      "enabled": true,
+      "severity": "warning",
+      "rules": [
+        {"id": "BREACH-001", "name": "违约金上限缺失", "description": "应约定违约金上限"},
+        {"id": "BREACH-002", "name": "赔偿范围不明确", "description": "应明确赔偿范围（直接损失/间接损失）"},
+        {"id": "BREACH-003", "name": "单方面违约责任", "description": "违约责任应双向对等"},
+        {"id": "BREACH-004", "name": "解除权不明确", "description": "应约定合同解除条件和程序"},
+        {"id": "BREACH-005", "name": "救济措施缺失", "description": "应约定违约后的具体救济措施"}
+      ]
+    },
+    "RISK": {
+      "name": "风险条款",
+      "description": "识别合同中的高风险条款",
+      "enabled": true,
+      "severity": "warning",
+      "rules": [
+        {"id": "RISK-001", "name": "无限责任条款", "description": "避免约定无上限的赔偿责任"},
+        {"id": "RISK-002", "name": "单方免责条款", "description": "避免单方面免除一方责任的条款"},
+        {"id": "RISK-003", "name": "排他管辖条款", "description": "注意排他性管辖约定的影响"},
+        {"id": "RISK-004", "name": "自动续约条款", "description": "注意自动续约的条件和通知义务"},
+        {"id": "RISK-005", "name": "竞业限制条款", "description": "竞业限制应有合理范围和补偿"},
+        {"id": "RISK-006", "name": "知识产权归属不清", "description": "应明确约定知识产权归属"},
+        {"id": "RISK-007", "name": "保密义务不对等", "description": "保密义务应双向对等"},
+        {"id": "RISK-008", "name": "验收标准模糊", "description": "验收标准应具体可量化"},
+        {"id": "RISK-009", "name": "付款条件过于苛刻", "description": "付款条件应合理公平"},
+        {"id": "RISK-010", "name": "争议解决方式不利", "description": "争议解决方式应便利双方"}
+      ]
+    },
+    "LAW": {
+      "name": "法律引用",
+      "description": "检查法律引用的准确性和时效性",
+      "enabled": true,
+      "severity": "warning",
+      "rules": [
+        {"id": "LAW-001", "name": "法律名称错误", "description": "引用的法律名称应准确"},
+        {"id": "LAW-002", "name": "法律条款引用错误", "description": "引用的法律条款应准确"},
+        {"id": "LAW-003", "name": "仲裁机构名称错误", "description": "仲裁机构名称应完整准确"},
+        {"id": "LAW-004", "name": "管辖法院不明确", "description": "管辖法院应明确具体"},
+        {"id": "LAW-005", "name": "法律引用过时", "description": "应引用现行有效的法律法规"}
+      ]
+    },
+    "WORD-C": {
+      "name": "措辞规范",
+      "description": "检查合同措辞的规范性和准确性",
+      "enabled": true,
+      "severity": "info",
+      "rules": [
+        {"id": "WORD-C01", "name": "歧义表述", "description": "避免使用有歧义的表述"},
+        {"id": "WORD-C02", "name": "口语化用词", "description": "合同应使用书面语"},
+        {"id": "WORD-C03", "name": "模糊用词", "description": "避免使用'大约'、'左右'等模糊词"},
+        {"id": "WORD-C04", "name": "矛盾条款", "description": "合同条款之间不应相互矛盾"},
+        {"id": "WORD-C05", "name": "定义不一致", "description": "同一术语在合同中的定义应一致"},
+        {"id": "WORD-C06", "name": "标点符号错误", "description": "标点符号使用应规范"},
+        {"id": "WORD-C07", "name": "错别字", "description": "合同不应有错别字"},
+        {"id": "WORD-C08", "name": "数字格式不统一", "description": "数字格式应统一规范"},
+        {"id": "WORD-C09", "name": "法律风险表述", "description": "命中敏感词库 legal_risk 组（违法/违规/贿赂/逃税等）"},
+        {"id": "WORD-C10", "name": "财务风险表述", "description": "命中敏感词库 financial_risk 组（无偿/免息/高利贷/砍头息等）"},
+        {"id": "WORD-C11", "name": "加重责任表述", "description": "命中敏感词库 liability_risk 组（无限责任/连带责任/不可撤销等）"},
+        {"id": "WORD-C12", "name": "敏感信息", "description": "命中敏感词库 sensitive_info 组（身份证号/银行账号/密钥等）"}
+      ]
+    },
+    "FMT-C": {
+      "name": "格式规范",
+      "description": "检查合同格式的规范性",
+      "enabled": true,
+      "severity": "info",
+      "rules": [
+        {"id": "FMT-C01", "name": "条款编号不连续", "description": "条款编号应连续"},
+        {"id": "FMT-C02", "name": "签章位置不规范", "description": "签章位置应预留充足空间"},
+        {"id": "FMT-C03", "name": "骑缝章位置缺失", "description": "多页合同应预留骑缝章位置"},
+        {"id": "FMT-C04", "name": "附件清单缺失", "description": "有附件的合同应列明附件清单"},
+        {"id": "FMT-C05", "name": "页码缺失", "description": "多页合同应标注页码"}
+      ]
+    },
+    "USER-C": {
+      "name": "自定义规则",
+      "description": "用户自定义的合同审核规则",
+      "enabled": true,
+      "severity": "info",
+      "rules": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "template_id": "listed-company-major-asset-restructuring",
+  "institution_type": "listed-company",
+  "announcement_type": "major-asset-restructuring",
+  "name_cn": "重大资产重组公告",
+  "name_en": "Major Asset Restructuring Announcement",
+  "description": "上市公司重大资产重组公告模板，含交易对方、标的资产、交易价格、对价支付及重组方案",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《上市公司重大资产重组管理办法》《上市公司信息披露管理办法》及沪深北交易所股票上市规则",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "restructuring_type", "label": "重组方式", "type": "enum", "required": true, "options": ["发行股份购买资产", "现金购买资产", "资产置换", "资产出售", "资产剥离", "吸收合并", "分立"]},
+    {"key": "trading_counterparty", "label": "交易对方", "type": "string", "required": true},
+    {"key": "target_asset", "label": "标的资产", "type": "string", "required": true},
+    {"key": "asset_nature", "label": "标的资产性质", "type": "enum", "options": ["股权", "经营性资产", "债权", "其他"]},
+    {"key": "transaction_price", "label": "交易价格", "type": "currency", "unit": "元", "required": true},
+    {"key": "payment_method", "label": "对价支付方式", "type": "enum", "required": true, "options": ["发行股份", "现金", "股份+现金", "可转债", "其他"]},
+    {"key": "share_issuance_price", "label": "股份发行价格", "type": "currency", "unit": "元/股"},
+    {"key": "share_issuance_quantity", "label": "股份发行数量", "type": "number", "unit": "股"},
+    {"key": "valuation_basis", "label": "评估基准日及评估值", "type": "text", "required": true},
+    {"key": "performance_commitment", "label": "业绩承诺与补偿安排", "type": "text"},
+    {"key": "is_related_transaction", "label": "是否构成关联交易", "type": "boolean", "required": true},
+    {"key": "is_restructuring_listed_company", "label": "是否构成重组上市", "type": "boolean", "default": false},
+    {"key": "suspension_status", "label": "股票停复牌安排", "type": "text"},
+    {"key": "risk_factors", "label": "风险因素", "type": "text", "required": true},
+    {"key": "next_step_arrangement", "label": "后续工作安排", "type": "text"},
+    {"key": "board_review_date", "label": "董事会审议日期", "type": "date", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}重大资产重组公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司及全体董事保证本公告内容真实、准确、完整，不存在虚假记载、误导性陈述或重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带的法律责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、本次交易方案概述",
+        "level": "H2",
+        "body": "公司拟通过${restructuring_type}的方式，向${trading_counterparty}购买/出售${target_asset}（${asset_nature}），交易对价为${transaction_price}元，以${payment_method}方式支付。${suspension_status}",
+        "subsections": [
+          {
+            "heading": "交易方案要点",
+            "level": "H3",
+            "table": {
+              "caption": "本次交易方案要点",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["重组方式", "${restructuring_type}"],
+                ["交易对方", "${trading_counterparty}"],
+                ["标的资产", "${target_asset}"],
+                ["交易价格", "${transaction_price}元"],
+                ["对价支付方式", "${payment_method}"],
+                ["股份发行价格", "${share_issuance_price}元/股"],
+                ["股份发行数量", "${share_issuance_quantity}股"],
+                ["是否构成关联交易", "${is_related_transaction}"],
+                ["是否构成重组上市", "${is_restructuring_listed_company}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、交易对方基本情况",
+        "level": "H2",
+        "body": "交易对方${trading_counterparty}的基本情况、产权及控制关系详见公司同日披露的《重大资产购买/出售报告书（草案）》。"
+      },
+      {
+        "heading": "三、交易标的基本情况",
+        "level": "H2",
+        "body": "标的资产${target_asset}的基本情况：\n资产性质：${asset_nature}\n评估情况：${valuation_basis}"
+      },
+      {
+        "heading": "四、定价依据及交易价格",
+        "level": "H2",
+        "body": "本次交易以具有证券业务资格的评估机构出具的评估结果为定价参考，${valuation_basis}。经交易双方协商，本次交易价格为${transaction_price}元。"
+      },
+      {
+        "heading": "五、业绩承诺与补偿安排",
+        "level": "H2",
+        "body": "${performance_commitment}"
+      },
+      {
+        "heading": "六、本次交易构成关联交易/重组上市的说明",
+        "level": "H2",
+        "body": "本次交易是否构成关联交易：${is_related_transaction}。是否构成《上市公司重大资产重组管理办法》第十三条规定的重组上市：${is_restructuring_listed_company}。具体说明详见报告书。"
+      },
+      {
+        "heading": "七、风险因素",
+        "level": "H2",
+        "body": "${risk_factors}"
+      },
+      {
+        "heading": "八、本次交易的审批程序及后续工作安排",
+        "level": "H2",
+        "body": "本次重组已于${board_review_date}经公司董事会审议通过，尚需履行股东大会审议及监管机构核准/注册等程序。${next_step_arrangement}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "重大资产重组", "并购"]}
+}

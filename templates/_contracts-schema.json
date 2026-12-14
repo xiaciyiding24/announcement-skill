@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contract Template Schema",
+  "description": "合同模板 JSON Schema，定义 assets/templates/contracts/<类型>/<模板>.json 的结构",
+  "type": "object",
+  "required": ["template_id", "contract_type", "name_cn", "fields", "clauses"],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "description": "模板唯一 ID，格式 contract-<类型>-<名称>，如 contract-procurement-standard",
+      "pattern": "^contract-[a-z][a-z0-9-]*$"
+    },
+    "contract_type": {
+      "type": "string",
+      "description": "合同类型",
+      "enum": ["procurement", "sales", "service", "labor", "loan", "guarantee", "lease", "partnership", "consulting", "construction", "general"]
+    },
+    "name_cn": {"type": "string", "description": "合同中文名"},
+    "name_en": {"type": "string", "description": "合同英文名"},
+    "description": {"type": "string", "description": "模板说明"},
+    "style_preset": {
+      "type": "string",
+      "enum": ["government-redhead", "listed-disclosure", "commercial-clean"],
+      "description": "默认风格预设"
+    },
+    "regulation_basis": {"type": "string", "description": "法规依据"},
+    "fields": {
+      "type": "array",
+      "description": "合同需要收集的字段列表",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "type"],
+        "properties": {
+          "key": {"type": "string", "description": "字段标识符，如 party_a_name"},
+          "label": {"type": "string", "description": "字段中文名，如 甲方名称"},
+          "type": {
+            "type": "string",
+            "enum": ["string", "text", "number", "date", "date_range", "enum", "boolean", "currency", "percentage", "table", "address", "phone", "email", "id_number"],
+            "description": "字段类型"
+          },
+          "required": {"type": "boolean", "default": false},
+          "default": {"description": "默认值"},
+          "placeholder": {"type": "string", "description": "输入提示"},
+          "pattern": {"type": "string", "description": "正则校验"},
+          "options": {
+            "type": "array",
+            "description": "enum 类型的选项列表",
+            "items": {"type": "string"}
+          },
+          "unit": {"type": "string", "description": "单位"},
+          "help": {"type": "string", "description": "字段帮助说明"},
+          "party": {
+            "type": "string",
+            "enum": ["party_a", "party_b", "both", "third_party"],
+            "description": "字段归属方（甲方/乙方/双方/第三方）"
+          },
+          "sensitive": {"type": "boolean", "default": false, "description": "是否为敏感信息（需脱敏）"}
+        }
+      }
+    },
+    "clauses": {
+      "type": "object",
+      "description": "合同条款模板定义",
+      "required": ["signatures"],
+      "properties": {
+        "preamble": {"type": "string", "description": "合同前言/鉴于条款模板"},
+        "definitions": {"type": "string", "description": "定义条款模板"},
+        "subject_matter": {"type": "string", "description": "标的条款模板"},
+        "price_payment": {"type": "string", "description": "价款与支付条款模板"},
+        "delivery": {"type": "string", "description": "交付条款模板"},
+        "acceptance": {"type": "string", "description": "验收条款模板"},
+        "warranty": {"type": "string", "description": "质保条款模板"},
+        "liability": {"type": "string", "description": "违约责任条款模板"},
+        "confidentiality": {"type": "string", "description": "保密条款模板"},
+        "intellectual_property": {"type": "string", "description": "知识产权条款模板"},
+        "termination": {"type": "string", "description": "终止条款模板"},
+        "dispute": {"type": "string", "description": "争议解决条款模板"},
+        "force_majeure": {"type": "string", "description": "不可抗力条款模板"},
+        "miscellaneous": {"type": "string", "description": "其他约定条款模板"},
+        "signatures": {"type": "string", "description": "签署栏模板"}
+      }
+    },
+    "risk_checks": {
+      "type": "array",
+      "description": "该模板需要检查的风险项",
+      "items": {"type": "string"}
+    },
+    "required_clauses": {
+      "type": "array",
+      "description": "该类型合同的必备条款列表",
+      "items": {"type": "string"}
+    },
+    "fonts": {
+      "type": "object",
+      "description": "字体配置，可继承预设并局部覆盖",
+      "properties": {
+        "inherits": {"type": "string", "enum": ["government-redhead", "listed-disclosure", "commercial-clean"]},
+        "title": {"type": "object"},
+        "subtitle": {"type": "object"},
+        "h1": {"type": "object"},
+        "h2": {"type": "object"},
+        "h3": {"type": "object"},
+        "body": {"type": "object"},
+        "table_header": {"type": "object"},
+        "table_cell": {"type": "object"},
+        "caption": {"type": "object"},
+        "signature": {"type": "object"}
+      }
+    },
+    "page": {
+      "type": "object",
+      "description": "页面设置覆盖（合同默认 A4 纵向，页边距 3cm）",
+      "properties": {
+        "margin": {"type": "object"},
+        "header_distance": {"type": "number"},
+        "footer_distance": {"type": "number"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "元数据",
+      "properties": {
+        "version": {"type": "string"},
+        "created_at": {"type": "string", "format": "date"},
+        "updated_at": {"type": "string", "format": "date"},
+        "source": {"type": "string", "description": "模板来源：manual/crawled/uploaded"},
+        "source_url": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "template_id": "institution-recruitment",
+  "institution_type": "institution",
+  "announcement_type": "recruitment",
+  "name_cn": "事业单位公开招聘公告",
+  "name_en": "Public Institution Recruitment Announcement",
+  "description": "事业单位（学校、医院、科研院所等）面向社会公开招聘工作人员公告模板，采用红头公文格式",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《事业单位人事管理条例》（国务院令第652号）、《事业单位公开招聘人员暂行规定》（人事部令第6号）",
+  "fields": [
+    {"key": "institution_name", "label": "单位全称", "type": "string", "required": true, "placeholder": "如：XX市第一人民医院 / XX研究院"},
+    {"key": "document_no", "label": "发文字号", "type": "string", "placeholder": "如：XX人〔2026〕XX号"},
+    {"key": "institution_overview", "label": "单位简介", "type": "text", "required": true},
+    {"key": "recruitment_count", "label": "招聘总人数", "type": "number", "unit": "人", "required": true},
+    {"key": "positions", "label": "招聘岗位明细", "type": "table", "required": true},
+    {"key": "education_requirement", "label": "学历要求", "type": "text", "required": true, "placeholder": "如：本科及以上学历"},
+    {"key": "major_requirement", "label": "专业要求", "type": "text", "required": true},
+    {"key": "age_requirement", "label": "年龄要求", "type": "text", "placeholder": "如：35周岁及以下"},
+    {"key": "other_qualifications", "label": "其他条件", "type": "text"},
+    {"key": "application_period", "label": "报名时间", "type": "date_range", "required": true},
+    {"key": "application_method", "label": "报名方式", "type": "text", "required": true, "placeholder": "如：网上报名 / 现场报名"},
+    {"key": "application_materials", "label": "报名所需材料", "type": "text", "required": true},
+    {"key": "exam_method", "label": "考试方式", "type": "text", "required": true, "placeholder": "如：笔试+面试"},
+    {"key": "exam_arrangement", "label": "考试安排", "type": "text"},
+    {"key": "treatment", "label": "聘用待遇", "type": "text", "required": true},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "contact_address", "label": "联系地址", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${institution_name}公开招聘工作人员公告", "level": "H1"},
+    "subtitle": {"text": "${document_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "${institution_name}文件"
+    },
+    "sections": [
+      {
+        "heading": "一、单位简介",
+        "level": "H2",
+        "body": "${institution_name}（单位基本情况介绍）：${institution_overview}"
+      },
+      {
+        "heading": "二、招聘岗位及条件",
+        "level": "H2",
+        "body": "本次公开招聘工作人员共${recruitment_count}名，具体岗位及条件如下：",
+        "subsections": [
+          {
+            "heading": "招聘岗位表",
+            "level": "H3",
+            "table": {
+              "caption": "招聘岗位明细表",
+              "columns": ["岗位名称", "招聘人数", "学历要求", "专业要求", "其他要求"],
+              "rows_template": "${positions}"
+            }
+          },
+          {
+            "heading": "基本条件",
+            "level": "H3",
+            "body": "1. 具有中华人民共和国国籍；\n2. 遵守宪法和法律；\n3. 具有良好的品行；\n4. 岗位所需的专业或技能条件：\n　（1）学历要求：${education_requirement}\n　（2）专业要求：${major_requirement}\n　（3）年龄要求：${age_requirement}\n　（4）其他条件：${other_qualifications}\n5. 适应岗位要求的身体条件。"
+          }
+        ]
+      },
+      {
+        "heading": "三、报名安排",
+        "level": "H2",
+        "body": "1. 报名时间：${application_period}\n2. 报名方式：${application_method}\n3. 报名所需材料：\n${application_materials}"
+      },
+      {
+        "heading": "四、考试方式",
+        "level": "H2",
+        "body": "本次招聘考试采取${exam_method}方式进行。\n\n${exam_arrangement}"
+      },
+      {
+        "heading": "五、聘用待遇",
+        "level": "H2",
+        "body": "${treatment}"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n联系地址：${contact_address}"
+      }
+    ],
+    "signature": {
+      "text_template": "${institution_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["事业单位", "招聘", "红头公文"]}
+}

@@ -1,0 +1,57 @@
+{
+  "template_id": "bank-executive-change",
+  "institution_type": "bank",
+  "announcement_type": "executive-change",
+  "name_cn": "银行高管变动公告",
+  "name_en": "Bank Executive Change Announcement",
+  "description": "银行业金融机构董事及高级管理人员变动公告模板，含变动人员基本情况、变动情况及任职资格核准情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《商业银行法》及原银保监会《银行业金融机构董事和高级管理人员任职资格管理办法》",
+  "fields": [
+    {"key": "bank_full_name", "label": "银行全称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "changer_name", "label": "变动人姓名", "type": "string", "required": true},
+    {"key": "former_position", "label": "原职务", "type": "string", "required": true},
+    {"key": "new_position", "label": "新职务（或离任）", "type": "string", "required": true, "placeholder": "如：行长、副行长、离任"},
+    {"key": "change_reason", "label": "变动原因", "type": "text", "required": true},
+    {"key": "change_date", "label": "变动日期", "type": "date", "required": true},
+    {"key": "qualification_approval_status", "label": "任职资格核准情况", "type": "text", "required": true},
+    {"key": "changer_brief", "label": "变动人员基本情况", "type": "text", "required": true},
+    {"key": "other_explanation", "label": "其他说明", "type": "text"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${bank_full_name}关于高级管理人员变动的公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本行董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、变动人员基本情况",
+        "level": "H2",
+        "body": "姓名：${changer_name}\n${changer_brief}"
+      },
+      {
+        "heading": "二、变动情况说明",
+        "level": "H2",
+        "body": "因${change_reason}，经本行董事会审议通过，${changer_name}自${change_date}起不再担任${former_position}，${new_position}。"
+      },
+      {
+        "heading": "三、任职资格核准情况",
+        "level": "H2",
+        "body": "${qualification_approval_status}"
+      },
+      {
+        "heading": "四、其他说明",
+        "level": "H2",
+        "body": "${other_explanation}"
+      }
+    ],
+    "signature": {"text_template": "${bank_full_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["银行", "高管", "变动", "任职资格"]}
+}

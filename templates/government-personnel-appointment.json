@@ -1,0 +1,173 @@
+{
+  "template_id": "government-personnel-appointment",
+  "institution_type": "government",
+  "announcement_type": "personnel-appointment",
+  "name_cn": "人事任免公告",
+  "name_en": "Personnel Appointment Announcement",
+  "description": "政府机关人事任免公告模板，依据GB/T 9704-2012《党政机关公文格式》",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《党政领导干部选拔任用工作条例》《公务员法》、《党政机关公文处理工作条例》",
+  "fields": [
+    {
+      "key": "issuing_authority",
+      "label": "发文机关",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "document_no",
+      "label": "发文字号",
+      "type": "string",
+      "required": true,
+      "placeholder": "如：XX任字〔2024〕XX号"
+    },
+    {
+      "key": "document_type",
+      "label": "公文种类",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "决定",
+        "通知",
+        "命令"
+      ],
+      "default": "通知"
+    },
+    {
+      "key": "appointment_action",
+      "label": "任免类型",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "任命",
+        "免去",
+        "任免",
+        "职务调整",
+        "退休",
+        "辞职"
+      ]
+    },
+    {
+      "key": "appointees",
+      "label": "任免人员名单",
+      "type": "table",
+      "required": true
+    },
+    {
+      "key": "issuing_date",
+      "label": "成文日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "effective_date",
+      "label": "生效日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "decision_authority",
+      "label": "决定机关",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "meeting_type",
+      "label": "会议形式",
+      "type": "enum",
+      "options": [
+        "党委会议",
+        "政府常务会议",
+        "人大常委会",
+        "其他"
+      ]
+    },
+    {
+      "key": "meeting_date",
+      "label": "会议日期",
+      "type": "date"
+    },
+    {
+      "key": "print_date",
+      "label": "印发日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "issued_to",
+      "label": "主送机关",
+      "type": "string"
+    },
+    {
+      "key": "cc_list",
+      "label": "抄送机关",
+      "type": "string"
+    }
+  ],
+  "structure": {
+    "title": {
+      "text": "${issuing_authority}关于${appointment_action}工作人员的${document_type}",
+      "level": "H1"
+    },
+    "subtitle": {
+      "text": "${document_no}",
+      "level": "H2"
+    },
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "${issuing_authority}文件"
+    },
+    "sections": [
+      {
+        "heading": "主送机关",
+        "level": "H2",
+        "body": "${issued_to}："
+      },
+      {
+        "heading": "任免决定",
+        "level": "H2",
+        "body": "经${decision_authority}${meeting_type:+${meeting_type}}于${meeting_date}研究决定："
+      },
+      {
+        "heading": "任免人员名单",
+        "level": "H2",
+        "table": {
+          "caption": "任免人员名单",
+          "columns": [
+            "序号",
+            "姓名",
+            "原任职务",
+            "新任职务",
+            "任免类型"
+          ],
+          "rows_template": "${appointees}"
+        }
+      },
+      {
+        "heading": "执行要求",
+        "level": "H2",
+        "body": "上述人员${appointment_action}自${effective_date}起执行。请按有关规定办理交接手续。"
+      },
+      {
+        "heading": "抄送",
+        "level": "H2",
+        "body": "${cc_list}"
+      }
+    ],
+    "signature": {
+      "text_template": "${issuing_authority}\n${issuing_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-07-28",
+    "updated_at": "2026-07-28",
+    "source": "manual",
+    "tags": [
+      "政府",
+      "人事任免",
+      "红头公文"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "template_id": "foreign-representative-close",
+  "institution_type": "foreign",
+  "announcement_type": "representative-close",
+  "name_cn": "外国企业代表处关闭公告",
+  "name_en": "Foreign Enterprise Representative Office Closure Announcement",
+  "description": "外国企业常驻代表机构关闭公告模板，含关闭决定、关闭原因、债务合同处理及员工安置",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《外国企业常驻代表机构登记管理条例》",
+  "fields": [
+    {"key": "rep_office_name_cn", "label": "代表处中文名称", "type": "string", "required": true},
+    {"key": "rep_office_name_en", "label": "代表处英文名称", "type": "string"},
+    {"key": "foreign_enterprise_name", "label": "外国企业名称", "type": "string", "required": true},
+    {"key": "registration_no", "label": "登记证号", "type": "string"},
+    {"key": "close_reason", "label": "关闭原因", "type": "text", "required": true},
+    {"key": "close_date", "label": "关闭日期", "type": "date", "required": true},
+    {"key": "debt_settlement_arrangement", "label": "债务清算安排", "type": "text", "required": true},
+    {"key": "contract_handling_arrangement", "label": "未履行合同处理安排", "type": "text"},
+    {"key": "employee_settlement_plan", "label": "员工安置方案", "type": "text", "required": true},
+    {"key": "subsequent_matters", "label": "后续事宜", "type": "text", "required": true},
+    {"key": "contact_info", "label": "联系方式", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${rep_office_name_cn}关闭公告", "level": "H1"},
+    "subtitle": {"text": "Closure Announcement of ${rep_office_name_en}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、关闭决定",
+        "level": "H2",
+        "body": "代表处名称：${rep_office_name_cn}（${rep_office_name_en}）\n所属外国企业：${foreign_enterprise_name}${registration_no:+\n登记证号：${registration_no}}\n关闭日期：${close_date}\n根据《外国企业常驻代表机构登记管理条例》的规定，经相关决策程序审议通过，${rep_office_name_cn}决定自${close_date}起关闭。"
+      },
+      {
+        "heading": "二、关闭原因",
+        "level": "H2",
+        "body": "${close_reason}"
+      },
+      {
+        "heading": "三、债务及合同处理",
+        "level": "H2",
+        "body": "债务清算安排：${debt_settlement_arrangement}\n未履行合同处理安排：${contract_handling_arrangement}"
+      },
+      {
+        "heading": "四、员工安置",
+        "level": "H2",
+        "body": "${employee_settlement_plan}"
+      },
+      {
+        "heading": "五、后续事宜",
+        "level": "H2",
+        "body": "${subsequent_matters}\n如有任何疑问或债权债务事宜，请通过以下方式联系：\n${contact_info}"
+      }
+    ],
+    "signature": {"text_template": "${rep_office_name_cn}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["外资", "代表处", "关闭"]}
+}

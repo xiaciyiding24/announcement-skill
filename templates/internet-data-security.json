@@ -1,0 +1,92 @@
+{
+  "template_id": "internet-data-security",
+  "institution_type": "internet",
+  "announcement_type": "data-security",
+  "name_cn": "数据安全公告",
+  "name_en": "Data Security Announcement",
+  "description": "互联网平台数据安全公告模板，含数据安全事件披露或合规说明",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《网络安全法》《数据安全法》《个人信息保护法》《互联网信息服务算法推荐管理规定》",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "platform_name", "label": "平台名称", "type": "string", "required": true},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "announcement_type", "label": "公告类型", "type": "enum", "required": true, "options": ["数据安全事件披露", "数据安全合规声明", "个人信息保护政策更新", "算法备案公告", "数据出境合规公告"]},
+    {"key": "event_nature", "label": "事件性质", "type": "enum", "options": ["一般数据安全事件", "较大数据安全事件", "重大数据安全事件", "特别重大数据安全事件", "合规声明", "无事件"]},
+    {"key": "discovery_time", "label": "发现时间", "type": "date"},
+    {"key": "event_time", "label": "事件发生时间", "type": "date_range"},
+    {"key": "event_summary", "label": "事件概述", "type": "text", "required": true},
+    {"key": "affected_data_scope", "label": "涉及数据范围", "type": "text", "required": true, "placeholder": "如：用户注册信息、订单数据、登录凭证"},
+    {"key": "affected_user_count", "label": "受影响用户数量", "type": "number", "unit": "人"},
+    {"key": "data_categories", "label": "涉及数据类别", "type": "enum", "options": ["一般数据", "重要数据", "核心数据", "个人信息", "敏感个人信息"], "required": true},
+    {"key": "event_cause", "label": "事件原因", "type": "text", "required": true},
+    {"key": "impact_assessment", "label": "影响评估", "type": "text", "required": true},
+    {"key": "emergency_response", "label": "应急处置措施", "type": "text", "required": true},
+    {"key": "rectification_measures", "label": "整改措施", "type": "text", "required": true},
+    {"key": "user_protection_advice", "label": "用户防护建议", "type": "text"},
+    {"key": "reporting_status", "label": "监管报告情况", "type": "text"},
+    {"key": "compensation_plan", "label": "用户补偿方案", "type": "text"},
+    {"key": "contact_email", "label": "联系邮箱", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "客服电话", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于${announcement_type}的公告", "level": "H1"},
+    "subtitle": {"text": "平台：${platform_name}  公告日期：${publish_date}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、公告背景",
+        "level": "H2",
+        "body": "${company_name}（统一社会信用代码：${uscc}）运营的${platform_name}平台，根据《网络安全法》《数据安全法》《个人信息保护法》等相关法律法规要求，现就${announcement_type}事宜公告如下。"
+      },
+      {
+        "heading": "二、事件/事项概述",
+        "level": "H2",
+        "body": "事件性质：${event_nature}\n发现时间：${discovery_time}\n事件发生时间：${event_time}\n\n${event_summary}",
+        "subsections": [
+          {
+            "heading": "涉及数据基本情况",
+            "level": "H3",
+            "table": {
+              "caption": "涉及数据基本情况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["涉及数据范围", "${affected_data_scope}"],
+                ["受影响用户数量", "${affected_user_count}人"],
+                ["数据类别", "${data_categories}"],
+                ["事件性质", "${event_nature}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、事件原因及影响评估",
+        "level": "H2",
+        "body": "1.事件原因：${event_cause}\n2.影响评估：${impact_assessment}"
+      },
+      {
+        "heading": "四、应急处置与整改措施",
+        "level": "H2",
+        "body": "1.应急处置措施：${emergency_response}\n2.整改措施：${rectification_measures}\n3.监管报告情况：${reporting_status}"
+      },
+      {
+        "heading": "五、用户补偿方案",
+        "level": "H2",
+        "body": "${compensation_plan}"
+      },
+      {
+        "heading": "六、用户防护建议",
+        "level": "H2",
+        "body": "${user_protection_advice}"
+      },
+      {
+        "heading": "七、后续承诺与联系方式",
+        "level": "H2",
+        "body": "${company_name}将严格遵守《网络安全法》《数据安全法》《个人信息保护法》等相关法律法规，持续加强数据安全与个人信息保护工作，定期开展安全合规审计，切实保障用户数据安全。\n\n如用户对本公告内容有任何疑问，可通过以下方式联系我们：\n联系邮箱：${contact_email}\n客服电话：${contact_phone}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["互联网", "数据安全"]}
+}

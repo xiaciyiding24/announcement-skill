@@ -1,0 +1,273 @@
+{
+  "template_id": "pension-annual-report",
+  "institution_type": "pension",
+  "announcement_type": "annual-report",
+  "name_cn": "社保/养老基金年度报告",
+  "name_en": "Social Security / Pension Fund Annual Report",
+  "description": "全国社会保障基金、基本养老保险基金等社保养老基金年度报告模板",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《全国社会保障基金条例》",
+  "fields": [
+    {
+      "key": "fund_name",
+      "label": "基金名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "fund_manager",
+      "label": "管理人",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "report_period",
+      "label": "报告期",
+      "type": "date_range",
+      "required": true
+    },
+    {
+      "key": "publish_date",
+      "label": "公告日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "total_assets",
+      "label": "基金资产总额",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "total_liabilities",
+      "label": "基金负债",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "fund_equity",
+      "label": "基金权益",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "investment_income",
+      "label": "投资收益",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "investment_return_rate",
+      "label": "投资收益率",
+      "type": "percentage",
+      "unit": "%",
+      "required": true
+    },
+    {
+      "key": "previous_return_rate",
+      "label": "上年投资收益率",
+      "type": "percentage",
+      "unit": "%"
+    },
+    {
+      "key": "fiscal_subsidy",
+      "label": "财政补贴收入",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "contribution_income",
+      "label": "缴费收入",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "expenditure",
+      "label": "支出",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "asset_allocation_equity",
+      "label": "权益类资产配置比例",
+      "type": "percentage",
+      "unit": "%"
+    },
+    {
+      "key": "asset_allocation_fixed_income",
+      "label": "固定收益类资产配置比例",
+      "type": "percentage",
+      "unit": "%"
+    },
+    {
+      "key": "asset_allocation_other",
+      "label": "其他资产配置比例",
+      "type": "percentage",
+      "unit": "%"
+    },
+    {
+      "key": "investment_operation_description",
+      "label": "投资运营情况说明",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "risk_management_description",
+      "label": "风险管理情况",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "structure": {
+    "title": {
+      "text": "${fund_name}${report_period}年度报告",
+      "level": "H1"
+    },
+    "subtitle": {
+      "text": "管理人：${fund_manager}",
+      "level": "H2"
+    },
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金名称：${fund_name}  管理人：${fund_manager}"
+    },
+    "sections": [
+      {
+        "heading": "一、基金基本情况",
+        "level": "H2",
+        "body": "1.基金名称：${fund_name}\n2.管理人：${fund_manager}\n3.报告期：${report_period}\n4.基金资产总额：${total_assets}元\n5.基金权益：${fund_equity}元\n6.投资收益率：${investment_return_rate}%\n\n本报告依据《全国社会保障基金条例》及相关规定编制。"
+      },
+      {
+        "heading": "二、基金财务状况",
+        "level": "H2",
+        "body": "报告期末基金财务状况如下：",
+        "subsections": [
+          {
+            "heading": "基金资产负债情况",
+            "level": "H3",
+            "table": {
+              "caption": "基金资产负债情况（单位：元）",
+              "columns": [
+                "项目",
+                "本期金额",
+                "上期金额"
+              ],
+              "rows": [
+                [
+                  "基金资产总额",
+                  "${total_assets}",
+                  "-"
+                ],
+                [
+                  "基金负债",
+                  "${total_liabilities}",
+                  "-"
+                ],
+                [
+                  "基金权益",
+                  "${fund_equity}",
+                  "-"
+                ],
+                [
+                  "投资收益",
+                  "${investment_income}",
+                  "-"
+                ],
+                [
+                  "财政补贴收入",
+                  "${fiscal_subsidy}",
+                  "-"
+                ],
+                [
+                  "缴费收入",
+                  "${contribution_income}",
+                  "-"
+                ],
+                [
+                  "支出",
+                  "${expenditure}",
+                  "-"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、投资运营情况",
+        "level": "H2",
+        "body": "1.投资收益率：本期${investment_return_rate}%，上年${previous_return_rate}%。\n2.资产配置情况：权益类资产${asset_allocation_equity}%，固定收益类资产${asset_allocation_fixed_income}%，其他资产${asset_allocation_other}%。\n3.投资运营情况说明：\n${investment_operation_description}",
+        "subsections": [
+          {
+            "heading": "投资业绩与资产配置",
+            "level": "H3",
+            "table": {
+              "caption": "投资业绩与资产配置",
+              "columns": [
+                "指标",
+                "本期数",
+                "上期数"
+              ],
+              "rows": [
+                [
+                  "投资收益率",
+                  "${investment_return_rate}%",
+                  "${previous_return_rate}%"
+                ],
+                [
+                  "投资收益",
+                  "${investment_income}元",
+                  "-"
+                ],
+                [
+                  "权益类资产配置比例",
+                  "${asset_allocation_equity}%",
+                  "-"
+                ],
+                [
+                  "固定收益类资产配置比例",
+                  "${asset_allocation_fixed_income}%",
+                  "-"
+                ],
+                [
+                  "其他资产配置比例",
+                  "${asset_allocation_other}%",
+                  "-"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、风险管理",
+        "level": "H2",
+        "body": "${risk_management_description}"
+      },
+      {
+        "heading": "五、收益分配",
+        "level": "H2",
+        "body": "本基金收益分配按照《全国社会保障基金条例》及相关规定执行，收益主要用于补充社会保障支出，具体分配方案由财政部门确定。"
+      }
+    ],
+    "signature": {
+      "text_template": "管理人：${fund_manager}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-07-28",
+    "updated_at": "2026-07-28",
+    "source": "manual",
+    "tags": [
+      "社保",
+      "养老基金",
+      "年报"
+    ]
+  }
+}

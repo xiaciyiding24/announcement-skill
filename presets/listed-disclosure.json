@@ -1,0 +1,116 @@
+{
+  "preset_id": "listed-disclosure",
+  "name_cn": "上市公司规范披露风格",
+  "name_en": "Listed Company Disclosure Style",
+  "description": "证监会信息披露规范，黑体标题+宋体正文，适用于上市公司、城投、券商、基金等披露类公告",
+  "applicable_institutions": ["listed-company", "city-investment", "securities", "fund-public", "fund-private", "reits", "overseas-listed", "bank"],
+  "fonts": {
+    "title": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 36,
+      "bold": true,
+      "align": "center",
+      "color": "000000",
+      "spaceAfter": 240
+    },
+    "subtitle": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 28,
+      "bold": true,
+      "align": "center",
+      "color": "000000",
+      "spaceAfter": 180
+    },
+    "h1": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 28,
+      "bold": true,
+      "color": "000000",
+      "spaceBefore": 240,
+      "spaceAfter": 120
+    },
+    "h2": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 24,
+      "bold": true,
+      "color": "000000",
+      "spaceBefore": 180,
+      "spaceAfter": 100
+    },
+    "h3": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 24,
+      "bold": true,
+      "color": "000000",
+      "spaceBefore": 120,
+      "spaceAfter": 80
+    },
+    "body": {
+      "font": {"cn": "SimSun", "en": "Times New Roman"},
+      "size": 24,
+      "color": "000000",
+      "align": "justify",
+      "indent": 480,
+      "lineSpacing": 312
+    },
+    "table_header": {
+      "font": {"cn": "SimHei", "en": "Times New Roman"},
+      "size": 21,
+      "bold": true,
+      "align": "center",
+      "color": "000000",
+      "bgColor": "D9D9D9"
+    },
+    "table_cell": {
+      "font": {"cn": "SimSun", "en": "Times New Roman"},
+      "size": 21,
+      "align": "left",
+      "color": "000000"
+    },
+    "caption": {
+      "font": {"cn": "SimSun", "en": "Times New Roman"},
+      "size": 21,
+      "italic": true,
+      "align": "center",
+      "color": "595959",
+      "spaceBefore": 80,
+      "spaceAfter": 120
+    },
+    "signature": {
+      "font": {"cn": "SimSun", "en": "Times New Roman"},
+      "size": 24,
+      "align": "right",
+      "color": "000000",
+      "spaceBefore": 360
+    },
+    "disclosure_footer": {
+      "font": {"cn": "SimSun", "en": "Times New Roman"},
+      "size": 18,
+      "align": "center",
+      "color": "595959"
+    }
+  },
+  "page": {
+    "margin": {"top": 1440, "bottom": 1440, "left": 1800, "right": 1800},
+    "header_distance": 720,
+    "footer_distance": 720
+  },
+  "numbering": {
+    "h1_style": "chinese_ideograph",
+    "h1_format": "一、",
+    "h2_style": "chinese_paren",
+    "h2_format": "（一）",
+    "h3_style": "arabic_dot",
+    "h3_format": "1.",
+    "h4_style": "arabic_paren",
+    "h4_format": "（1）"
+  },
+  "disclosure_header": {
+    "enabled": true,
+    "text_template": "证券代码：${stock_code}    证券简称：${stock_abbr}    公告编号：${announcement_no}",
+    "font": {"cn": "SimSun", "en": "Times New Roman"},
+    "size": 18,
+    "align": "left",
+    "color": "595959"
+  }
+}

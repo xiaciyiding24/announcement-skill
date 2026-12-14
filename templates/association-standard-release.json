@@ -1,0 +1,62 @@
+{
+  "template_id": "association-standard-release",
+  "institution_type": "association",
+  "announcement_type": "standard-release",
+  "name_cn": "行业标准发布公告",
+  "name_en": "Industry Standard Release Announcement",
+  "description": "行业协会、学会发布的团体标准、行业标准发布公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国标准化法》、《团体标准管理规定》（国标委联〔2019〕1号）、本团体《章程》及《标准管理办法》",
+  "fields": [
+    {"key": "association_name", "label": "协会全称", "type": "string", "required": true},
+    {"key": "standard_no", "label": "标准编号", "type": "string", "required": true, "placeholder": "如：T/CAA XXXX-2026"},
+    {"key": "standard_name", "label": "标准名称", "type": "string", "required": true},
+    {"key": "standard_name_en", "label": "标准英文名称", "type": "string"},
+    {"key": "standard_type", "label": "标准类型", "type": "enum", "required": true, "options": ["团体标准", "行业标准", "协会标准"], "default": "团体标准"},
+    {"key": "standard_scope", "label": "适用范围", "type": "text", "required": true},
+    {"key": "main_contents", "label": "标准主要内容", "type": "text", "required": true},
+    {"key": "drafting_process", "label": "编制过程", "type": "text", "required": true},
+    {"key": "implementation_requirements", "label": "实施要求", "type": "text", "required": true},
+    {"key": "effective_date", "label": "实施日期", "type": "date", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "standard_price", "label": "标准文本价格", "type": "currency", "unit": "元"},
+    {"key": "obtain_method", "label": "标准文本获取方式", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${association_name}关于发布《${standard_name}》的公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、标准基本情况",
+        "level": "H2",
+        "body": "标准编号：${standard_no}\n标准名称：${standard_name}\n${standard_name_en:+标准英文名称：${standard_name_en}\n}标准类型：${standard_type}\n适用范围：${standard_scope}\n实施日期：${effective_date}"
+      },
+      {
+        "heading": "二、标准编制过程",
+        "level": "H2",
+        "body": "${drafting_process}"
+      },
+      {
+        "heading": "三、标准主要内容",
+        "level": "H2",
+        "body": "${main_contents}"
+      },
+      {
+        "heading": "四、实施要求",
+        "level": "H2",
+        "body": "${implementation_requirements}\n\n本标准自${effective_date}起实施，相关单位和个人应遵照执行。${standard_price:+标准文本价格：${standard_price}元。}${obtain_method:+文本获取方式：${obtain_method}}"
+      },
+      {
+        "heading": "五、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${association_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["行业协会", "标准发布", "团体标准"]}
+}

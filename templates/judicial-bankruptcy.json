@@ -1,0 +1,92 @@
+{
+  "template_id": "judicial-bankruptcy",
+  "institution_type": "judicial",
+  "announcement_type": "bankruptcy",
+  "name_cn": "破产公告",
+  "name_en": "Bankruptcy Announcement",
+  "description": "破产受理/债权人会议/破产财产分配公告模板，依据《企业破产法》",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《企业破产法》《最高人民法院关于审理企业破产案件若干问题的规定》",
+  "fields": [
+    {"key": "court_name", "label": "受理法院", "type": "string", "required": true},
+    {"key": "announcement_type", "label": "公告类型", "type": "enum", "required": true, "options": ["破产受理公告", "指定管理人公告", "债权人会议公告", "破产财产分配公告", "破产终结公告", "重整公告"]},
+    {"key": "case_no", "label": "案号", "type": "string", "required": true, "placeholder": "如：（2024）X破X号"},
+    {"key": "debtor_name", "label": "债务人名称", "type": "string", "required": true},
+    {"key": "debtor_uscc", "label": "债务人统一社会信用代码", "type": "string", "required": true},
+    {"key": "debtor_address", "label": "债务人住所地", "type": "string", "required": true},
+    {"key": "applicant", "label": "申请人", "type": "string", "required": true},
+    {"key": "applicant_relationship", "label": "申请人与债务人关系", "type": "enum", "options": ["债务人自行申请", "债权人申请", "清算责任人申请"]},
+    {"key": "acceptance_date", "label": "受理日期", "type": "date", "required": true},
+    {"key": "bankruptcy_administrator", "label": "破产管理人", "type": "string", "required": true},
+    {"key": "administrator_contact", "label": "管理人联系方式", "type": "string", "required": true},
+    {"key": "administrator_address", "label": "管理人地址", "type": "string", "required": true},
+    {"key": "creditor_deadline", "label": "债权申报截止日期", "type": "date", "required": true},
+    {"key": "creditor_meeting_date", "label": "第一次债权人会议日期", "type": "date"},
+    {"key": "creditor_meeting_venue", "label": "债权人会议地点", "type": "string"},
+    {"key": "asset_distribution_plan", "label": "破产财产分配方案", "type": "text"},
+    {"key": "distribution_ratio", "label": "分配比例", "type": "percentage", "unit": "%"},
+    {"key": "total_bankruptcy_assets", "label": "破产财产总额", "type": "currency", "unit": "元"},
+    {"key": "total_debts", "label": "确认债权总额", "type": "currency", "unit": "元"},
+    {"key": "judge", "label": "承办法官", "type": "string"},
+    {"key": "clerk", "label": "书记员", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${court_name}关于${debtor_name}破产案件公告", "level": "H1"},
+    "subtitle": {"text": "案号：${case_no}  公告类型：${announcement_type}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、案件受理情况",
+        "level": "H2",
+        "body": "本院根据${applicant}（${applicant_relationship}）的申请，于${acceptance_date}裁定受理${debtor_name}（统一社会信用代码：${debtor_uscc}，住所地：${debtor_address}）破产清算/重整/和解一案，并依法指定${bankruptcy_administrator}担任${debtor_name}管理人。"
+      },
+      {
+        "heading": "二、管理人信息",
+        "level": "H2",
+        "body": "管理人：${bankruptcy_administrator}\n联系地址：${administrator_address}\n联系电话：${administrator_contact}",
+        "subsections": [
+          {
+            "heading": "管理人信息表",
+            "level": "H3",
+            "table": {
+              "caption": "管理人基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["管理人名称", "${bankruptcy_administrator}"],
+                ["联系地址", "${administrator_address}"],
+                ["联系电话", "${administrator_contact}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、债权申报事项",
+        "level": "H2",
+        "body": "${debtor_name}的债权人应自本公告发布之日起至${creditor_deadline}前，向${bankruptcy_administrator}（联系地址：${administrator_address}）申报债权。未在上述期限内申报债权的，可以在破产财产最终分配前补充申报，但此前已进行的分配不再对其补充分配，同时要承担为审查和确认补充申报债权所需的费用。未申报债权的，不得依照《企业破产法》规定的程序行使权利。"
+      },
+      {
+        "heading": "四、第一次债权人会议",
+        "level": "H2",
+        "body": "本院决定于${creditor_meeting_date}在${creditor_meeting_venue}召开第一次债权人会议。依法申报债权的债权人为债权人会议成员，有权参加债权人会议。"
+      },
+      {
+        "heading": "五、破产财产分配方案（分配公告适用）",
+        "level": "H2",
+        "body": "破产财产总额：${total_bankruptcy_assets}元\n确认债权总额：${total_debts}元\n分配比例：${distribution_ratio}%\n\n分配方案：${asset_distribution_plan}"
+      },
+      {
+        "heading": "六、债务人义务",
+        "level": "H2",
+        "body": "自本院受理破产申请之日起，${debtor_name}应妥善保管其占有和管理的财产、印章和账簿、文书等资料，并根据《企业破产法》、本院和管理人的要求进行工作，不得擅自在案件审理期间隐匿、转移、出售财产，或对债权人进行个别清偿。"
+      },
+      {
+        "heading": "七、联系方式",
+        "level": "H2",
+        "body": "承办法官：${judge}\n书记员：${clerk}\n受理法院：${court_name}\n管理人：${bankruptcy_administrator}\n管理人联系电话：${administrator_contact}"
+      }
+    ],
+    "signature": {"text_template": "${court_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["司法", "破产"]}
+}

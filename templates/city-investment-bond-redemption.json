@@ -1,0 +1,101 @@
+{
+  "template_id": "city-investment-bond-redemption",
+  "institution_type": "city-investment",
+  "announcement_type": "bond-redemption",
+  "name_cn": "城投债兑付公告",
+  "name_en": "Urban Investment Bond Redemption Announcement",
+  "description": "城投债到期/提前兑付本息公告模板",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "交易商协会《银行间债券市场非金融企业债务融资工具管理办法》、发行文件相关条款",
+  "fields": [
+    {"key": "issuer_name", "label": "发行人全称", "type": "string", "required": true},
+    {"key": "issuer_short", "label": "发行人简称", "type": "string", "required": true},
+    {"key": "bond_name", "label": "债券全称", "type": "string", "required": true},
+    {"key": "bond_short", "label": "债券简称", "type": "string", "required": true},
+    {"key": "bond_code", "label": "债券代码", "type": "string", "required": true},
+    {"key": "issuance_scale", "label": "发行规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "coupon_rate", "label": "票面利率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "term_years", "label": "债券期限", "type": "string", "required": true},
+    {"key": "value_date", "label": "起息日", "type": "date", "required": true},
+    {"key": "maturity_date", "label": "到期日/兑付日", "type": "date", "required": true},
+    {"key": "redemption_type", "label": "兑付类型", "type": "enum", "required": true, "options": ["到期兑付", "提前兑付", "部分兑付", "回售兑付"]},
+    {"key": "principal_per_share", "label": "每张兑付本金", "type": "currency", "unit": "元/张", "default": 100},
+    {"key": "interest_per_share", "label": "每张应付利息", "type": "currency", "unit": "元/张", "required": true},
+    {"key": "principal_interest_per_share", "label": "每张兑付本息合计", "type": "currency", "unit": "元/张", "required": true},
+    {"key": "total_redemption_amount", "label": "本次兑付总金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "interest_calc_period", "label": "计息期间", "type": "date_range", "required": true},
+    {"key": "interest_days", "label": "计息天数", "type": "number", "unit": "天"},
+    {"key": "equity_record_date", "label": "债权登记日", "type": "date", "required": true},
+    {"key": "ex_interest_date", "label": "除息日", "type": "date", "required": true},
+    {"key": "payment_date", "label": "本息兑付资金发放日", "type": "date", "required": true},
+    {"key": "list_venue", "label": "上市流通场所", "type": "string", "default": "全国银行间债券市场"},
+    {"key": "trustee", "label": "受托管理人/债权代理人", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${issuer_name}关于${bond_short}${redemption_type}本息的公告", "level": "H1"},
+    "subtitle": {"text": "债券简称：${bond_short}  债券代码：${bond_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、本期债券基本情况",
+        "level": "H2",
+        "body": "1.发行人：${issuer_name}\n2.债券全称：${bond_name}\n3.债券简称/代码：${bond_short} / ${bond_code}\n4.发行规模：${issuance_scale}元\n5.票面利率：${coupon_rate}%\n6.债券期限：${term_years}\n7.起息日：${value_date}\n8.到期日：${maturity_date}",
+        "subsections": [
+          {
+            "heading": "本期债券基本要素",
+            "level": "H3",
+            "table": {
+              "caption": "本期债券基本要素",
+              "columns": ["要素", "内容"],
+              "rows": [
+                ["债券简称/代码", "${bond_short} / ${bond_code}"],
+                ["发行规模", "${issuance_scale}元"],
+                ["票面利率", "${coupon_rate}%"],
+                ["起息日", "${value_date}"],
+                ["到期日", "${maturity_date}"],
+                ["兑付类型", "${redemption_type}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、兑付方案",
+        "level": "H2",
+        "body": "1.兑付类型：${redemption_type}\n2.计息期间：${interest_calc_period}（计息天数${interest_days}天）\n3.每张兑付本金：${principal_per_share}元\n4.每张应付利息：${interest_per_share}元\n5.每张兑付本息合计：${principal_interest_per_share}元\n6.本次兑付总金额：${total_redemption_amount}元"
+      },
+      {
+        "heading": "三、兑付时间安排",
+        "level": "H2",
+        "body": "1.债权登记日：${equity_record_date}\n2.除息日：${ex_interest_date}\n3.本息兑付资金发放日：${payment_date}\n4.上市流通场所：${list_venue}",
+        "subsections": [
+          {
+            "heading": "兑付时间安排表",
+            "level": "H3",
+            "table": {
+              "caption": "兑付时间安排",
+              "columns": ["事项", "日期"],
+              "rows": [
+                ["债权登记日", "${equity_record_date}"],
+                ["除息日", "${ex_interest_date}"],
+                ["本息兑付资金发放日", "${payment_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、兑付办法",
+        "level": "H2",
+        "body": "1.本期债券本息兑付资金将由中央国债登记结算有限责任公司/银行间市场清算所股份有限公司代理划付至持有人指定的银行账户。\n2.本期债券兑付完成后，将在${list_venue}终止上市。${trustee:+本债券受托管理人/债权代理人为${trustee}。}"
+      },
+      {
+        "heading": "五、其他事项",
+        "level": "H2",
+        "body": "1.请投资者关注本期债券兑付后续安排，及时核对账户资金到账情况。\n2.如有疑问，请与发行人或主承销商联系。"
+      }
+    ],
+    "signature": {"text_template": "发行人：${issuer_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["城投", "城投债", "兑付"]}
+}

@@ -1,0 +1,67 @@
+{
+  "template_id": "association-self-discipline",
+  "institution_type": "association",
+  "announcement_type": "self-discipline",
+  "name_cn": "自律处分公告",
+  "name_en": "Self-discipline Sanction Announcement",
+  "description": "行业协会依据章程及自律规则对会员违规行为作出自律处分的公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "本团体《章程》及《会员管理办法》《自律惩戒规则》等自律规则",
+  "fields": [
+    {"key": "association_name", "label": "协会全称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true, "placeholder": "如：XX自律〔2026〕XX号"},
+    {"key": "sanctioned_entity", "label": "被处分单位/个人", "type": "string", "required": true},
+    {"key": "entity_type", "label": "被处分主体类型", "type": "enum", "required": true, "options": ["单位会员", "个人会员", "非会员单位", "非会员个人"]},
+    {"key": "membership_no", "label": "会员编号", "type": "string"},
+    {"key": "violation_facts", "label": "违规事实", "type": "text", "required": true},
+    {"key": "sanction_type", "label": "处分类型", "type": "enum", "required": true, "options": ["警告", "通报批评", "限期整改", "暂停会员权利", "取消会员资格", "列入黑名单"]},
+    {"key": "sanction_basis", "label": "处分依据", "type": "text", "required": true},
+    {"key": "sanction_decision", "label": "处分决定", "type": "text", "required": true},
+    {"key": "sanction_date", "label": "处分日期", "type": "date", "required": true},
+    {"key": "appeal_procedure", "label": "申诉途径", "type": "text", "required": true},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${association_name}自律处分公告", "level": "H1"},
+    "subtitle": {"text": "${announcement_no}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、被处分主体",
+        "level": "H2",
+        "body": "被处分${entity_type}：${sanctioned_entity}${membership_no:+（会员编号：${membership_no}）}"
+      },
+      {
+        "heading": "二、违规事实",
+        "level": "H2",
+        "body": "${violation_facts}"
+      },
+      {
+        "heading": "三、处分依据",
+        "level": "H2",
+        "body": "${sanction_basis}"
+      },
+      {
+        "heading": "四、处分决定",
+        "level": "H2",
+        "body": "经${association_name}研究决定，对${sanctioned_entity}作出${sanction_type}的自律处分。\n\n处分决定具体内容：${sanction_decision}\n\n处分日期：${sanction_date}"
+      },
+      {
+        "heading": "五、申诉途径",
+        "level": "H2",
+        "body": "${appeal_procedure}"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${association_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["行业协会", "自律处分", "违规处理"]}
+}

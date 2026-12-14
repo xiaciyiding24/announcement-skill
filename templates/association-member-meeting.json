@@ -1,0 +1,72 @@
+{
+  "template_id": "association-member-meeting",
+  "institution_type": "association",
+  "announcement_type": "member-meeting",
+  "name_cn": "会员大会通知",
+  "name_en": "Member Meeting Notice",
+  "description": "行业协会、商会等社会团体召开会员（代表）大会的通知公告模板，含会议议程表",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《社会团体登记管理条例》、本团体《章程》关于会员（代表）大会的规定",
+  "fields": [
+    {"key": "association_name", "label": "协会全称", "type": "string", "required": true, "placeholder": "如：XX行业协会 / XX商会"},
+    {"key": "meeting_name", "label": "会议名称", "type": "string", "required": true, "placeholder": "如：第X届第X次会员大会"},
+    {"key": "meeting_date", "label": "会议时间", "type": "date_range", "required": true},
+    {"key": "meeting_location", "label": "会议地点", "type": "string", "required": true},
+    {"key": "meeting_form", "label": "会议形式", "type": "enum", "required": true, "options": ["现场会议", "线上会议", "现场+线上结合"], "default": "现场会议"},
+    {"key": "agenda", "label": "会议议程明细", "type": "table", "required": true},
+    {"key": "participants", "label": "参会人员", "type": "text", "required": true, "placeholder": "如：全体会员 / 会员代表 / 理事 / 监事"},
+    {"key": "registration_deadline", "label": "报名截止日期", "type": "date", "required": true},
+    {"key": "registration_method", "label": "报名方式", "type": "text", "required": true},
+    {"key": "meeting_fee", "label": "会务费用", "type": "text", "default": "本次会议不收取会务费"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "contact_email", "label": "联系邮箱", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${association_name}关于召开${meeting_name}的通知", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、会议基本情况",
+        "level": "H2",
+        "body": "会议名称：${meeting_name}\n会议时间：${meeting_date}\n会议地点：${meeting_location}\n会议形式：${meeting_form}\n会务费用：${meeting_fee}"
+      },
+      {
+        "heading": "二、会议议程",
+        "level": "H2",
+        "body": "本次会议主要议程如下：",
+        "subsections": [
+          {
+            "heading": "议程安排表",
+            "level": "H3",
+            "table": {
+              "caption": "${meeting_name}议程表",
+              "columns": ["序号", "议程内容", "报告人", "预计时间"],
+              "rows_template": "${agenda}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、参会人员",
+        "level": "H2",
+        "body": "${participants}"
+      },
+      {
+        "heading": "四、报名方式",
+        "level": "H2",
+        "body": "1. 报名截止日期：${registration_deadline}\n2. 报名方式：${registration_method}\n请各参会人员按时完成报名登记。"
+      },
+      {
+        "heading": "五、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n电子邮箱：${contact_email}"
+      }
+    ],
+    "signature": {
+      "text_template": "${association_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["行业协会", "会员大会", "通知"]}
+}

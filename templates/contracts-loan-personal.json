@@ -1,0 +1,195 @@
+{
+  "template_id": "contract-loan-personal",
+  "contract_type": "loan",
+  "name_cn": "借款合同",
+  "name_en": "Loan Contract",
+  "description": "适用于个人或企业间借贷的标准借款合同",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国民法典》合同编",
+  "fields": [
+    {
+      "key": "lender_name",
+      "label": "出借人名称",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "lender_id_number",
+      "label": "出借人身份证号/统一社会信用代码",
+      "type": "string",
+      "required": true,
+      "party": "party_a",
+      "sensitive": true
+    },
+    {
+      "key": "lender_address",
+      "label": "出借人地址",
+      "type": "address",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "lender_phone",
+      "label": "出借人联系电话",
+      "type": "phone",
+      "party": "party_a",
+      "sensitive": true
+    },
+    {
+      "key": "borrower_name",
+      "label": "借款人名称",
+      "type": "string",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "borrower_id_number",
+      "label": "借款人身份证号/统一社会信用代码",
+      "type": "string",
+      "required": true,
+      "party": "party_b",
+      "sensitive": true
+    },
+    {
+      "key": "borrower_address",
+      "label": "借款人地址",
+      "type": "address",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "borrower_phone",
+      "label": "借款人联系电话",
+      "type": "phone",
+      "required": true,
+      "party": "party_b",
+      "sensitive": true
+    },
+    {
+      "key": "loan_amount",
+      "label": "借款金额",
+      "type": "currency",
+      "required": true,
+      "unit": "元"
+    },
+    {
+      "key": "loan_amount_cn",
+      "label": "借款金额（大写）",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "loan_purpose",
+      "label": "借款用途",
+      "type": "string",
+      "required": true,
+      "help": "资金具体用途"
+    },
+    {
+      "key": "interest_rate",
+      "label": "年利率",
+      "type": "percentage",
+      "required": true,
+      "help": "年利率不超过合同成立时一年期贷款市场报价利率的四倍"
+    },
+    {
+      "key": "interest_calculation",
+      "label": "利息计算方式",
+      "type": "enum",
+      "options": ["按月计息", "按季计息", "按年计息", "到期一次性付息"],
+      "default": "按月计息"
+    },
+    {
+      "key": "loan_start_date",
+      "label": "借款起始日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "loan_end_date",
+      "label": "借款到期日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "repayment_method",
+      "label": "还款方式",
+      "type": "enum",
+      "required": true,
+      "options": ["等额本息", "等额本金", "按月付息到期还本", "到期一次性还本付息", "分期还款"],
+      "default": "按月付息到期还本"
+    },
+    {
+      "key": "repayment_schedule",
+      "label": "还款计划",
+      "type": "text",
+      "help": "分期还款时填写各期还款金额和日期"
+    },
+    {
+      "key": "guarantee_method",
+      "label": "担保方式",
+      "type": "enum",
+      "options": ["无担保", "保证担保", "抵押担保", "质押担保"],
+      "default": "无担保"
+    },
+    {
+      "key": "guarantee_description",
+      "label": "担保详情",
+      "type": "text",
+      "help": "担保人信息或抵押/质押物描述"
+    },
+    {
+      "key": "late_penalty_rate",
+      "label": "逾期罚息利率",
+      "type": "percentage",
+      "default": 0.05,
+      "help": "每日按逾期金额的百分比"
+    },
+    {
+      "key": "sign_date",
+      "label": "签订日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "clauses": {
+    "preamble": "甲方同意向乙方提供借款，乙方同意按约定偿还借款本息。双方经友好协商，根据《中华人民共和国民法典》及相关法律法规，本着平等、自愿、公平、诚信的原则，达成如下协议。",
+    "definitions": "1.1 \"借款\"是指甲方按照本合同约定向乙方提供的资金。\n1.2 \"利息\"是指乙方因使用借款而向甲方支付的资金使用费。\n1.3 \"逾期\"是指乙方未按照本合同约定的期限偿还借款本金或支付利息。",
+    "subject_matter": "2.1 甲方同意向乙方提供借款人民币${loan_amount}元（大写：${loan_amount_cn}）。\n2.2 借款用途：${loan_purpose}。\n2.3 乙方应按照约定的用途使用借款，不得挪作他用。",
+    "price_payment": "3.1 借款利率：年利率${interest_rate}%。\n3.2 利息计算方式：${interest_calculation}。\n3.3 利息自借款发放之日起计算。\n3.4 乙方应按时足额支付利息。\n3.5 本合同约定的利率符合法律规定，不超过合同成立时一年期贷款市场报价利率的四倍。",
+    "delivery": "4.1 借款期限：自${loan_start_date}起至${loan_end_date}止。\n4.2 甲方应于${loan_start_date}将借款一次性支付至乙方指定账户。\n4.3 乙方指定收款账户：开户行：________，账号：________，户名：________。",
+    "acceptance": "5.1 乙方收到借款后，应向甲方出具收据。\n5.2 乙方确认收到的借款金额与本合同约定一致。",
+    "warranty": "6.1 乙方保证按照约定的用途使用借款。\n6.2 乙方保证按照约定的期限和方式偿还借款本息。\n6.3 乙方保证向甲方提供的所有信息真实、准确、完整。",
+    "liability": "7.1 乙方逾期偿还借款本金的，应按逾期金额每日${late_penalty_rate}% 支付罚息。\n7.2 乙方逾期支付利息的，应按逾期金额每日${late_penalty_rate}% 支付罚息。\n7.3 乙方未按约定用途使用借款的，甲方有权提前收回借款并按约定利率上浮 50% 计收利息。\n7.4 甲方未按约定时间发放借款的，应按延迟天数向乙方支付违约金。",
+    "confidentiality": "8.1 双方应对本合同的内容及履行过程中获悉的对方个人信息严格保密。\n8.2 除法律规定或双方另有约定外，不得向第三方披露。",
+    "intellectual_property": "本合同不涉及知识产权相关事项。",
+    "termination": "9.1 经双方协商一致，可以提前终止本合同。\n9.2 乙方提前偿还借款的，应提前 15 日通知甲方，并支付截至还款日的全部利息。\n9.3 甲方有权在以下情形下提前收回借款：乙方未按约定用途使用借款；乙方经营状况严重恶化；乙方丧失商业信誉。",
+    "dispute": "10.1 因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。\n10.2 协商不成的，任何一方均有权向合同签订地人民法院提起诉讼。\n10.3 合同签订地：________",
+    "force_majeure": "11.1 因不可抗力导致本合同不能履行的，根据不可抗力的影响，部分或者全部免除责任。\n11.2 遭受不可抗力的一方应在 5 日内书面通知对方。",
+    "miscellaneous": "12.1 本合同一式两份，甲乙双方各执一份，具有同等法律效力。\n12.2 本合同自双方签字（或盖章）之日起生效。\n12.3 担保方式：${guarantee_method}。\n12.4 担保详情：${guarantee_description}\n12.5 还款计划：${repayment_schedule}",
+    "signatures": "出借人（甲方）签字/盖章：\n日期：${sign_date}\n\n借款人（乙方）签字/盖章：\n日期：${sign_date}"
+  },
+  "required_clauses": [
+    "subject_matter",
+    "price_payment",
+    "delivery",
+    "liability",
+    "dispute",
+    "signatures"
+  ],
+  "risk_checks": [
+    "interest_rate_too_high",
+    "missing_loan_purpose",
+    "vague_repayment_terms",
+    "no_penalty_clause",
+    "missing_guarantee",
+    "illegal_compound_interest"
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-08-08",
+    "source": "manual",
+    "tags": ["借款", "贷款", "民间借贷"]
+  }
+}

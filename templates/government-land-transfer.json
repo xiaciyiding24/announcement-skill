@@ -1,0 +1,85 @@
+{
+  "template_id": "government-land-transfer",
+  "institution_type": "government",
+  "announcement_type": "land-transfer",
+  "name_cn": "土地出让公告",
+  "name_en": "Land Transfer Announcement",
+  "description": "国有建设用地使用权出让公告模板，依据《招标拍卖挂牌出让国有土地使用权规范》",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《土地管理法》《城市房地产管理法》《招标拍卖挂牌出让国有建设用地使用权规定》",
+  "fields": [
+    {"key": "issuing_authority", "label": "出让公告机关", "type": "string", "required": true, "placeholder": "如：XX市自然资源局"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "transfer_method", "label": "出让方式", "type": "enum", "required": true, "options": ["招标", "拍卖", "挂牌", "协议"]},
+    {"key": "land_parcel", "label": "出让宗地", "type": "table", "required": true},
+    {"key": "plot_count", "label": "出让宗地数量", "type": "number", "unit": "宗", "required": true},
+    {"key": "total_area", "label": "出让总面积", "type": "number", "unit": "平方米", "required": true},
+    {"key": "land_use", "label": "土地用途", "type": "text", "required": true},
+    {"key": "land_nature", "label": "土地性质", "type": "enum", "options": ["出让", "划拨", "租赁"]},
+    {"key": "use_term_years", "label": "出让年限", "type": "number", "unit": "年", "required": true},
+    {"key": "starting_price", "label": "起始价", "type": "currency", "unit": "元", "required": true},
+    {"key": "price_per_sqm", "label": "起始楼面价/单价", "type": "currency", "unit": "元/平方米"},
+    {"key": "bid_increments", "label": "加价幅度", "type": "currency", "unit": "元"},
+    {"key": "deposit", "label": "竞买保证金", "type": "currency", "unit": "元", "required": true},
+    {"key": "applicant_qualification", "label": "竞买人资格要求", "type": "text", "required": true},
+    {"key": "application_period", "label": "竞买申请时间", "type": "date_range", "required": true},
+    {"key": "deposit_deadline", "label": "保证金交纳截止时间", "type": "date", "required": true},
+    {"key": "bid_time", "label": "招标/拍卖/挂牌时间", "type": "date", "required": true},
+    {"key": "bid_venue", "label": "招标/拍卖/挂牌地点", "type": "string", "required": true},
+    {"key": "online_system", "label": "网上交易系统", "type": "string"},
+    {"key": "delivery_condition", "label": "交付条件", "type": "text"},
+    {"key": "development_requirements", "label": "建设要求", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${issuing_authority}国有建设用地使用权出让公告", "level": "H1"},
+    "subtitle": {"text": "公告编号：${announcement_no}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、出让基本情况",
+        "level": "H2",
+        "body": "经${issuing_authority}批准，决定以${transfer_method}方式出让${plot_count}宗国有建设用地使用权，总面积${total_area}平方米。",
+        "subsections": [
+          {
+            "heading": "出让宗地一览表",
+            "level": "H3",
+            "table": {
+              "caption": "出让宗地情况表",
+              "columns": ["宗地编号", "宗地位置", "土地用途", "出让面积（平方米）", "出让年限（年）", "起始价（元）", "保证金（元）"],
+              "rows_template": "${land_parcel}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、出让条件",
+        "level": "H2",
+        "body": "1.土地用途：${land_use}\n2.土地性质：${land_nature}\n3.出让年限：${use_term_years}年\n4.起始价：${starting_price}元（${price_per_sqm}元/平方米）\n5.加价幅度：${bid_increments}元\n6.竞买保证金：${deposit}元\n7.交付条件：${delivery_condition}\n8.建设要求：${development_requirements}"
+      },
+      {
+        "heading": "三、竞买人资格要求",
+        "level": "H2",
+        "body": "${applicant_qualification}"
+      },
+      {
+        "heading": "四、出让时间安排",
+        "level": "H2",
+        "body": "1.竞买申请时间：${application_period}\n2.竞买保证金交纳截止时间：${deposit_deadline}\n3.${transfer_method}时间：${bid_time}\n4.${transfer_method}地点：${bid_venue}\n5.网上交易系统：${online_system}"
+      },
+      {
+        "heading": "五、其他事项",
+        "level": "H2",
+        "body": "1.本次出让宗地的详细情况及具体要求详见《出让文件》。\n2.竞买人应认真阅读出让文件，按其规定参加竞买。\n3.本次出让事项如有变更，将以补充公告形式发布。"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n联系地址："
+      }
+    ],
+    "signature": {"text_template": "${issuing_authority}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["政府", "土地出让", "招拍挂"]}
+}

@@ -1,0 +1,102 @@
+{
+  "template_id": "overseas-listed-annual-report",
+  "institution_type": "overseas-listed",
+  "announcement_type": "annual-report",
+  "name_cn": "海外上市公司年度报告",
+  "name_en": "Overseas Listed Company Annual Report",
+  "description": "海外上市公司（港股、美股等）年度报告模板，依据港交所上市规则及美国SEC 20-F表格披露要求，采用中英双语披露",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "香港联合交易所《证券上市规则》附录十六、美国证券交易委员会20-F表格（《外国私人发行人年度报告》）要求",
+  "fields": [
+    {"key": "company_name_cn", "label": "公司中文名称", "type": "string", "required": true, "placeholder": "如：中国石油天然气股份有限公司"},
+    {"key": "company_name_en", "label": "公司英文名称", "type": "string", "required": true, "placeholder": "如：PetroChina Company Limited"},
+    {"key": "stock_code", "label": "股票代码", "type": "string", "required": true, "placeholder": "如：0857（港股）/ PTR（美股ADR）"},
+    {"key": "listing_exchange", "label": "上市交易所", "type": "enum", "required": true, "options": ["香港联合交易所", "纽约证券交易所", "纳斯达克证券交易所", "伦敦证券交易所", "新加坡证券交易所", "东京证券交易所", "多伦多证券交易所"]},
+    {"key": "reporting_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2025年1月1日至2025年12月31日"},
+    {"key": "operating_revenue", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "归属于母公司股东的净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_assets", "label": "归属于母公司股东的净资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "earnings_per_share", "label": "基本每股收益", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "auditor", "label": "审计师", "type": "string", "required": true, "placeholder": "如：毕马威华振会计师事务所"},
+    {"key": "audit_opinion", "label": "审计意见", "type": "enum", "required": true, "options": ["标准无保留意见", "带强调事项段的无保留意见", "保留意见", "无法表示意见", "否定意见"], "default": "标准无保留意见"},
+    {"key": "company_overview", "label": "公司概况", "type": "text", "required": true},
+    {"key": "business_review", "label": "业务回顾", "type": "text", "required": true},
+    {"key": "outlook", "label": "前景展望", "type": "text", "required": true},
+    {"key": "governance_statement", "label": "公司治理声明", "type": "text", "required": true},
+    {"key": "material_matters", "label": "重要事项", "type": "text"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name_cn}（${company_name_en}）${reporting_period}年度报告 / ${company_name_en} Annual Report for ${reporting_period}", "level": "H1"},
+    "subtitle": {"text": "股票代码 / Stock Code：${stock_code}　上市交易所 / Listing Exchange：${listing_exchange}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本年度报告按香港联交所《证券上市规则》及美国SEC 20-F表格要求编制并披露"
+    },
+    "sections": [
+      {
+        "heading": "一、公司概况 / I. Corporate Overview",
+        "level": "H2",
+        "body": "${company_overview}"
+      },
+      {
+        "heading": "二、主要财务数据 / II. Key Financial Data",
+        "level": "H2",
+        "body": "截至报告期${reporting_period}末，本公司经审计的主要财务数据如下：",
+        "subsections": [
+          {
+            "heading": "主要会计数据和财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务数据一览表（${reporting_period}）",
+              "columns": ["项目", "本期金额", "单位"],
+              "rows": [
+                ["营业收入 / Operating Revenue", "${operating_revenue}", "元"],
+                ["归属于母公司股东的净利润 / Net Profit Attributable to Shareholders", "${net_profit}", "元"],
+                ["总资产 / Total Assets", "${total_assets}", "元"],
+                ["归属于母公司股东的净资产 / Net Assets Attributable to Shareholders", "${net_assets}", "元"],
+                ["基本每股收益 / Basic Earnings Per Share", "${earnings_per_share}", "元/股"]
+              ]
+            }
+          },
+          {
+            "heading": "审计情况",
+            "level": "H3",
+            "body": "本财务报告已经${auditor}审计，并出具${audit_opinion}。"
+          }
+        ]
+      },
+      {
+        "heading": "三、业务回顾 / III. Business Review",
+        "level": "H2",
+        "body": "${business_review}"
+      },
+      {
+        "heading": "四、前景展望 / IV. Outlook",
+        "level": "H2",
+        "body": "${outlook}"
+      },
+      {
+        "heading": "五、公司治理 / V. Corporate Governance",
+        "level": "H2",
+        "body": "${governance_statement}"
+      },
+      {
+        "heading": "六、重要事项 / VI. Material Matters",
+        "level": "H2",
+        "body": "${material_matters}"
+      },
+      {
+        "heading": "七、风险提示 / VII. Risk Factors",
+        "level": "H2",
+        "body": "投资者应注意，本公司业务经营面临宏观经济波动、行业政策变化、汇率波动、市场竞争等风险，具体风险因素详见年度报告全文。本摘要所载财务数据未经审计说明的，均已经审计师审计。"
+      }
+    ],
+    "signature": {
+      "text_template": "${company_name_cn}\n${company_name_en}\n董事会 Board of Directors\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["海外上市", "年度报告", "双语披露", "港股", "美股"]}
+}

@@ -1,0 +1,232 @@
+{
+  "scan_info": {
+    "platform": "win32",
+    "available_count": 21,
+    "available_normalized": [
+      "arial",
+      "calibri",
+      "cambria",
+      "fangsong",
+      "georgia",
+      "kaiti",
+      "lisu",
+      "microsoftyahei",
+      "notosanssc",
+      "notoserifsc",
+      "simhei",
+      "simsun",
+      "stfangsong",
+      "stkaiti",
+      "stsong",
+      "stxihei",
+      "stxingkai",
+      "stxinwei",
+      "stzhongsong",
+      "timesnewroman",
+      "youyuan"
+    ]
+  },
+  "fonts": {
+    "SimSun": {
+      "requested": "SimSun",
+      "actual": "SimSun",
+      "available": true,
+      "fallback_chain": [
+        "SimSun",
+        "STSong",
+        "NSimSun",
+        "宋体",
+        "Noto Serif SC",
+        "Source Han Serif SC"
+      ]
+    },
+    "SimHei": {
+      "requested": "SimHei",
+      "actual": "SimHei",
+      "available": true,
+      "fallback_chain": [
+        "SimHei",
+        "Microsoft YaHei",
+        "黑体",
+        "Noto Sans SC",
+        "Source Han Sans SC"
+      ]
+    },
+    "FangSong": {
+      "requested": "FangSong",
+      "actual": "FangSong",
+      "available": true,
+      "fallback_chain": [
+        "FangSong",
+        "STFangsong",
+        "仿宋",
+        "仿宋_GB2312",
+        "FZFangSong",
+        "SimSun"
+      ]
+    },
+    "KaiTi": {
+      "requested": "KaiTi",
+      "actual": "KaiTi",
+      "available": true,
+      "fallback_chain": [
+        "KaiTi",
+        "STKaiti",
+        "楷体",
+        "楷体_GB2312",
+        "SimSun"
+      ]
+    },
+    "Microsoft YaHei": {
+      "requested": "Microsoft YaHei",
+      "actual": "Microsoft YaHei",
+      "available": true,
+      "fallback_chain": [
+        "Microsoft YaHei",
+        "微软雅黑",
+        "SimHei",
+        "SimSun"
+      ]
+    },
+    "STXiaoBiaoSong": {
+      "requested": "STXiaoBiaoSong",
+      "actual": "STSong",
+      "available": false,
+      "fallback_chain": [
+        "STXiaoBiaoSong",
+        "方正小标宋简体",
+        "FZXiaoBiaoSong-S13",
+        "方正小标宋_GBK",
+        "STSong",
+        "Noto Serif SC",
+        "SimSun"
+      ]
+    },
+    "FZFangSong": {
+      "requested": "FZFangSong",
+      "actual": "FangSong",
+      "available": false,
+      "fallback_chain": [
+        "FZFangSong",
+        "FangSong",
+        "STFangsong",
+        "SimSun"
+      ]
+    },
+    "STZhongsong": {
+      "requested": "STZhongsong",
+      "actual": "STZhongsong",
+      "available": true,
+      "fallback_chain": [
+        "STZhongsong",
+        "华文中宋",
+        "SimSun"
+      ]
+    },
+    "STKaiti": {
+      "requested": "STKaiti",
+      "actual": "STKaiti",
+      "available": true,
+      "fallback_chain": [
+        "STKaiti",
+        "华文楷体",
+        "KaiTi",
+        "SimSun"
+      ]
+    },
+    "STXingkai": {
+      "requested": "STXingkai",
+      "actual": "STXingkai",
+      "available": true,
+      "fallback_chain": [
+        "STXingkai",
+        "华文行楷",
+        "KaiTi",
+        "SimSun"
+      ]
+    },
+    "YouYuan": {
+      "requested": "YouYuan",
+      "actual": "YouYuan",
+      "available": true,
+      "fallback_chain": [
+        "YouYuan",
+        "幼圆",
+        "SimSun"
+      ]
+    },
+    "LiSu": {
+      "requested": "LiSu",
+      "actual": "LiSu",
+      "available": true,
+      "fallback_chain": [
+        "LiSu",
+        "隶书",
+        "SimHei"
+      ]
+    },
+    "Times New Roman": {
+      "requested": "Times New Roman",
+      "actual": "Times New Roman",
+      "available": true,
+      "fallback_chain": [
+        "Times New Roman",
+        "Cambria",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "Arial": {
+      "requested": "Arial",
+      "actual": "Arial",
+      "available": true,
+      "fallback_chain": [
+        "Arial",
+        "Calibri",
+        "Helvetica",
+        "sans-serif"
+      ]
+    },
+    "Calibri": {
+      "requested": "Calibri",
+      "actual": "Calibri",
+      "available": true,
+      "fallback_chain": [
+        "Calibri",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "Cambria": {
+      "requested": "Cambria",
+      "actual": "Cambria",
+      "available": true,
+      "fallback_chain": [
+        "Cambria",
+        "Times New Roman",
+        "serif"
+      ]
+    },
+    "Georgia": {
+      "requested": "Georgia",
+      "actual": "Georgia",
+      "available": true,
+      "fallback_chain": [
+        "Georgia",
+        "Times New Roman",
+        "serif"
+      ]
+    },
+    "Garamond": {
+      "requested": "Garamond",
+      "actual": "Times New Roman",
+      "available": false,
+      "fallback_chain": [
+        "Garamond",
+        "Times New Roman",
+        "serif"
+      ]
+    }
+  },
+  "matplotlib_default": "SimHei"
+}

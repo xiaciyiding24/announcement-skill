@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "announcement-skill"
+version = "1.5.1"
+description = "面向各类机构的公告、披露、公文、合同生成、搜索、解析、审核与管理系统"
+readme = "SKILL.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "user" }]
+keywords = ["公告", "合同", "披露", "合规审核", "MCP", "公文"]
+
+# 默认不安装任何依赖：核心生成为纯 Python 标准库能力。
+# 按需安装可选分组（见 requirements.txt 三层划分）。
+dependencies = []
+
+[project.optional-dependencies]
+# 第 1 层：搜索/抓取/文档生成
+core = [
+    "requests>=2.28.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "python-docx>=0.8.11",
+    "openpyxl>=3.1.0",
+]
+# 第 2 层：PDF 解析 / OCR / HTML 转 PDF（建议系统 Python 3.11）
+parse = [
+    "PyMuPDF>=1.23.0",
+    "pdfplumber>=0.10.0",
+    "paddleocr>=2.8.0",
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0.0",
+    "playwright>=1.40.0",
+]
+# MCP Server 运行时
+mcp = ["mcp>=1.0.0"]
+
+[tool.setuptools]
+# 本技能以扁平脚本目录组织，不作为可导入的 Python 包打包安装；
+# 依赖分组仅用于按需拉取环境，不安装任何 python module。
+packages = []

@@ -1,0 +1,10 @@
+{
+  "name": "announcement-skill",
+  "version": "1.5.1",
+  "description": "面向各类机构的公告、披露、公文、合同生成、搜索、解析、审核与管理系统",
+  "private": true,
+  "dependencies": {
+    "docx": "^9.7.1",
+    "image-size": "^2.0.2"
+  }
+}

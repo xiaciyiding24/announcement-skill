@@ -1,0 +1,115 @@
+{
+  "template_id": "reits-periodic-report",
+  "institution_type": "reits",
+  "announcement_type": "periodic-report",
+  "name_cn": "公募REITs定期报告",
+  "name_en": "Public REITs Periodic Report",
+  "description": "公开募集基础设施证券投资基金定期报告（季度/半年度/年度）模板",
+  "style_preset": "listed-disclosure",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "operating_income", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "distributable_amount", "label": "可供分配金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "ebitda", "label": "EBITDA", "type": "currency", "unit": "元", "required": true},
+    {"key": "unit_nav", "label": "基金份额净值", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "fund_size", "label": "基金规模", "type": "currency", "unit": "元"},
+    {"key": "infrastructure_project_operation", "label": "基础设施项目运营情况", "type": "text", "required": true},
+    {"key": "manager_report", "label": "管理人报告", "type": "text", "required": true},
+    {"key": "project_occupancy_rate", "label": "项目出租率/使用率", "type": "percentage", "unit": "%"},
+    {"key": "project_revenue", "label": "项目收入", "type": "currency", "unit": "元"}
+  ],
+  "structure": {
+    "title": {"text": "${fund_full_name}${report_period}定期报告", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金简称：${fund_short_name}  基金代码：${fund_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、基金产品概况",
+        "level": "H2",
+        "body": "1.基金全称：${fund_full_name}\n2.基金简称：${fund_short_name}\n3.基金代码：${fund_code}\n4.报告期：${report_period}\n5.基金规模：${fund_size}元\n6.基金份额净值：${unit_nav}元/份",
+        "subsections": [
+          {
+            "heading": "基金产品概况",
+            "level": "H3",
+            "table": {
+              "caption": "基金产品概况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金全称", "${fund_full_name}"],
+                ["基金简称/代码", "${fund_short_name} / ${fund_code}"],
+                ["报告期", "${report_period}"],
+                ["基金规模", "${fund_size}元"],
+                ["基金份额净值", "${unit_nav}元/份"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、主要财务指标",
+        "level": "H2",
+        "body": "报告期内基金主要财务指标如下：",
+        "subsections": [
+          {
+            "heading": "主要财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务指标（单位：元）",
+              "columns": ["项目", "本期金额", "上期金额", "同比变动"],
+              "rows": [
+                ["营业收入", "${operating_income}", "-", "-"],
+                ["净利润", "${net_profit}", "-", "-"],
+                ["EBITDA", "${ebitda}", "-", "-"],
+                ["可供分配金额", "${distributable_amount}", "-", "-"],
+                ["项目收入", "${project_revenue}", "-", "-"],
+                ["项目出租率/使用率", "${project_occupancy_rate}%", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、基础设施项目运营情况",
+        "level": "H2",
+        "body": "${infrastructure_project_operation}"
+      },
+      {
+        "heading": "四、投资组合",
+        "level": "H2",
+        "body": "本基金投资组合为基础设施项目资产。报告期末投资组合情况详见报告全文，包括基础设施项目明细、权属情况、运营情况等。",
+        "subsections": [
+          {
+            "heading": "投资组合概览",
+            "level": "H3",
+            "table": {
+              "caption": "投资组合概览",
+              "columns": ["项目", "金额/比例"],
+              "rows": [
+                ["基金总资产", "${fund_size}元"],
+                ["基础设施项目账面价值", "-"],
+                ["项目出租率/使用率", "${project_occupancy_rate}%"],
+                ["项目收入", "${project_revenue}元"],
+                ["基金份额净值", "${unit_nav}元/份"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "五、管理人报告",
+        "level": "H2",
+        "body": "${manager_report}"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${fund_short_name}管理人\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["REITs", "定期报告", "基础设施"]}
+}

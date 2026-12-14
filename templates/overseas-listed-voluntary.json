@@ -1,0 +1,52 @@
+{
+  "template_id": "overseas-listed-voluntary",
+  "institution_type": "overseas-listed",
+  "announcement_type": "voluntary-announcement",
+  "name_cn": "自愿性公告",
+  "name_en": "Voluntary Announcement",
+  "description": "海外上市公司就重大业务进展、战略合作、奖项荣誉等事项作出的自愿性公告模板，采用中英双语披露",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "香港联合交易所《证券上市规则》第2.07C条及第13.09条关于自愿性披露的规定",
+  "fields": [
+    {"key": "company_name_cn", "label": "公司中文名称", "type": "string", "required": true},
+    {"key": "company_name_en", "label": "公司英文名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "股票代码", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "announcement_topic", "label": "公告主题", "type": "string", "required": true, "placeholder": "如：订立战略合作框架协议"},
+    {"key": "announcement_summary", "label": "公告内容摘要", "type": "text", "required": true},
+    {"key": "announcement_details", "label": "详情说明", "type": "text", "required": true},
+    {"key": "financial_impact", "label": "对本公司财务影响", "type": "text"},
+    {"key": "board_statement", "label": "董事会声明", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name_cn}（${company_name_en}）自愿性公告 / Voluntary Announcement - ${announcement_topic}", "level": "H1"},
+    "subtitle": {"text": "公告编号 / Announcement No.：${announcement_no}　股票代码 / Stock Code：${stock_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公告由本公司自愿作出，以向股东及潜在投资者提供有关本集团的最新业务进展资料"
+    },
+    "sections": [
+      {
+        "heading": "一、公告事项 / I. The Announcement",
+        "level": "H2",
+        "body": "${announcement_topic}\n\n摘要 / Summary：${announcement_summary}"
+      },
+      {
+        "heading": "二、详情说明 / II. Details",
+        "level": "H2",
+        "body": "${announcement_details}\n\n${financial_impact:+对本公司财务影响 / Financial Impact on the Company：${financial_impact}}"
+      },
+      {
+        "heading": "三、董事会声明 / III. Statement of the Board",
+        "level": "H2",
+        "body": "${board_statement}\n\n股东及潜在投资者于买卖本公司证券时务请审慎行事。"
+      }
+    ],
+    "signature": {
+      "text_template": "${company_name_cn}\n${company_name_en}\n董事会 Board of Directors\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["海外上市", "自愿性公告", "双语披露"]}
+}

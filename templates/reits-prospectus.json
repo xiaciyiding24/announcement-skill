@@ -1,0 +1,110 @@
+{
+  "template_id": "reits-prospectus",
+  "institution_type": "reits",
+  "announcement_type": "prospectus",
+  "name_cn": "公募REITs招募说明书",
+  "name_en": "Public REITs Prospectus",
+  "description": "公开募集基础设施证券投资基金招募说明书模板，依据证监会《公开募集基础设施证券投资基金指引》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《公开募集基础设施证券投资基金指引（试行）》",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "original_equity_holder", "label": "原始权益人", "type": "string", "required": true},
+    {"key": "infrastructure_project_name", "label": "基础设施项目名称", "type": "string", "required": true},
+    {"key": "project_type", "label": "项目类型", "type": "enum", "required": true, "options": ["收费公路", "产业园区", "仓储物流", "污水处理", "垃圾处理", "数据中心", "能源基础设施", "保障性租赁住房", "其他"]},
+    {"key": "offering_shares", "label": "募集份额", "type": "number", "unit": "份", "required": true},
+    {"key": "issue_price", "label": "发行价格", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "offering_scale", "label": "募集规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "offering_period", "label": "募集期限", "type": "date_range", "required": true},
+    {"key": "manager", "label": "管理人", "type": "string", "required": true},
+    {"key": "custodian", "label": "托管人", "type": "string", "required": true},
+    {"key": "asset_support_agency", "label": "资产支持证券管理人", "type": "string", "required": true},
+    {"key": "project_valuation", "label": "基础设施项目估值", "type": "currency", "unit": "元", "required": true},
+    {"key": "valuation_agency", "label": "评估机构", "type": "string", "required": true},
+    {"key": "distribution_policy", "label": "收益分配政策", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_full_name}招募说明书", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金简称：${fund_short_name}  基金代码：${fund_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、基金基本信息",
+        "level": "H2",
+        "body": "1.基金全称：${fund_full_name}\n2.基金简称：${fund_short_name}\n3.基金代码：${fund_code}\n4.管理人：${manager}\n5.托管人：${custodian}\n6.资产支持证券管理人：${asset_support_agency}\n7.原始权益人：${original_equity_holder}\n8.募集份额：${offering_shares}份\n9.发行价格：${issue_price}元/份\n10.募集规模：${offering_scale}元\n11.募集期限：${offering_period}",
+        "subsections": [
+          {
+            "heading": "基金基本信息表",
+            "level": "H3",
+            "table": {
+              "caption": "基金基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金全称", "${fund_full_name}"],
+                ["基金简称/代码", "${fund_short_name} / ${fund_code}"],
+                ["管理人", "${manager}"],
+                ["托管人", "${custodian}"],
+                ["资产支持证券管理人", "${asset_support_agency}"],
+                ["原始权益人", "${original_equity_holder}"],
+                ["募集份额", "${offering_shares}份"],
+                ["发行价格", "${issue_price}元/份"],
+                ["募集规模", "${offering_scale}元"],
+                ["募集期限", "${offering_period}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、基础设施项目概况",
+        "level": "H2",
+        "body": "1.基础设施项目名称：${infrastructure_project_name}\n2.项目类型：${project_type}\n3.项目估值：${project_valuation}元\n4.评估机构：${valuation_agency}\n\n基础设施项目基本情况、权属情况、经营情况等详见招募说明书全文。"
+      },
+      {
+        "heading": "三、募集方案",
+        "level": "H2",
+        "body": "1.募集份额：${offering_shares}份\n2.发行价格：${issue_price}元/份\n3.募集规模：${offering_scale}元\n4.募集期限：${offering_period}\n5.募集方式：网下询价配售与网上公开发行相结合\n6.战略配售比例：详见招募说明书\n\n具体募集方案以管理人发布的基金份额发售公告为准。",
+        "subsections": [
+          {
+            "heading": "募集方案概览",
+            "level": "H3",
+            "table": {
+              "caption": "募集方案概览",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["募集份额", "${offering_shares}份"],
+                ["发行价格", "${issue_price}元/份"],
+                ["募集规模", "${offering_scale}元"],
+                ["募集期限", "${offering_period}"],
+                ["项目估值", "${project_valuation}元"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、风险揭示",
+        "level": "H2",
+        "body": "1.基础设施项目经营风险：项目收入受宏观经济、行业政策、市场竞争等因素影响，存在收入波动风险。\n2.估值风险：基础设施项目评估值与实际处置价格可能存在差异。\n3.流动性风险：本基金在证券交易所上市，存在基金份额交易不活跃导致流动性不足的风险。\n4.政策风险：基础设施行业政策调整可能影响项目运营及收益。\n5.其他风险详见招募说明书\"风险揭示\"章节。"
+      },
+      {
+        "heading": "五、交易结构",
+        "level": "H2",
+        "body": "本基金交易结构为：投资者→公募基金（管理人：${manager}，托管人：${custodian}）→资产支持专项计划（管理人：${asset_support_agency}）→基础设施项目公司（项目：${infrastructure_project_name}）。\n\n原始权益人：${original_equity_holder}。具体交易结构详见招募说明书。"
+      },
+      {
+        "heading": "六、运营管理安排",
+        "level": "H2",
+        "body": "1.管理人：${manager}负责基金日常管理及基础设施项目运营决策。\n2.运营管理机构：由管理人聘请，负责基础设施项目日常运营管理。\n3.收益分配政策：${distribution_policy}\n4.信息披露：按公募基金信息披露相关规定执行。"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${manager}\n基金托管人：${custodian}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["REITs", "招募说明书", "基础设施"]}
+}

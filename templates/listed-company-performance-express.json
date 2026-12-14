@@ -1,0 +1,73 @@
+{
+  "template_id": "listed-company-performance-express",
+  "institution_type": "listed-company",
+  "announcement_type": "performance-express",
+  "name_cn": "业绩快报公告",
+  "name_en": "Performance Express Announcement",
+  "description": "上市公司业绩快报公告模板，含主要财务数据、主要财务指标及业绩变动原因说明",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》《上市公司信息披露管理办法》及沪深北交易所股票上市规则关于业绩快报的规定",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2026年半年度"},
+    {"key": "operating_revenue", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "operating_profit", "label": "营业利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_profit", "label": "利润总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "归属于上市公司股东的净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "non_recurring_net_profit", "label": "扣除非经常性损益的净利润", "type": "currency", "unit": "元"},
+    {"key": "basic_eps", "label": "基本每股收益", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "weighted_roe", "label": "加权平均净资产收益率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_assets", "label": "归属于上市公司股东的所有者权益", "type": "currency", "unit": "元", "required": true},
+    {"key": "performance_change_reason", "label": "业绩变动原因说明", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}业绩快报公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。本公告所载2026年半年度财务数据仅为初步核算数据，未经会计师事务所审计，与半年度报告中披露的最终数据可能存在差异，请投资者注意投资风险。"
+    },
+    "sections": [
+      {
+        "heading": "一、主要财务数据和指标",
+        "level": "H2",
+        "body": "2026年半年度，公司经营情况及财务状况稳健。现将主要财务数据和指标公布如下：",
+        "table": {
+          "caption": "主要财务数据和指标",
+          "columns": ["项目", "本报告期", "上年同期", "增减幅度（%）"],
+          "rows": [
+            ["营业收入（元）", "${operating_revenue}", "—", "—"],
+            ["营业利润（元）", "${operating_profit}", "—", "—"],
+            ["利润总额（元）", "${total_profit}", "—", "—"],
+            ["归属于上市公司股东的净利润（元）", "${net_profit}", "—", "—"],
+            ["扣除非经常性损益的净利润（元）", "${non_recurring_net_profit}", "—", "—"],
+            ["基本每股收益（元/股）", "${basic_eps}", "—", "—"],
+            ["加权平均净资产收益率（%）", "${weighted_roe}", "—", "—"]
+          ]
+        }
+      },
+      {
+        "heading": "二、经营业绩和财务状况情况说明",
+        "level": "H2",
+        "body": "报告期末，公司总资产${total_assets}元，归属于上市公司股东的所有者权益${net_assets}元。"
+      },
+      {
+        "heading": "三、业绩变动原因说明",
+        "level": "H2",
+        "body": "${performance_change_reason}"
+      },
+      {
+        "heading": "四、备查文件",
+        "level": "H2",
+        "body": "1. 经公司法定代表人签字、公司盖章的财务报表；\n2. 其他相关文件。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "业绩快报", "财务数据"]}
+}

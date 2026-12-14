@@ -1,0 +1,56 @@
+{
+  "template_id": "soe-restructuring",
+  "institution_type": "soe",
+  "announcement_type": "restructuring",
+  "name_cn": "国有企业改制公告",
+  "name_en": "SOE Restructuring Announcement",
+  "description": "国有企业公司制改制/混合所有制改革公告",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《企业国有资产法》、国务院《关于国有企业发展混合所有制经济的意见》",
+  "fields": [
+    {"key": "enterprise_name", "label": "企业全称", "type": "string", "required": true},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "supervisor", "label": "所属国资委", "type": "string", "required": true},
+    {"key": "restructuring_type", "label": "改制类型", "type": "enum", "options": ["公司制改制", "混合所有制改革", "股份制改造", "整体上市"], "required": true},
+    {"key": "restructuring_plan", "label": "改制方案摘要", "type": "text", "required": true},
+    {"key": "pre_structure", "label": "改制前股权结构", "type": "text", "required": true},
+    {"key": "post_structure", "label": "改制后股权结构", "type": "text", "required": true},
+    {"key": "employee_arrangement", "label": "职工安置方案", "type": "text", "required": true},
+    {"key": "approval_authority", "label": "批准机关", "type": "string", "required": true},
+    {"key": "approval_date", "label": "批准日期", "type": "date", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${enterprise_name}关于${restructuring_type}的公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、改制基本情况",
+        "level": "H2",
+        "body": "${enterprise_name}（统一社会信用代码：${credit_code}）经${approval_authority}于${approval_date}批准，实施${restructuring_type}。"
+      },
+      {
+        "heading": "二、改制方案",
+        "level": "H2",
+        "body": "${restructuring_plan}"
+      },
+      {
+        "heading": "三、股权结构变更",
+        "level": "H2",
+        "body": "改制前股权结构：\n${pre_structure}\n\n改制后股权结构：\n${post_structure}"
+      },
+      {
+        "heading": "四、职工安置",
+        "level": "H2",
+        "body": "${employee_arrangement}"
+      },
+      {
+        "heading": "五、其他事项",
+        "level": "H2",
+        "body": "本改制事项经${supervisor}批准，自公告之日起执行。"
+      }
+    ],
+    "signature": {"text_template": "${enterprise_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "government-redhead"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["国企", "改制"]}
+}

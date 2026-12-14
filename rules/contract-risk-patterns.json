@@ -1,0 +1,280 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "合同风险模式库",
+  "description": "合同风险条款识别模式库（含霸王条款检测）",
+  "version": "1.1.0",
+  "risk_patterns": [
+    {
+      "id": "unlimited_liability",
+      "name": "无限责任条款",
+      "description": "约定一方承担无上限的赔偿责任",
+      "severity": "high",
+      "patterns": [
+        "承担全部责任",
+        "承担一切损失",
+        "没有上限",
+        "不受限制",
+        "无限连带责任",
+        "承担所有责任",
+        "承担全部赔偿责任"
+      ],
+      "suggestion": "建议约定违约金上限，通常不超过合同金额的20-30%"
+    },
+    {
+      "id": "one_sided_exemption",
+      "name": "单方免责条款",
+      "description": "单方面免除一方责任的条款",
+      "severity": "high",
+      "patterns": [
+        "甲方不承担任何责任",
+        "乙方不得追究",
+        "免除甲方",
+        "甲方免责",
+        "乙方自行承担",
+        "甲方无需承担",
+        "乙方放弃追索权",
+        "不得向甲方索赔"
+      ],
+      "suggestion": "免责条款应双向对等，避免显失公平"
+    },
+    {
+      "id": "vague_delivery",
+      "name": "交付条款模糊",
+      "description": "交付时间、地点、方式不明确",
+      "severity": "medium",
+      "patterns": [
+        "尽快交付",
+        "适时交付",
+        "在方便时",
+        "视情况而定",
+        "另行通知",
+        "择机交付",
+        "待定"
+      ],
+      "suggestion": "交付条款应明确具体的时间、地点和方式"
+    },
+    {
+      "id": "no_termination_right",
+      "name": "缺少解除权",
+      "description": "合同未约定解除条件和程序",
+      "severity": "medium",
+      "patterns": [],
+      "check_method": "检查合同是否包含终止/解除条款",
+      "suggestion": "应约定合同解除的条件、程序和后果"
+    },
+    {
+      "id": "one_sided_confidentiality",
+      "name": "保密义务不对等",
+      "description": "保密义务仅约束一方",
+      "severity": "medium",
+      "patterns": [
+        "乙方应对甲方保密",
+        "乙方不得泄露",
+        "乙方承担保密义务",
+        "乙方的保密义务",
+        "乙方须保守秘密"
+      ],
+      "suggestion": "保密义务应双向对等"
+    },
+    {
+      "id": "illegal_penalty",
+      "name": "违约金过高",
+      "description": "违约金比例超过法定上限",
+      "severity": "high",
+      "patterns": [],
+      "check_method": "检查违约金比例是否超过合同金额的30%",
+      "suggestion": "违约金比例建议控制在合同金额的20-30%"
+    },
+    {
+      "id": "vague_acceptance",
+      "name": "验收标准模糊",
+      "description": "验收标准不具体、不可量化",
+      "severity": "medium",
+      "patterns": [
+        "符合要求",
+        "满足需要",
+        "达到预期",
+        "甲方满意",
+        "合理标准",
+        "甲方认可",
+        "甲方确认"
+      ],
+      "suggestion": "验收标准应具体、可量化、可操作"
+    },
+    {
+      "id": "auto_renewal",
+      "name": "自动续约条款",
+      "description": "合同到期自动续约，未约定通知义务",
+      "severity": "medium",
+      "patterns": [
+        "自动续约",
+        "自动延期",
+        "自动续展",
+        "届满前未通知则续期",
+        "未提出异议视为续约",
+        "默认续期"
+      ],
+      "suggestion": "自动续约应约定提前通知期限和续约条件"
+    },
+    {
+      "id": "exclusivity_clause",
+      "name": "排他性条款",
+      "description": "限制一方与其他方合作的排他性条款",
+      "severity": "medium",
+      "patterns": [
+        "独家合作",
+        "排他性",
+        "不得与第三方",
+        "唯一供应商",
+        "独家代理",
+        "不得另行委托",
+        "不得与其他"
+      ],
+      "suggestion": "排他性条款应有合理期限和补偿机制"
+    },
+    {
+      "id": "ip_ownership_ambiguous",
+      "name": "知识产权归属不清",
+      "description": "合同履行产生的知识产权归属不明确",
+      "severity": "medium",
+      "patterns": [],
+      "check_method": "检查合同是否明确约定知识产权归属",
+      "suggestion": "应明确约定合同履行过程中产生的知识产权归属"
+    },
+    {
+      "id": "dispute_resolution_unfavorable",
+      "name": "争议解决方式不利",
+      "description": "争议解决方式对一方明显不利",
+      "severity": "medium",
+      "patterns": [
+        "由甲方所在地法院管辖",
+        "由乙方所在地仲裁"
+      ],
+      "suggestion": "争议解决方式应便利双方，或选择中立地点"
+    },
+    {
+      "id": "force_majeure_broad",
+      "name": "不可抗力范围过宽",
+      "description": "不可抗力定义范围过宽，可能被滥用",
+      "severity": "low",
+      "patterns": [
+        "包括但不限于",
+        "其他不可抗力",
+        "任何不可抗力"
+      ],
+      "suggestion": "不可抗力条款应明确列举具体情形"
+    },
+    {
+      "id": "unilateral_change",
+      "name": "单方变更权",
+      "description": "一方可单方面变更合同内容",
+      "severity": "high",
+      "patterns": [
+        "甲方有权单方面变更",
+        "甲方有权随时修改",
+        "甲方有权调整",
+        "无需乙方同意",
+        "甲方有权单方解除",
+        "甲方有权随时终止"
+      ],
+      "suggestion": "合同变更应经双方协商一致"
+    },
+    {
+      "id": "exclude_main_rights",
+      "name": "排除主要权利",
+      "description": "格式条款排除对方主要权利",
+      "severity": "high",
+      "patterns": [
+        "放弃一切权利",
+        "不得主张任何权利",
+        "放弃抗辩权",
+        "不得行使抵销权",
+        "放弃优先购买权",
+        "不得提出异议",
+        "放弃撤销权"
+      ],
+      "suggestion": "不得以格式条款排除对方主要权利"
+    },
+    {
+      "id": "aggravate_opposite_party",
+      "name": "加重对方责任",
+      "description": "格式条款加重对方责任",
+      "severity": "high",
+      "patterns": [
+        "乙方承担全部风险",
+        "风险由乙方承担",
+        "乙方承担无限责任",
+        "乙方承担连带责任",
+        "乙方承担所有损失"
+      ],
+      "suggestion": "格式条款不得加重对方责任"
+    },
+    {
+      "id": "unfair_penalty",
+      "name": "不公平违约金",
+      "description": "违约金明显不公平",
+      "severity": "high",
+      "patterns": [
+        "违约金为合同总金额的50%",
+        "违约金为合同总金额的100%",
+        "双倍返还",
+        "十倍赔偿",
+        "天价违约金"
+      ],
+      "suggestion": "违约金应与实际损失相当"
+    },
+    {
+      "id": "restrict_legal_remedy",
+      "name": "限制法律救济",
+      "description": "限制一方寻求法律救济的权利",
+      "severity": "high",
+      "patterns": [
+        "不得起诉",
+        "不得申请仲裁",
+        "放弃诉讼权利",
+        "不得向法院",
+        "放弃司法救济"
+      ],
+      "suggestion": "不得限制当事人寻求法律救济的权利"
+    },
+    {
+      "id": "hidden_fee",
+      "name": "隐性费用条款",
+      "description": "合同中存在未明确告知的费用",
+      "severity": "medium",
+      "patterns": [
+        "管理费",
+        "手续费",
+        "服务费另计",
+        "费用另行协商",
+        "其他费用由乙方承担"
+      ],
+      "suggestion": "所有费用应在合同中明确列示"
+    },
+    {
+      "id": "unreasonable_burden",
+      "name": "不合理举证责任",
+      "description": "将举证责任不合理地分配给一方",
+      "severity": "medium",
+      "patterns": [
+        "乙方举证",
+        "乙方应证明",
+        "举证责任由乙方承担",
+        "乙方不能证明则视为"
+      ],
+      "suggestion": "举证责任分配应公平合理"
+    },
+    {
+      "id": "restrict_transfer",
+      "name": "限制权利转让",
+      "description": "不合理限制一方权利转让",
+      "severity": "medium",
+      "patterns": [
+        "不得转让",
+        "未经甲方同意不得转让",
+        "权利不得转让"
+      ],
+      "suggestion": "权利转让限制应合理，不应完全禁止"
+    }
+  ]
+}

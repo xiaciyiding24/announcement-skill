@@ -1,0 +1,75 @@
+{
+  "template_id": "listed-company-performance-forecast",
+  "institution_type": "listed-company",
+  "announcement_type": "performance-forecast",
+  "name_cn": "业绩预告",
+  "name_en": "Performance Forecast",
+  "description": "上市公司业绩预告模板，应在报告期结束后1月底（年报）或7月底（半年报）前披露",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《上市公司信息披露管理办法》、沪深交易所《股票上市规则》关于业绩预告的相关规定",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2024年1月1日至2024年12月31日"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true},
+    {"key": "forecast_type", "label": "业绩预告类型", "type": "enum", "required": true, "options": ["预盈", "预亏", "预增", "预减", "续盈", "续亏", "扭亏", "略减", "略增"]},
+    {"key": "net_profit_min", "label": "预计净利润下限", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit_max", "label": "预计净利润上限", "type": "currency", "unit": "元", "required": true},
+    {"key": "prior_year_net_profit", "label": "上年同期归母净利润", "type": "currency", "unit": "元"},
+    {"key": "yoy_change_min", "label": "净利润同比增减下限", "type": "percentage", "unit": "%"},
+    {"key": "yoy_change_max", "label": "净利润同比增减上限", "type": "percentage", "unit": "%"},
+    {"key": "deducted_profit_min", "label": "预计扣非净利润下限", "type": "currency", "unit": "元"},
+    {"key": "deducted_profit_max", "label": "预计扣非净利润上限", "type": "currency", "unit": "元"},
+    {"key": "reason_explanation", "label": "业绩变动原因说明", "type": "text", "required": true},
+    {"key": "risk_warning", "label": "风险提示", "type": "text"},
+    {"key": "audit_status", "label": "是否经过审计", "type": "enum", "options": ["未审计", "已审计"], "default": "未审计"}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}业绩预告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、本期业绩预告情况",
+        "level": "H2",
+        "body": "1.业绩预告期间：${report_period}\n2.业绩预告情况：${forecast_type}\n3.是否经过审计：${audit_status}",
+        "subsections": [
+          {
+            "heading": "业绩预告主要财务数据",
+            "level": "H3",
+            "table": {
+              "caption": "本期业绩预告主要财务数据（单位：元）",
+              "columns": ["项目", "本期预告区间", "上年同期", "增减幅度"],
+              "rows": [
+                ["归属于上市公司股东的净利润", "${net_profit_min}至${net_profit_max}", "${prior_year_net_profit}", "${yoy_change_min}% 至${yoy_change_max}%"],
+                ["归属于上市公司股东扣除非经常性损益的净利润", "${deducted_profit_min}至${deducted_profit_max}", "—", "—"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、上年同期业绩",
+        "level": "H2",
+        "body": "上年同期归属于上市公司股东的净利润：${prior_year_net_profit}元。"
+      },
+      {
+        "heading": "三、业绩变动原因说明",
+        "level": "H2",
+        "body": "${reason_explanation}"
+      },
+      {
+        "heading": "四、风险提示",
+        "level": "H2",
+        "body": "${risk_warning}\n\n本次业绩预告是公司财务部门初步测算的结果，未经审计。具体财务数据以公司正式披露的${report_period}报告为准，敬请投资者注意投资风险。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "业绩预告"]}
+}

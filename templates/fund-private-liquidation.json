@@ -1,0 +1,91 @@
+{
+  "template_id": "fund-private-liquidation",
+  "institution_type": "fund-private",
+  "announcement_type": "liquidation-report",
+  "name_cn": "私募基金清算报告",
+  "name_en": "Private Fund Liquidation Report",
+  "description": "私募基金清算报告模板，依据中基协《私募投资基金信息披露管理办法》编制",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "中国证券投资基金业协会《私募投资基金信息披露管理办法》",
+  "fields": [
+    {"key": "fund_name", "label": "基金名称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金编号", "type": "string", "required": true},
+    {"key": "manager_name", "label": "管理人名称", "type": "string", "required": true},
+    {"key": "liquidation_reason", "label": "清算原因", "type": "text", "required": true},
+    {"key": "liquidation_start_date", "label": "清算开始日", "type": "date", "required": true},
+    {"key": "liquidation_end_date", "label": "清算结束日", "type": "date", "required": true},
+    {"key": "fund_assets", "label": "基金资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "fund_liabilities", "label": "负债", "type": "currency", "unit": "元", "required": true},
+    {"key": "remaining_assets", "label": "剩余资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "remaining_asset_distribution", "label": "剩余资产分配", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_name}清算报告", "level": "H1"},
+    "subtitle": {"text": "基金编号：${fund_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、清算基本情况",
+        "level": "H2",
+        "body": "1.基金名称：${fund_name}\n2.基金编号：${fund_code}\n3.管理人名称：${manager_name}\n4.清算开始日：${liquidation_start_date}\n5.清算结束日：${liquidation_end_date}\n6.基金资产：${fund_assets}元\n7.负债：${fund_liabilities}元\n8.剩余资产：${remaining_assets}元",
+        "subsections": [
+          {
+            "heading": "清算基本情况表",
+            "level": "H3",
+            "table": {
+              "caption": "清算基本情况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金名称", "${fund_name}"],
+                ["基金编号", "${fund_code}"],
+                ["管理人名称", "${manager_name}"],
+                ["清算开始日", "${liquidation_start_date}"],
+                ["清算结束日", "${liquidation_end_date}"],
+                ["基金资产", "${fund_assets}元"],
+                ["负债", "${fund_liabilities}元"],
+                ["剩余资产", "${remaining_assets}元"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、清算原因",
+        "level": "H2",
+        "body": "${liquidation_reason}"
+      },
+      {
+        "heading": "三、资产负债情况",
+        "level": "H2",
+        "body": "清算基准日基金资产负债情况如下：",
+        "subsections": [
+          {
+            "heading": "清算资产负债表",
+            "level": "H3",
+            "table": {
+              "caption": "清算资产负债情况（单位：元）",
+              "columns": ["项目", "金额"],
+              "rows": [
+                ["基金资产", "${fund_assets}元"],
+                ["负债", "${fund_liabilities}元"],
+                ["剩余资产（基金净值）", "${remaining_assets}元"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、剩余财产分配",
+        "level": "H2",
+        "body": "${remaining_asset_distribution}\n\n剩余财产将按照基金合同约定的分配顺序和比例，向基金投资者进行分配。管理人将在清算完成后及时办理分配款项的支付。"
+      },
+      {
+        "heading": "五、清算结论",
+        "level": "H2",
+        "body": "1.经清算，${fund_name}的基金资产已全部处置完毕，剩余财产已按基金合同约定分配方案确定。\n2.本基金自清算结束日${liquidation_end_date}起终止，基金合同终止，管理人职责履行完毕。\n3.清算相关文件及资料由管理人按法律法规规定妥善保存，保存期限不少于10年。\n4.管理人将按中国证券投资基金业协会规定办理基金注销备案手续。\n5.如对本清算报告有异议，请于公告之日起10个工作日内向管理人书面提出。"
+      }
+    ],
+    "signature": {"text_template": "管理人：${manager_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["私募基金", "清算", "信息披露"]}
+}

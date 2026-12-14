@@ -1,0 +1,86 @@
+{
+  "template_id": "listed-company-dividend",
+  "institution_type": "listed-company",
+  "announcement_type": "dividend",
+  "name_cn": "分红派息实施公告",
+  "name_en": "Dividend Distribution Implementation Announcement",
+  "description": "上市公司分红派息实施公告模板，含每股股利、股权登记日、除权除息日、现金红利发放日",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《上市公司信息披露管理办法》《公司章程》及沪深北交易所股票上市规则关于利润分配的规定",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "resolution_source", "label": "决议来源", "type": "enum", "required": true, "options": ["年度股东大会决议", "临时股东大会决议", "董事会决议"]},
+    {"key": "resolution_date", "label": "决议日期", "type": "date", "required": true},
+    {"key": "dividend_plan", "label": "分配方案", "type": "text", "required": true, "placeholder": "如：每10股派发现金红利X元（含税）"},
+    {"key": "per_share_dividend_taxed", "label": "每股派息（含税）", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "per_share_dividend_pretax", "label": "每股派息（税前）", "type": "currency", "unit": "元/股"},
+    {"key": "per_share_tax_withheld", "label": "每股代扣所得税", "type": "currency", "unit": "元/股"},
+    {"key": "per_share_actual", "label": "每股实际发放现金红利", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "total_distribution", "label": "本次分配现金红利总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "equity_record_date", "label": "股权登记日", "type": "date", "required": true},
+    {"key": "ex_dividend_date", "label": "除权（息）日", "type": "date", "required": true},
+    {"key": "payment_date", "label": "现金红利发放日", "type": "date", "required": true},
+    {"key": "capital_reserve_transfer", "label": "是否同时转增股本", "type": "boolean", "default": false},
+    {"key": "transfer_per_10", "label": "每10股转增（股）", "type": "number", "unit": "股"},
+    {"key": "distribution_scope", "label": "分配对象", "type": "text"},
+    {"key": "withholding_tax_rule", "label": "扣税说明", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${resolution_source}分红派息实施公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、通过分配、转增股本方案的股东大会届次和日期",
+        "level": "H2",
+        "body": "${company_name}${resolution_source}于${resolution_date}审议通过了《${dividend_plan}的议案》。"
+      },
+      {
+        "heading": "二、分配、转增股本方案",
+        "level": "H2",
+        "body": "1.发放年度：\n2.发放范围：${distribution_scope}\n3.分配方案：${dividend_plan}\n4.本次分配共派发现金红利${total_distribution}元。",
+        "subsections": [
+          {
+            "heading": "分配、转增股本方案明细",
+            "level": "H3",
+            "table": {
+              "caption": "本次利润分配及转增股本方案",
+              "columns": ["项目", "数额"],
+              "rows": [
+                ["每股派发现金红利（含税）", "${per_share_dividend_taxed}元"],
+                ["每股实际发放现金红利", "${per_share_actual}元"],
+                ["本次现金分红总额", "${total_distribution}元"],
+                ["同时转增股本", "${capital_reserve_transfer}"],
+                ["每10股转增股本", "${transfer_per_10}股"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、股权登记日与除权除息日",
+        "level": "H2",
+        "body": "本次分配股权登记日：${equity_record_date}\n除权（息）日：${ex_dividend_date}\n现金红利发放日：${payment_date}"
+      },
+      {
+        "heading": "四、分配实施办法",
+        "level": "H2",
+        "body": "1.无限售条件流通股的红利委托中国证券登记结算有限责任公司上海/深圳分公司通过其资金清算系统向股权登记日登记在册并在上海/深圳证券交易所各会员办理了指定交易的股东派发。\n2.有限售条件流通股的现金红利由本公司直接发放。\n3.扣税说明：${withholding_tax_rule}"
+      },
+      {
+        "heading": "五、有关咨询办法",
+        "level": "H2",
+        "body": "咨询地址：\n咨询电话：\n联系人："
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "分红", "派息", "利润分配"]}
+}

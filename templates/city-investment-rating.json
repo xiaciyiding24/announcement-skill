@@ -1,0 +1,63 @@
+{
+  "template_id": "city-investment-rating",
+  "institution_type": "city-investment",
+  "announcement_type": "rating",
+  "name_cn": "城投平台评级公告",
+  "name_en": "City-Investment Platform Rating Announcement",
+  "description": "城投平台主体及债项信用评级公告模板，含评级基本情况、评级观点、优势分析及关注事项",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "中国银行间市场交易商协会信息披露规则及《银行间债券市场信用评级机构管理规则》",
+  "fields": [
+    {"key": "issuer_full_name", "label": "发行人全称", "type": "string", "required": true},
+    {"key": "issuer_brief", "label": "发行人基本情况", "type": "text", "required": true},
+    {"key": "rating_agency", "label": "评级机构名称", "type": "string", "required": true},
+    {"key": "entity_credit_rating", "label": "主体信用等级", "type": "string", "required": true, "placeholder": "如：AAA"},
+    {"key": "rating_outlook", "label": "评级展望", "type": "enum", "required": true, "options": ["稳定", "正面", "负面"]},
+    {"key": "bond_credit_rating", "label": "债项信用等级", "type": "string", "required": true, "placeholder": "如：AAA"},
+    {"key": "bond_name", "label": "债券简称", "type": "string"},
+    {"key": "bond_code", "label": "债券代码", "type": "string"},
+    {"key": "rating_date", "label": "评级日期", "type": "date", "required": true},
+    {"key": "rating_opinion_summary", "label": "评级观点摘要", "type": "text", "required": true},
+    {"key": "rating_reason", "label": "评级理由", "type": "text", "required": true},
+    {"key": "advantage_analysis", "label": "优势分析", "type": "text", "required": true},
+    {"key": "concerns", "label": "关注事项", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${issuer_full_name}主体及相关债项信用评级公告", "level": "H1"},
+    "subtitle": {"text": "债券简称：${bond_name}  债券代码：${bond_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "发行人承诺本公告内容真实、准确、完整、及时，不存在虚假记载、误导性陈述或重大遗漏。"
+    },
+    "sections": [
+      {
+        "heading": "一、评级基本情况",
+        "level": "H2",
+        "body": "发行人：${issuer_full_name}\n评级机构：${rating_agency}\n评级日期：${rating_date}\n主体信用等级：${entity_credit_rating}\n评级展望：${rating_outlook}\n债项信用等级：${bond_credit_rating}\n${issuer_brief}"
+      },
+      {
+        "heading": "二、评级观点",
+        "level": "H2",
+        "body": "${rating_opinion_summary}"
+      },
+      {
+        "heading": "三、评级理由",
+        "level": "H2",
+        "body": "${rating_reason}"
+      },
+      {
+        "heading": "四、优势分析",
+        "level": "H2",
+        "body": "${advantage_analysis}"
+      },
+      {
+        "heading": "五、关注事项",
+        "level": "H2",
+        "body": "${concerns}"
+      }
+    ],
+    "signature": {"text_template": "${issuer_full_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["城投", "信用评级", "评级公告"]}
+}

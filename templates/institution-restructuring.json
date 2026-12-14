@@ -1,0 +1,71 @@
+{
+  "template_id": "institution-restructuring",
+  "institution_type": "institution",
+  "announcement_type": "restructuring",
+  "name_cn": "事业单位改制公告",
+  "name_en": "Public Institution Restructuring Announcement",
+  "description": "事业单位分类改革中转企改制、撤销、合并等改制事项公告模板，采用红头公文格式",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《关于分类推进事业单位改革的指导意见》（中发〔2011〕5号）、《事业单位分类改革指导意见》",
+  "fields": [
+    {"key": "institution_name", "label": "单位全称", "type": "string", "required": true},
+    {"key": "document_no", "label": "发文字号", "type": "string", "placeholder": "如：XX改〔2026〕XX号"},
+    {"key": "restructuring_type", "label": "改制类型", "type": "enum", "required": true, "options": ["转企改制", "撤销", "合并", "分立", "职责整合"]},
+    {"key": "restructuring_basis", "label": "改制依据", "type": "text", "required": true},
+    {"key": "background", "label": "改制背景", "type": "text", "required": true},
+    {"key": "restructuring_plan", "label": "改制方案摘要", "type": "text", "required": true},
+    {"key": "personnel_arrangement", "label": "人员安置方案", "type": "text", "required": true},
+    {"key": "asset_disposal", "label": "资产处置方案", "type": "text", "required": true},
+    {"key": "debt_handling", "label": "债权债务处理方案", "type": "text", "required": true},
+    {"key": "effective_date", "label": "改制实施日期", "type": "date", "required": true},
+    {"key": "creditor_objection_period", "label": "债权人异议期", "type": "date_range"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${institution_name}改制公告", "level": "H1"},
+    "subtitle": {"text": "${document_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "${institution_name}文件"
+    },
+    "sections": [
+      {
+        "heading": "一、改制背景",
+        "level": "H2",
+        "body": "${background}"
+      },
+      {
+        "heading": "二、改制方案",
+        "level": "H2",
+        "body": "改制类型：${restructuring_type}\n改制依据：${restructuring_basis}\n改制方案摘要：${restructuring_plan}\n改制实施日期：${effective_date}"
+      },
+      {
+        "heading": "三、人员安置",
+        "level": "H2",
+        "body": "${personnel_arrangement}"
+      },
+      {
+        "heading": "四、资产处置",
+        "level": "H2",
+        "body": "${asset_disposal}"
+      },
+      {
+        "heading": "五、债权债务处理",
+        "level": "H2",
+        "body": "${debt_handling}\n\n债权人异议期：${creditor_objection_period:+${creditor_objection_period}}\n请相关债权人在异议期内向本单位申报债权。"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${institution_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["事业单位", "改制", "转企", "红头公文"]}
+}

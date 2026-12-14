@@ -1,0 +1,49 @@
+{
+  "template_id": "internet-platform-rule-change",
+  "institution_type": "internet",
+  "announcement_type": "platform-rule-change",
+  "name_cn": "互联网平台规则变更公告",
+  "name_en": "Platform Rule Change Announcement",
+  "description": "互联网平台服务条款/用户协议/社区规则变更公告",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《电子商务法》《互联网信息服务管理办法》",
+  "fields": [
+    {"key": "company_name", "label": "平台运营者全称", "type": "string", "required": true},
+    {"key": "platform_name", "label": "平台名称", "type": "string", "required": true},
+    {"key": "rule_name", "label": "变更规则名称", "type": "string", "required": true},
+    {"key": "effective_date", "label": "生效日期", "type": "date", "required": true},
+    {"key": "change_summary", "label": "变更内容摘要", "type": "text", "required": true},
+    {"key": "change_reason", "label": "变更原因", "type": "text", "required": true},
+    {"key": "user_feedback_period", "label": "用户意见反馈期", "type": "string", "required": false},
+    {"key": "feedback_channel", "label": "反馈渠道", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${platform_name}关于${rule_name}变更的公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "1. 变更概述",
+        "level": "H2",
+        "body": "${company_name}运营的${platform_name}平台拟对《${rule_name}》进行修订，新规则将于${effective_date}正式生效。"
+      },
+      {
+        "heading": "2. 变更内容",
+        "level": "H2",
+        "body": "${change_summary}"
+      },
+      {
+        "heading": "3. 变更原因",
+        "level": "H2",
+        "body": "${change_reason}"
+      },
+      {
+        "heading": "4. 用户意见反馈",
+        "level": "H2",
+        "body": "用户可在${user_feedback_period}内通过以下渠道反馈意见：\n${feedback_channel}\n\n我们将在充分考虑用户意见后正式实施新规则。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "commercial-clean"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["互联网", "平台规则"]}
+}

@@ -1,0 +1,97 @@
+{
+  "template_id": "trust-liquidation",
+  "institution_type": "trust",
+  "announcement_type": "product-liquidation",
+  "name_cn": "信托产品清算公告",
+  "name_en": "Trust Product Liquidation Announcement",
+  "description": "信托产品到期或提前终止后的清算公告模板",
+  "style_preset": "listed-disclosure",
+  "fields": [
+    {"key": "trust_company_name", "label": "信托公司全称", "type": "string", "required": true},
+    {"key": "trust_company_short", "label": "信托公司简称", "type": "string", "required": true},
+    {"key": "product_name", "label": "信托产品名称", "type": "string", "required": true},
+    {"key": "product_code", "label": "产品编码", "type": "string", "required": true},
+    {"key": "liquidation_date", "label": "清算日期", "type": "date", "required": true},
+    {"key": "trust_principal", "label": "信托本金", "type": "currency", "unit": "元", "required": true},
+    {"key": "actual_income", "label": "实际收益", "type": "currency", "unit": "元", "required": true},
+    {"key": "actual_return_rate", "label": "实际收益率", "type": "percentage", "unit": "%"},
+    {"key": "liquidation_reason", "label": "清算原因", "type": "text", "required": true},
+    {"key": "total_assets", "label": "清算时信托财产总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_liabilities", "label": "清算时信托负债总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "distribution_plan", "label": "分配方案", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${product_name}清算公告", "level": "H1"},
+    "subtitle": {"text": "受托人：${trust_company_name}  产品编码：${product_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "信托公司简称：${trust_company_short}  产品编码：${product_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、清算基本情况",
+        "level": "H2",
+        "body": "1.信托产品名称：${product_name}\n2.产品编码：${product_code}\n3.受托人：${trust_company_name}\n4.清算日期：${liquidation_date}\n5.信托本金：${trust_principal}元\n6.实际收益：${actual_income}元\n7.实际收益率：${actual_return_rate}%",
+        "subsections": [
+          {
+            "heading": "清算基本情况表",
+            "level": "H3",
+            "table": {
+              "caption": "清算基本情况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["产品名称", "${product_name}"],
+                ["产品编码", "${product_code}"],
+                ["受托人", "${trust_company_name}"],
+                ["清算日期", "${liquidation_date}"],
+                ["信托本金", "${trust_principal}元"],
+                ["实际收益", "${actual_income}元"],
+                ["实际收益率", "${actual_return_rate}%"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、清算原因",
+        "level": "H2",
+        "body": "${liquidation_reason}"
+      },
+      {
+        "heading": "三、资产负债情况",
+        "level": "H2",
+        "body": "清算基准日信托财产资产负债情况如下：",
+        "subsections": [
+          {
+            "heading": "清算资产负债表",
+            "level": "H3",
+            "table": {
+              "caption": "清算时资产负债情况（单位：元）",
+              "columns": ["项目", "金额"],
+              "rows": [
+                ["信托财产总额", "${total_assets}元"],
+                ["信托负债总额", "${total_liabilities}元"],
+                ["信托财产净值", "${total_assets} - ${total_liabilities}元"],
+                ["其中：信托本金", "${trust_principal}元"],
+                ["其中：实际收益", "${actual_income}元"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、分配方案",
+        "level": "H2",
+        "body": "${distribution_plan}\n\n受托人将按照上述分配方案，在清算完成后及时向受益人分配信托财产。受益人应按信托合同约定的方式领取分配款项。"
+      },
+      {
+        "heading": "五、清算结论",
+        "level": "H2",
+        "body": "1.经清算，${product_name}的信托财产已按《信托合同》约定全部处置完毕，受托人职责履行完毕。\n2.本信托计划自清算完成之日起终止，信托关系消灭。\n3.清算相关文件及资料由受托人按法律法规规定妥善保存。\n4.如对本清算报告有异议，请于公告之日起10个工作日内向受托人书面提出。"
+      }
+    ],
+    "signature": {"text_template": "受托人：${trust_company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["信托", "清算", "产品终止"]}
+}

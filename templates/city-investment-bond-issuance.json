@@ -1,0 +1,108 @@
+{
+  "template_id": "city-investment-bond-issuance",
+  "institution_type": "city-investment",
+  "announcement_type": "bond-issuance",
+  "name_cn": "城投债发行公告",
+  "name_en": "Urban Investment Bond Issuance Announcement",
+  "description": "地方城投平台发行企业债/中票/短融等债券发行公告模板",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "交易商协会《银行间债券市场非金融企业债务融资工具管理办法》、发改委《企业债券管理条例》",
+  "fields": [
+    {"key": "issuer_name", "label": "发行人全称", "type": "string", "required": true},
+    {"key": "issuer_short", "label": "发行人简称", "type": "string", "required": true},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "actual_controller", "label": "实际控制人", "type": "string", "placeholder": "如：XX市国有资产监督管理委员会"},
+    {"key": "bond_name", "label": "债券全称", "type": "string", "required": true},
+    {"key": "bond_short", "label": "债券简称", "type": "string", "required": true},
+    {"key": "bond_code", "label": "债券代码", "type": "string", "required": true},
+    {"key": "bond_type", "label": "债券品种", "type": "enum", "required": true, "options": ["企业债", "公司债", "中期票据", "短期融资券", "超短期融资券", "定向债务融资工具", "项目收益债", "绿色债券"]},
+    {"key": "issuance_scale", "label": "发行规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "face_value", "label": "债券面值", "type": "currency", "unit": "元/张", "default": 100},
+    {"key": "term_years", "label": "债券期限", "type": "string", "required": true, "placeholder": "如：5年或3+2年"},
+    {"key": "coupon_rate_form", "label": "利率确定方式", "type": "enum", "required": true, "options": ["固定利率", "浮动利率", "累计利率"]},
+    {"key": "coupon_rate", "label": "票面利率", "type": "percentage", "unit": "%"},
+    {"key": "interest_payment_frequency", "label": "付息频率", "type": "enum", "options": ["按年付息", "半年付息", "按季付息", "到期一次还本付息"]},
+    {"key": "issuance_method", "label": "发行方式", "type": "enum", "required": true, "options": ["簿记建档", "公开招标", "定向发行"]},
+    {"key": "issuation_object", "label": "发行对象", "type": "text", "default": "全国银行间债券市场机构投资者（国家法律法规禁止购买者除外）"},
+    {"key": "issuance_period", "label": "发行日期", "type": "date_range", "required": true},
+    {"key": "value_date", "label": "起息日", "type": "date", "required": true},
+    {"key": "maturity_date", "label": "到期日", "type": "date", "required": true},
+    {"key": "list_venue", "label": "上市流通场所", "type": "string", "default": "全国银行间债券市场"},
+    {"key": "credit_rating_agency", "label": "信用评级机构", "type": "string", "required": true},
+    {"key": "subject_rating", "label": "主体信用等级", "type": "string", "required": true, "placeholder": "如：AA+"},
+    {"key": "debt_rating", "label": "债项信用等级", "type": "string", "required": true},
+    {"key": "outlook", "label": "评级展望", "type": "enum", "options": ["稳定", "正面", "负面"]},
+    {"key": "lead_underwriter", "label": "主承销商", "type": "string", "required": true},
+    {"key": "use_of_proceeds", "label": "募集资金用途", "type": "text", "required": true},
+    {"key": "guarantor", "label": "担保人", "type": "string"},
+    {"key": "guarantee_type", "label": "担保方式", "type": "enum", "options": ["无担保", "全额连带责任保证担保", "抵押担保", "质押担保"]},
+    {"key": "debt_restriction", "label": "重大事项债务人限制条款", "type": "text"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${issuer_name}${bond_name}发行公告", "level": "H1"},
+    "subtitle": {"text": "债券简称：${bond_short}  债券代码：${bond_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "第一条 本期债券基本情况",
+        "level": "H2",
+        "body": "1.发行人：${issuer_name}\n2.统一社会信用代码：${uscc}\n3.实际控制人：${actual_controller}\n4.债券名称：${bond_name}\n5.债券简称/代码：${bond_short} / ${bond_code}\n6.债券品种：${bond_type}\n7.发行规模：${issuance_scale}元\n8.债券面值：${face_value}元\n9.债券期限：${term_years}\n10.票面利率：${coupon_rate}%（${coupon_rate_form}）",
+        "subsections": [
+          {
+            "heading": "本期债券基本要素表",
+            "level": "H3",
+            "table": {
+              "caption": "本期债券基本要素",
+              "columns": ["要素", "内容"],
+              "rows": [
+                ["债券全称", "${bond_name}"],
+                ["债券简称/代码", "${bond_short} / ${bond_code}"],
+                ["债券品种", "${bond_type}"],
+                ["发行规模", "${issuance_scale}元"],
+                ["债券期限", "${term_years}"],
+                ["票面利率", "${coupon_rate}%"],
+                ["利率确定方式", "${coupon_rate_form}"],
+                ["付息频率", "${interest_payment_frequency}"],
+                ["起息日", "${value_date}"],
+                ["到期日", "${maturity_date}"],
+                ["担保方式", "${guarantee_type}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "第二条 发行方式与发行对象",
+        "level": "H2",
+        "body": "1.发行方式：${issuance_method}\n2.发行日期：${issuance_period}\n3.发行对象：${issuation_object}\n4.上市流通场所：${list_venue}"
+      },
+      {
+        "heading": "第三条 信用评级情况",
+        "level": "H2",
+        "body": "经${credit_rating_agency}综合评定，发行人主体长期信用等级为${subject_rating}，本期债券的债项信用等级为${debt_rating}，评级展望：${outlook}。"
+      },
+      {
+        "heading": "第四条 募集资金用途",
+        "level": "H2",
+        "body": "本期债券募集资金扣除发行费用后，将用于：\n${use_of_proceeds}"
+      },
+      {
+        "heading": "第五条 担保情况",
+        "level": "H2",
+        "body": "担保方式：${guarantee_type}${guarantor:+，担保人为${guarantor}。}"
+      },
+      {
+        "heading": "第六条 承销方式及主承销商",
+        "level": "H2",
+        "body": "本期债券由${lead_underwriter}担任主承销商，组建承销团，以余额包销方式承销。"
+      },
+      {
+        "heading": "第七条 重要提示",
+        "level": "H2",
+        "body": "1.投资者认购本期债券视为同意《募集说明书》及《债权代理协议》的全部条款。\n2.本期债券风险提示详见《募集说明书》。\n3.${debt_restriction}"
+      }
+    ],
+    "signature": {"text_template": "发行人：${issuer_name}\n主承销商：${lead_underwriter}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["城投", "城投债", "债券发行"]}
+}

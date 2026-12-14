@@ -1,0 +1,98 @@
+{
+  "template_id": "government-procurement",
+  "institution_type": "government",
+  "announcement_type": "procurement",
+  "name_cn": "政府采购公告",
+  "name_en": "Government Procurement Announcement",
+  "description": "政府采购招标/中标/更正公告模板，依据《政府采购信息发布管理办法》",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《政府采购法》《政府采购法实施条例》《政府采购货物和服务招标投标管理办法》《政府采购信息发布管理办法》",
+  "fields": [
+    {"key": "purchaser", "label": "采购人", "type": "string", "required": true},
+    {"key": "agency", "label": "采购代理机构", "type": "string"},
+    {"key": "project_name", "label": "项目名称", "type": "string", "required": true},
+    {"key": "project_no", "label": "项目编号", "type": "string", "required": true},
+    {"key": "procurement_method", "label": "采购方式", "type": "enum", "required": true, "options": ["公开招标", "邀请招标", "竞争性谈判", "竞争性磋商", "单一来源", "询价"]},
+    {"key": "announcement_type", "label": "公告类型", "type": "enum", "required": true, "options": ["招标公告", "资格预审公告", "中标公告", "成交公告", "更正公告", "终止公告"]},
+    {"key": "procurement_content", "label": "采购内容/采购需求", "type": "text", "required": true},
+    {"key": "budget_amount", "label": "预算金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "procurement_category", "label": "采购品目分类", "type": "string"},
+    {"key": "review_method", "label": "评标办法", "type": "enum", "options": ["综合评分法", "最低评标价法", "其他"]},
+    {"key": "qualify_requirements", "label": "投标人资格要求", "type": "text", "required": true},
+    {"key": "tender_document_acquisition", "label": "招标文件获取方式", "type": "text"},
+    {"key": "tender_document_price", "label": "招标文件售价", "type": "currency", "unit": "元"},
+    {"key": "bid_deadline", "label": "投标截止时间", "type": "date", "required": true},
+    {"key": "bid_opening_time", "label": "开标时间", "type": "date", "required": true},
+    {"key": "bid_opening_venue", "label": "开标地点", "type": "string", "required": true},
+    {"key": "winning_bidder", "label": "中标/成交供应商", "type": "string"},
+    {"key": "winning_amount", "label": "中标/成交金额", "type": "currency", "unit": "元"},
+    {"key": "winning_address", "label": "中标供应商地址", "type": "string"},
+    {"key": "review_experts", "label": "评标委员会成员", "type": "text"},
+    {"key": "contact_person", "label": "采购人联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "采购人联系电话", "type": "string", "required": true},
+    {"key": "agency_contact_person", "label": "代理机构联系人", "type": "string"},
+    {"key": "agency_contact_phone", "label": "代理机构联系电话", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${project_name}${announcement_type}", "level": "H1"},
+    "subtitle": {"text": "项目编号：${project_no}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、项目基本情况",
+        "level": "H2",
+        "body": "1.采购人：${purchaser}\n2.采购代理机构：${agency}\n3.项目名称：${project_name}\n4.项目编号：${project_no}\n5.采购方式：${procurement_method}\n6.预算金额：${budget_amount}元\n7.采购品目分类：${procurement_category}",
+        "subsections": [
+          {
+            "heading": "项目基本信息",
+            "level": "H3",
+            "table": {
+              "caption": "项目基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["项目名称", "${project_name}"],
+                ["项目编号", "${project_no}"],
+                ["采购人", "${purchaser}"],
+                ["采购代理机构", "${agency}"],
+                ["采购方式", "${procurement_method}"],
+                ["预算金额", "${budget_amount}元"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、采购需求",
+        "level": "H2",
+        "body": "${procurement_content}\n\n评标办法：${review_method}"
+      },
+      {
+        "heading": "三、投标人资格要求",
+        "level": "H2",
+        "body": "${qualify_requirements}"
+      },
+      {
+        "heading": "四、招标文件获取",
+        "level": "H2",
+        "body": "1.获取方式：${tender_document_acquisition}\n2.售价：${tender_document_price}元"
+      },
+      {
+        "heading": "五、投标截止及开标时间",
+        "level": "H2",
+        "body": "1.投标截止时间：${bid_deadline}\n2.开标时间：${bid_opening_time}\n3.开标地点：${bid_opening_venue}"
+      },
+      {
+        "heading": "六、中标/成交信息（如适用）",
+        "level": "H2",
+        "body": "1.中标/成交供应商：${winning_bidder}\n2.中标/成交金额：${winning_amount}元\n3.中标供应商地址：${winning_address}\n4.评标委员会成员：${review_experts}"
+      },
+      {
+        "heading": "七、联系方式",
+        "level": "H2",
+        "body": "采购人：${purchaser}\n联系人：${contact_person}\n电话：${contact_phone}\n采购代理机构：${agency}\n联系人：${agency_contact_person}\n电话：${agency_contact_phone}"
+      }
+    ],
+    "signature": {"text_template": "采购人：${purchaser}\n代理机构：${agency}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["政府", "政府采购", "招投标"]}
+}

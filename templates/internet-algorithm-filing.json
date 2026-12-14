@@ -1,0 +1,57 @@
+{
+  "template_id": "internet-algorithm-filing",
+  "institution_type": "internet",
+  "announcement_type": "algorithm-filing",
+  "name_cn": "互联网算法备案公告",
+  "name_en": "Algorithm Filing Announcement",
+  "description": "互联网平台算法推荐服务备案公告",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《互联网信息服务算法推荐管理规定》",
+  "fields": [
+    {"key": "company_name", "label": "平台运营者全称", "type": "string", "required": true},
+    {"key": "platform_name", "label": "平台名称", "type": "string", "required": true},
+    {"key": "algorithm_name", "label": "算法名称", "type": "string", "required": true},
+    {"key": "algorithm_type", "label": "算法类型", "type": "enum", "options": ["生成合成类", "个性化推送类", "排序精选类", "检索过滤类", "调度决策类"], "required": true},
+    {"key": "filing_number", "label": "备案编号", "type": "string", "required": true},
+    {"key": "filing_date", "label": "备案日期", "type": "date", "required": true},
+    {"key": "service_scenario", "label": "服务场景", "type": "text", "required": true},
+    {"key": "data_range", "label": "数据使用范围", "type": "text", "required": true},
+    {"key": "user_rights", "label": "用户权益保护措施", "type": "text", "required": true},
+    {"key": "close_option", "label": "是否提供关闭个性化推荐选项", "type": "boolean", "required": true},
+    {"key": "contact", "label": "联系方式", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于${algorithm_name}算法备案的公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、算法备案基本情况",
+        "level": "H2",
+        "body": "${company_name}（以下简称\"本公司\"）运营的${platform_name}平台所使用的${algorithm_name}（算法类型：${algorithm_type}）已于${filing_date}完成互联网信息服务算法备案，备案编号：${filing_number}。"
+      },
+      {
+        "heading": "二、算法服务场景",
+        "level": "H2",
+        "body": "${service_scenario}"
+      },
+      {
+        "heading": "三、数据使用范围",
+        "level": "H2",
+        "body": "${data_range}"
+      },
+      {
+        "heading": "四、用户权益保护措施",
+        "level": "H2",
+        "body": "${user_rights}\n\n本公司${close_option}提供关闭个性化推荐的功能选项。用户可在平台设置中自主选择关闭个性化推荐服务。"
+      },
+      {
+        "heading": "五、联系方式",
+        "level": "H2",
+        "body": "如对本算法备案有任何疑问，可通过以下方式联系本公司：\n${contact}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "commercial-clean"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["互联网", "算法", "备案"]}
+}

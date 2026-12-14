@@ -1,0 +1,63 @@
+{
+  "template_id": "bank-related-transaction",
+  "institution_type": "bank",
+  "announcement_type": "related-transaction",
+  "name_cn": "银行关联交易公告",
+  "name_en": "Bank Related Party Transaction Announcement",
+  "description": "银行保险机构关联交易公告模板，含关联方基本情况、关联交易概述、定价公允性及交易影响",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《商业银行法》及原银保监会《银行保险机构关联交易管理办法》",
+  "fields": [
+    {"key": "bank_full_name", "label": "银行全称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "related_party_name", "label": "关联方名称", "type": "string", "required": true},
+    {"key": "related_party_brief", "label": "关联方基本情况", "type": "text", "required": true},
+    {"key": "relationship_type", "label": "关联关系类型", "type": "enum", "required": true, "options": ["关联自然人", "关联法人", "控股股东", "实际控制人", "一致行动人"]},
+    {"key": "transaction_type", "label": "交易类型", "type": "enum", "required": true, "options": ["授信类关联交易", "资产转移类关联交易", "服务类关联交易", "存款类关联交易", "其他关联交易"]},
+    {"key": "transaction_amount", "label": "交易金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "pricing_basis", "label": "交易定价依据", "type": "text", "required": true},
+    {"key": "transaction_period", "label": "交易期限", "type": "string", "required": true},
+    {"key": "transaction_impact", "label": "交易对本行影响", "type": "text", "required": true},
+    {"key": "approval_process", "label": "内部审批程序", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${bank_full_name}关联交易公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本行董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、关联方基本情况",
+        "level": "H2",
+        "body": "关联方名称：${related_party_name}\n关联关系类型：${relationship_type}\n${related_party_brief}"
+      },
+      {
+        "heading": "二、关联交易概述",
+        "level": "H2",
+        "body": "本行与${related_party_name}发生${transaction_type}，交易金额${transaction_amount}元，交易期限${transaction_period}。该关联交易已按照内部审批程序履行了相应审批。"
+      },
+      {
+        "heading": "三、交易定价及公允性",
+        "level": "H2",
+        "body": "本次关联交易的定价依据：${pricing_basis}。本次关联交易遵循市场公允原则，定价合理，不存在损害本行及股东利益的情形。"
+      },
+      {
+        "heading": "四、交易影响",
+        "level": "H2",
+        "body": "${transaction_impact}"
+      },
+      {
+        "heading": "五、内部审批程序",
+        "level": "H2",
+        "body": "${approval_process}"
+      }
+    ],
+    "signature": {"text_template": "${bank_full_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["银行", "关联交易"]}
+}

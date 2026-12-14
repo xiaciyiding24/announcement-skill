@@ -1,0 +1,97 @@
+{
+  "template_id": "reits-listing",
+  "institution_type": "reits",
+  "announcement_type": "listing-announcement",
+  "name_cn": "公募REITs上市公告书",
+  "name_en": "Public REITs Listing Announcement",
+  "description": "公开募集基础设施证券投资基金上市公告书模板",
+  "style_preset": "listed-disclosure",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "listing_venue", "label": "上市地点", "type": "enum", "required": true, "options": ["上海证券交易所", "深圳证券交易所"]},
+    {"key": "listing_date", "label": "上市日期", "type": "date", "required": true},
+    {"key": "total_shares", "label": "基金份额总额", "type": "number", "unit": "份", "required": true},
+    {"key": "listed_shares", "label": "上市份额", "type": "number", "unit": "份", "required": true},
+    {"key": "issue_price", "label": "发行价格", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "listing_price", "label": "上市首日参考价", "type": "currency", "unit": "元/份"},
+    {"key": "manager", "label": "基金管理人", "type": "string", "required": true},
+    {"key": "custodian", "label": "基金托管人", "type": "string", "required": true},
+    {"key": "strategic_placement_ratio", "label": "战略配售比例", "type": "percentage", "unit": "%"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_full_name}上市公告书", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}  上市地点：${listing_venue}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金简称：${fund_short_name}  基金代码：${fund_code}  上市地点：${listing_venue}"
+    },
+    "sections": [
+      {
+        "heading": "一、重要声明与提示",
+        "level": "H2",
+        "body": "基金管理人${manager}及基金托管人${custodian}保证上市公告书内容的真实性、准确性和完整性，承诺其中不存在虚假记载、误导性陈述或重大遗漏，并对其承担个别及连带法律责任。\n\n本上市公告书依据《证券投资基金法》《公开募集证券投资基金运作管理办法》《公开募集基础设施证券投资基金指引》及证券交易所相关业务规则编制。"
+      },
+      {
+        "heading": "二、基金概况",
+        "level": "H2",
+        "body": "1.基金全称：${fund_full_name}\n2.基金简称：${fund_short_name}\n3.基金代码：${fund_code}\n4.基金管理人：${manager}\n5.基金托管人：${custodian}\n6.上市地点：${listing_venue}\n7.上市日期：${listing_date}",
+        "subsections": [
+          {
+            "heading": "基金概况表",
+            "level": "H3",
+            "table": {
+              "caption": "基金概况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金全称", "${fund_full_name}"],
+                ["基金简称/代码", "${fund_short_name} / ${fund_code}"],
+                ["基金管理人", "${manager}"],
+                ["基金托管人", "${custodian}"],
+                ["上市地点", "${listing_venue}"],
+                ["上市日期", "${listing_date}"],
+                ["发行价格", "${issue_price}元/份"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、基金募集情况",
+        "level": "H2",
+        "body": "1.基金份额总额：${total_shares}份\n2.发行价格：${issue_price}元/份\n3.战略配售比例：${strategic_placement_ratio}%\n4.募集规模：${total_shares} × ${issue_price}元",
+        "subsections": [
+          {
+            "heading": "募集情况表",
+            "level": "H3",
+            "table": {
+              "caption": "基金募集情况",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金份额总额", "${total_shares}份"],
+                ["发行价格", "${issue_price}元/份"],
+                ["上市份额", "${listed_shares}份"],
+                ["战略配售比例", "${strategic_placement_ratio}%"],
+                ["上市首日参考价", "${listing_price}元/份"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、上市安排",
+        "level": "H2",
+        "body": "1.上市地点：${listing_venue}\n2.上市日期：${listing_date}\n3.上市份额：${listed_shares}份\n4.上市首日参考价：${listing_price}元/份\n5.交易机制：采用竞价交易、大宗交易、询价交易等方式。\n6.涨跌幅限制：上市首日不设涨跌幅限制，自次一交易日起涨跌幅限制为10%。"
+      },
+      {
+        "heading": "五、基金份额持有人结构",
+        "level": "H2",
+        "body": "本基金份额持有人包括战略投资者、网下投资者及公众投资者。具体持有人结构及前十名基金份额持有人情况详见基金上市公告书全文。\n\n战略配售部分基金份额设有限售期，限售安排详见发售公告。"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${manager}\n基金托管人：${custodian}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["REITs", "上市公告", "基础设施"]}
+}

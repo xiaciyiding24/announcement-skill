@@ -1,0 +1,96 @@
+{
+  "template_id": "judicial-court-notice",
+  "institution_type": "judicial",
+  "announcement_type": "court-notice",
+  "name_cn": "法院公告",
+  "name_en": "Court Notice",
+  "description": "法院公告（送达/开庭/判决/执行）模板，依据《民事诉讼法》及司法解释",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《民事诉讼法》《最高人民法院关于适用<中华人民共和国民事诉讼法>的解释》",
+  "fields": [
+    {"key": "court_name", "label": "公告法院名称", "type": "string", "required": true, "placeholder": "如：XX省XX市人民法院"},
+    {"key": "announcement_type", "label": "公告类型", "type": "enum", "required": true, "options": ["送达公告", "开庭公告", "判决公告", "执行公告", "破产公告", "清算公告"]},
+    {"key": "case_no", "label": "案号", "type": "string", "required": true, "placeholder": "如：（2024）X民初XX号"},
+    {"key": "case_type", "label": "案件类型", "type": "enum", "required": true, "options": ["民事", "刑事", "行政", "执行", "破产", "知识产权", "海事"]},
+    {"key": "plaintiff", "label": "原告/申请人", "type": "string", "required": true},
+    {"key": "defendant", "label": "被告/被申请人", "type": "string", "required": true},
+    {"key": "defendant_id", "label": "被告身份证号/统一社会信用代码", "type": "string"},
+    {"key": "third_party", "label": "第三人", "type": "string"},
+    {"key": "case_brief", "label": "案由", "type": "string", "required": true},
+    {"key": "case_summary", "label": "案件基本情况", "type": "text", "required": true},
+    {"key": "court_date", "label": "开庭日期", "type": "date"},
+    {"key": "court_time", "label": "开庭时间", "type": "string"},
+    {"key": "court_venue", "label": "开庭地点", "type": "string"},
+    {"key": "service_documents", "label": "送达文书名称", "type": "string"},
+    {"key": "service_period", "label": "送达公告期", "type": "string", "default": "自公告之日起60日"},
+    {"key": "judgment_result", "label": "判决/裁定结果", "type": "text"},
+    {"key": "appeal_period", "label": "上诉期限", "type": "string", "default": "自公告送达之日起15日内"},
+    {"key": "execution_subject", "label": "执行标的", "type": "text"},
+    {"key": "execution_deadline", "label": "执行期限", "type": "string"},
+    {"key": "judge", "label": "承办法官", "type": "string"},
+    {"key": "clerk", "label": "书记员", "type": "string"},
+    {"key": "contact_phone", "label": "法院联系电话", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${court_name}公告", "level": "H1"},
+    "subtitle": {"text": "案号：${case_no}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "公告首部",
+        "level": "H2",
+        "body": "${plaintiff}诉${defendant}${case_brief}一案，本院已立案受理。因${defendant}下落不明/无法通过其他方式送达，依照《中华人民共和国民事诉讼法》第九十五条之规定，向你公告送达${service_documents}。"
+      },
+      {
+        "heading": "案件基本情况",
+        "level": "H2",
+        "body": "${case_summary}"
+      },
+      {
+        "heading": "公告事项",
+        "level": "H2",
+        "body": "1.公告类型：${announcement_type}\n2.案号：${case_no}\n3.案件类型：${case_type}\n4.案由：${case_brief}\n5.原告/申请人：${plaintiff}\n6.被告/被申请人：${defendant}",
+        "subsections": [
+          {
+            "heading": "开庭安排（开庭公告适用）",
+            "level": "H3",
+            "body": "本院定于${court_date}${court_time}在${court_venue}公开开庭审理本案。请${defendant}自公告送达之日起${service_period}内到本院应诉，逾期将依法缺席判决。",
+            "table": {
+              "caption": "开庭信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["开庭日期", "${court_date}"],
+                ["开庭时间", "${court_time}"],
+                ["开庭地点", "${court_venue}"],
+                ["承办法官", "${judge}"],
+                ["书记员", "${clerk}"]
+              ]
+            }
+          },
+          {
+            "heading": "判决/裁定结果（判决公告适用）",
+            "level": "H3",
+            "body": "${judgment_result}\n\n如不服本判决/裁定，可在${appeal_period}向本院递交上诉状，上诉于上一级人民法院。"
+          },
+          {
+            "heading": "执行事项（执行公告适用）",
+            "level": "H3",
+            "body": "执行标的：${execution_subject}\n执行期限：${execution_deadline}\n请${defendant}立即履行生效法律文书确定的义务，逾期本院将依法采取强制执行措施。"
+          }
+        ]
+      },
+      {
+        "heading": "送达期间及法律后果",
+        "level": "H2",
+        "body": "本公告自发布之日起经过${service_period}，即视为送达。自送达之日起${appeal_period}内为提出上诉/答辩期间，逾期未提出的，本院将依法缺席判决/依法执行。"
+      },
+      {
+        "heading": "联系方式",
+        "level": "H2",
+        "body": "承办法官：${judge}\n书记员：${clerk}\n联系电话：${contact_phone}\n联系地址：${court_name}"
+      }
+    ],
+    "signature": {"text_template": "${court_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["司法", "法院公告"]}
+}

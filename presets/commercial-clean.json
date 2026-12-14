@@ -1,0 +1,110 @@
+{
+  "preset_id": "commercial-clean",
+  "name_cn": "商业简洁风格",
+  "name_en": "Commercial Clean Style",
+  "description": "微软雅黑为主，现代简洁，适用于民企、互联网、外资、专业机构等商业公告",
+  "applicable_institutions": ["private", "foreign", "internet", "professional", "university", "association", "charity", "insurance", "trust", "futures", "pension", "sovereign-fund"],
+  "fonts": {
+    "title": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 36,
+      "bold": true,
+      "align": "center",
+      "color": "1F4E79",
+      "spaceAfter": 240
+    },
+    "subtitle": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 28,
+      "bold": true,
+      "align": "center",
+      "color": "1F4E79",
+      "spaceAfter": 180
+    },
+    "h1": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 28,
+      "bold": true,
+      "color": "1F4E79",
+      "spaceBefore": 240,
+      "spaceAfter": 120
+    },
+    "h2": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 24,
+      "bold": true,
+      "color": "2E75B6",
+      "spaceBefore": 180,
+      "spaceAfter": 100
+    },
+    "h3": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 24,
+      "bold": true,
+      "color": "000000",
+      "spaceBefore": 120,
+      "spaceAfter": 80
+    },
+    "body": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 24,
+      "color": "000000",
+      "align": "justify",
+      "indent": 420,
+      "lineSpacing": 360
+    },
+    "table_header": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 21,
+      "bold": true,
+      "align": "center",
+      "color": "FFFFFF",
+      "bgColor": "1F4E79"
+    },
+    "table_cell": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 21,
+      "align": "left",
+      "color": "000000"
+    },
+    "caption": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 21,
+      "italic": true,
+      "align": "center",
+      "color": "595959",
+      "spaceBefore": 80,
+      "spaceAfter": 120
+    },
+    "signature": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 24,
+      "align": "right",
+      "color": "000000",
+      "spaceBefore": 360
+    },
+    "callout": {
+      "font": {"cn": "Microsoft YaHei", "en": "Arial"},
+      "size": 21,
+      "italic": true,
+      "color": "C00000",
+      "bgColor": "FBE5D6",
+      "indent": 0
+    }
+  },
+  "page": {
+    "margin": {"top": 1440, "bottom": 1440, "left": 1440, "right": 1440},
+    "header_distance": 720,
+    "footer_distance": 720
+  },
+  "numbering": {
+    "h1_style": "arabic_dot",
+    "h1_format": "1.",
+    "h2_style": "arabic_subdot",
+    "h2_format": "1.1",
+    "h3_style": "arabic_subsubdot",
+    "h3_format": "1.1.1",
+    "h4_style": "arabic_paren",
+    "h4_format": "(1)"
+  }
+}

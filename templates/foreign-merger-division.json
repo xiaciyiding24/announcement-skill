@@ -1,0 +1,51 @@
+{
+  "template_id": "foreign-merger-division",
+  "institution_type": "foreign",
+  "announcement_type": "merger-division",
+  "name_cn": "外商投资企业合并分立公告",
+  "name_en": "Foreign-Invested Enterprise Merger or Division Announcement",
+  "description": "外商投资企业合并或分立公告模板，含合并/分立概述、方案详情、债权人保护安排及资产负债承接",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国外商投资法》《中华人民共和国公司法》及其实施条例",
+  "fields": [
+    {"key": "enterprise_name_cn", "label": "企业中文名称", "type": "string", "required": true},
+    {"key": "enterprise_name_en", "label": "企业英文名称", "type": "string"},
+    {"key": "unified_social_credit_code", "label": "统一社会信用代码", "type": "string", "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "merger_division_type", "label": "合并/分立类型", "type": "enum", "required": true, "options": ["吸收合并", "新设合并", "派生分立", "新设分立"]},
+    {"key": "involved_parties", "label": "涉及方名称", "type": "text", "required": true, "placeholder": "列明参与合并/分立的各企业名称"},
+    {"key": "scheme_summary", "label": "方案摘要", "type": "text", "required": true},
+    {"key": "creditor_claim_period", "label": "债权人申报债权期限", "type": "string", "required": true, "placeholder": "如：自公告之日起45日内"},
+    {"key": "announcement_date_first", "label": "首次公告日期", "type": "date", "required": true},
+    {"key": "creditor_contact", "label": "债权人申报联系方式", "type": "text", "required": true},
+    {"key": "asset_liability_arrangement", "label": "资产负债承接安排", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${enterprise_name_cn}合并分立公告", "level": "H1"},
+    "subtitle": {"text": "Announcement on Merger or Division of ${enterprise_name_en}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、合并/分立概述",
+        "level": "H2",
+        "body": "企业名称：${enterprise_name_cn}（${enterprise_name_en}）\n统一社会信用代码：${unified_social_credit_code}\n合并/分立类型：${merger_division_type}\n涉及方：${involved_parties}\n首次公告日期：${announcement_date_first}"
+      },
+      {
+        "heading": "二、方案详情",
+        "level": "H2",
+        "body": "${scheme_summary}"
+      },
+      {
+        "heading": "三、债权人保护安排",
+        "level": "H2",
+        "body": "根据《中华人民共和国外商投资法》《中华人民共和国公司法》的相关规定，公司债权人自接到通知书之日起三十日内，未接到通知书的自公告之日起${creditor_claim_period}内，有权要求公司清偿债务或者提供相应的担保。\n债权人申报联系方式：${creditor_contact}"
+      },
+      {
+        "heading": "四、资产负债承接",
+        "level": "H2",
+        "body": "${asset_liability_arrangement}"
+      }
+    ],
+    "signature": {"text_template": "${enterprise_name_cn}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["外资", "合并", "分立", "债权人保护"]}
+}

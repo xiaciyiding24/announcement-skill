@@ -1,0 +1,82 @@
+{
+  "template_id": "fund-public-dividend",
+  "institution_type": "fund-public",
+  "announcement_type": "dividend",
+  "name_cn": "基金分红公告",
+  "name_en": "Fund Dividend Announcement",
+  "description": "公募基金收益分配（分红）公告模板，含权益登记日、除息日、红利发放日及每份分配金额",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《公开募集证券投资基金信息披露管理办法》、《基金合同》及《招募说明书》",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "management_company", "label": "基金管理人", "type": "string", "required": true},
+    {"key": "custodian", "label": "基金托管人", "type": "string", "required": true},
+    {"key": "dividend_round", "label": "收益分配次数（年度内）", "type": "number", "unit": "次", "required": true},
+    {"key": "profit_distribution_basis", "label": "收益分配基准日", "type": "date", "required": true},
+    {"key": "nav_at_basis_date", "label": "基准日基金份额净值", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "available_profit", "label": "可供分配利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "dividend_per_share", "label": "每份基金份额分配红利", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "total_distribution_amount", "label": "本次分红总金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "dividend_reinvestment_method", "label": "红利再投资方式", "type": "enum", "required": true, "options": ["现金分红", "红利再投资", "默认现金分红，可选红利再投资"]},
+    {"key": "reinvestment_nav", "label": "红利再投资所转换的基金份额净值确定日", "type": "date"},
+    {"key": "reinvestmentNAV_value", "label": "红利再投资转换份额计算所用净值", "type": "currency", "unit": "元/份"},
+    {"key": "equity_record_date", "label": "权益登记日", "type": "date", "required": true},
+    {"key": "ex_dividend_date", "label": "除息日", "type": "date", "required": true},
+    {"key": "cash_dividend_payment_date", "label": "现金红利发放日", "type": "date", "required": true},
+    {"key": "tax_withholding_rule", "label": "税收相关说明", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${management_company}关于${fund_short_name}收益分配（第${dividend_round}次分红）公告", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、公告基本信息",
+        "level": "H2",
+        "body": "基金名称：${fund_full_name}\n基金简称：${fund_short_name}\n基金代码：${fund_code}\n基金管理人：${management_company}\n基金托管人：${custodian}\n公告依据：《基金合同》《招募说明书》及相关法律法规"
+      },
+      {
+        "heading": "二、收益分配方案",
+        "level": "H2",
+        "body": "1.收益分配基准日：${profit_distribution_basis}\n2.基准日基金份额净值：${nav_at_basis_date}元/份\n3.截至基准日可供分配利润：${available_profit}元\n4.本次收益分配方案：每 10 份基金份额派发红利${dividend_per_share}元\n5.本次分红总金额：${total_distribution_amount}元",
+        "subsections": [
+          {
+            "heading": "收益分配方案明细",
+            "level": "H3",
+            "table": {
+              "caption": "本次收益分配方案",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["收益分配基准日", "${profit_distribution_basis}"],
+                ["基准日基金份额净值", "${nav_at_basis_date}元/份"],
+                ["可供分配利润", "${available_profit}元"],
+                ["每份基金份额分配红利", "${dividend_per_share}元"],
+                ["本次分红总金额", "${total_distribution_amount}元"],
+                ["红利发放方式", "${dividend_reinvestment_method}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、收益分配时间安排",
+        "level": "H2",
+        "body": "1.权益登记日：${equity_record_date}\n2.除息日：${ex_dividend_date}\n3.现金红利发放日：${cash_dividend_payment_date}\n4.选择红利再投资的投资者，所转换的基金份额将以${reinvestment_nav}基金份额净值为基准计算。"
+      },
+      {
+        "heading": "四、税收相关说明",
+        "level": "H2",
+        "body": "${tax_withholding_rule}"
+      },
+      {
+        "heading": "五、其他需要提示的事项",
+        "level": "H2",
+        "body": "1.权益登记日申请申购的基金份额不享有本次分红权益，权益登记日申请赎回的基金份额享有本次分红权益。\n2.本基金默认的分红方式为现金分红，投资人如需更改分红方式，请在权益登记日前到销售机构办理变更手续。\n3.咨询方式：可拨打本公司客户服务电话或登录本公司网站查询。"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${management_company}\n基金托管人：${custodian}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["公募基金", "分红"]}
+}

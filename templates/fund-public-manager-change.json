@@ -1,0 +1,72 @@
+{
+  "template_id": "fund-public-manager-change",
+  "institution_type": "fund-public",
+  "announcement_type": "manager-change",
+  "name_cn": "基金经理变更公告",
+  "name_en": "Fund Manager Change Announcement",
+  "description": "公募基金经理变更公告模板，含变更类型、原/新任基金经理信息及离任安排",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《公开募集证券投资基金信息披露管理办法》《基金管理公司投资管理人员管理指导意见》",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "management_company", "label": "基金管理人", "type": "string", "required": true},
+    {"key": "change_type", "label": "变更类型", "type": "enum", "required": true, "options": ["新聘基金经理", "基金经理离任", "增聘基金经理", "解聘基金经理", "基金经理工作变动"]},
+    {"key": "original_manager_name", "label": "原任基金经理姓名", "type": "string"},
+    {"key": "new_manager_name", "label": "新任基金经理姓名", "type": "string", "required": true},
+    {"key": "new_manager_id", "label": "新任基金经理从业证书编号", "type": "string"},
+    {"key": "new_manager_resume", "label": "新任基金经理简历", "type": "text", "required": true},
+    {"key": "new_manager_managed_funds", "label": "新任基金经理管理的其他基金", "type": "text"},
+    {"key": "co_managers", "label": "本基金现任其他基金经理", "type": "string"},
+    {"key": "change_reason", "label": "变更原因", "type": "text", "required": true},
+    {"key": "effective_date", "label": "变更生效日期", "type": "date", "required": true},
+    {"key": "resignation_handling", "label": "离任基金经理后续安排", "type": "enum", "options": ["转任本公司其他工作岗位", "已按规定办理注销手续", "退休"], "required": false},
+    {"key": "audit_committee_review", "label": "是否经投资决策委员会审议", "type": "boolean", "default": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${management_company}关于${fund_short_name}基金经理变更的公告", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、公告基本信息",
+        "level": "H2",
+        "body": "基金名称：${fund_full_name}\n基金简称：${fund_short_name}\n基金代码：${fund_code}\n基金管理人：${management_company}\n公告依据：《公开募集证券投资基金信息披露管理办法》《基金合同》《招募说明书》"
+      },
+      {
+        "heading": "二、基金经理变更情况",
+        "level": "H2",
+        "body": "1.变更类型：${change_type}\n2.变更原因：${change_reason}\n3.变更生效日期：${effective_date}",
+        "subsections": [
+          {
+            "heading": "新任基金经理的相关信息",
+            "level": "H3",
+            "table": {
+              "caption": "新任基金经理信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["姓名", "${new_manager_name}"],
+                ["从业证书编号", "${new_manager_id}"],
+                ["简历", "${new_manager_resume}"],
+                ["管理的其他基金", "${new_manager_managed_funds}"]
+              ]
+            }
+          },
+          {
+            "heading": "离任基金经理的相关信息",
+            "level": "H3",
+            "body": "离任基金经理姓名：${original_manager_name}\n离任原因：${change_reason}\n后续安排：${resignation_handling}\n是否办理注销手续：是"
+          }
+        ]
+      },
+      {
+        "heading": "三、其他需要提示的事项",
+        "level": "H2",
+        "body": "1.上述变更事项已按规定向中国证监会基金电子披露网站备案，并经公司投资决策委员会审议通过。\n2.本基金现任其他基金经理：${co_managers}。\n3.投资者可通过本公司网站或拨打客服电话了解本基金的详细情况。"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${management_company}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["公募基金", "基金经理变更"]}
+}

@@ -1,0 +1,95 @@
+{
+  "template_id": "charity-annual-report",
+  "institution_type": "charity",
+  "announcement_type": "annual-report",
+  "name_cn": "慈善组织年度工作报告",
+  "name_en": "Charity Organization Annual Report",
+  "description": "慈善基金会、慈善组织年度工作报告模板，含主要慈善项目表",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国慈善法》、《基金会管理条例》、《慈善组织信息公开办法》（民政部令第54号）",
+  "fields": [
+    {"key": "organization_name", "label": "组织全称", "type": "string", "required": true, "placeholder": "如：XX慈善基金会"},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$", "placeholder": "18位统一社会信用代码"},
+    {"key": "organization_type", "label": "组织类型", "type": "enum", "required": true, "options": ["基金会", "社会团体", "社会服务机构"], "default": "基金会"},
+    {"key": "reporting_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2025年1月1日至2025年12月31日"},
+    {"key": "total_assets", "label": "期末总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "donation_income", "label": "本年度捐赠收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "charity_expenditure", "label": "本年度慈善支出", "type": "currency", "unit": "元", "required": true},
+    {"key": "charity_ratio", "label": "慈善支出占上年末净资产比例", "type": "percentage", "unit": "%"},
+    {"key": "public_activities_count", "label": "公益活动次数", "type": "number", "unit": "次", "required": true},
+    {"key": "beneficiary_count", "label": "受益人数", "type": "number", "unit": "人", "required": true},
+    {"key": "organization_overview", "label": "组织概况", "type": "text", "required": true},
+    {"key": "financial_status", "label": "财务状况说明", "type": "text", "required": true},
+    {"key": "charity_activities", "label": "慈善活动情况", "type": "text", "required": true},
+    {"key": "major_projects", "label": "主要慈善项目", "type": "table", "required": true},
+    {"key": "internal_governance", "label": "内部治理情况", "type": "text", "required": true},
+    {"key": "information_disclosure", "label": "信息公开情况", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${organization_name}${reporting_period}年度工作报告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${credit_code}　组织类型：${organization_type}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、组织概况",
+        "level": "H2",
+        "body": "${organization_overview}"
+      },
+      {
+        "heading": "二、财务状况",
+        "level": "H2",
+        "body": "${financial_status}",
+        "subsections": [
+          {
+            "heading": "主要财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务数据表（${reporting_period}）",
+              "columns": ["项目", "金额/数量", "单位"],
+              "rows": [
+                ["期末总资产", "${total_assets}", "元"],
+                ["本年度捐赠收入", "${donation_income}", "元"],
+                ["本年度慈善支出", "${charity_expenditure}", "元"],
+                ["慈善支出占上年末净资产比例", "${charity_ratio}", "%"],
+                ["公益活动次数", "${public_activities_count}", "次"],
+                ["受益人数", "${beneficiary_count}", "人"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、慈善活动情况",
+        "level": "H2",
+        "body": "${charity_activities}",
+        "subsections": [
+          {
+            "heading": "主要慈善项目",
+            "level": "H3",
+            "body": "本年度实施的主要慈善项目情况如下：",
+            "table": {
+              "caption": "主要慈善项目表",
+              "columns": ["项目名称", "受益范围", "支出金额（元）", "完成情况"],
+              "rows_template": "${major_projects}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、内部治理",
+        "level": "H2",
+        "body": "${internal_governance}"
+      },
+      {
+        "heading": "五、信息公开",
+        "level": "H2",
+        "body": "${information_disclosure}"
+      }
+    ],
+    "signature": {
+      "text_template": "${organization_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["慈善", "基金会", "年度报告"]}
+}

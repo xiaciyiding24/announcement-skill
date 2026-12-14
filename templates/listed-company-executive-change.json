@@ -1,0 +1,83 @@
+{
+  "template_id": "listed-company-executive-change",
+  "institution_type": "listed-company",
+  "announcement_type": "executive-change",
+  "name_cn": "高管变动公告",
+  "name_en": "Executive Change Announcement",
+  "description": "上市公司董事、监事、高级管理人员变动公告模板，含变动人员、职务、原因及继任安排",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《上市公司信息披露管理办法》及沪深北交易所股票上市规则、《公司章程》",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "change_type", "label": "变动类型", "type": "enum", "required": true, "options": ["辞职", "免职", "解聘", "聘任", "选举", "退休", "工作调动"]},
+    {"key": "executive_name", "label": "变动人员姓名", "type": "string", "required": true},
+    {"key": "executive_position", "label": "职务", "type": "string", "required": true, "placeholder": "如：董事长、总经理、副总经理、董事会秘书、财务总监、独立董事、监事"},
+    {"key": "executive_category", "label": "人员类别", "type": "enum", "required": true, "options": ["董事", "监事", "高级管理人员", "独立董事"]},
+    {"key": "term_remaining", "label": "原任期剩余情况", "type": "string"},
+    {"key": "change_reason", "label": "变动原因", "type": "text", "required": true},
+    {"key": "effective_date", "label": "生效日期", "type": "date", "required": true},
+    {"key": "shares_held", "label": "持有公司股份数量", "type": "number", "unit": "股"},
+    {"key": "shares_percentage", "label": "持股比例", "type": "percentage", "unit": "%"},
+    {"key": "share_disposal_plan", "label": "股份减持安排", "type": "text"},
+    {"key": "successor_name", "label": "继任人姓名", "type": "string"},
+    {"key": "successor_resume", "label": "继任人简历", "type": "text"},
+    {"key": "is_affect_operations", "label": "是否影响公司经营", "type": "boolean", "default": false},
+    {"key": "board_review_date", "label": "董事会审议日期", "type": "date"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于公司${executive_category}变动的公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、变动情况概述",
+        "level": "H2",
+        "body": "${company_name}于${effective_date}收到公司${executive_position}${executive_name}先生/女士提交的书面辞职报告/经董事会审议通过${change_type}决议：因${change_reason}，${executive_name}不再担任公司${executive_position}职务，自${effective_date}起生效。"
+      },
+      {
+        "heading": "二、变动人员基本情况",
+        "level": "H2",
+        "body": "姓名：${executive_name}\n职务：${executive_position}\n人员类别：${executive_category}\n原任期剩余情况：${term_remaining}\n变动原因：${change_reason}\n生效日期：${effective_date}",
+        "subsections": [
+          {
+            "heading": "持有公司股份及减持安排",
+            "level": "H3",
+            "table": {
+              "caption": "变动人员持有公司股份情况",
+              "columns": ["项目", "数额"],
+              "rows": [
+                ["持有股份数量", "${shares_held}股"],
+                ["持股比例", "${shares_percentage}%"],
+                ["减持安排", "${share_disposal_plan}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、继任安排",
+        "level": "H2",
+        "body": "经公司${board_review_date}召开的董事会审议，同意聘任${successor_name}先生/女士为公司${executive_position}，任期自本次董事会决议之日起至本届董事会届满之日止。\n\n继任人简历：${successor_resume}"
+      },
+      {
+        "heading": "四、对公司的影响",
+        "level": "H2",
+        "body": "上述${executive_category}变动不会对公司日常经营产生重大影响。公司及董事会对${executive_name}先生/女士在任职期间为公司发展所做的贡献表示衷心感谢。"
+      },
+      {
+        "heading": "五、备查文件",
+        "level": "H2",
+        "body": "1.辞职信/相关决议文件；\n2.继任人简历及相关资格证明文件；\n3.独立董事意见（如适用）。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "高管变动", "人事变动"]}
+}

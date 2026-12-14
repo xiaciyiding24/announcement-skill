@@ -1,0 +1,245 @@
+{
+  "template_id": "listed-company-external-guarantee",
+  "institution_type": "listed-company",
+  "announcement_type": "external-guarantee",
+  "name_cn": "对外担保公告",
+  "name_en": "External Guarantee Announcement",
+  "description": "上市公司对外担保公告模板，含被担保方、担保金额、期限、反担保及担保额度累计情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《民法典》《上市公司信息披露管理办法》、证监会《关于规范上市公司对外担保行为的通知》及沪深北交易所股票上市规则",
+  "fields": [
+    {
+      "key": "company_name",
+      "label": "公司名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "stock_code",
+      "label": "证券代码",
+      "type": "string",
+      "required": true,
+      "pattern": "^\\d{6}$"
+    },
+    {
+      "key": "stock_abbreviation",
+      "label": "证券简称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "announcement_no",
+      "label": "公告编号",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "guaranteed_party",
+      "label": "被担保方名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "guaranteed_party_relationship",
+      "label": "与公司关系",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "控股子公司",
+        "参股公司",
+        "关联方",
+        "非关联第三方"
+      ]
+    },
+    {
+      "key": "guarantee_type",
+      "label": "担保类型",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "连带责任保证",
+        "一般保证",
+        "最高额保证",
+        "抵押担保",
+        "质押担保"
+      ]
+    },
+    {
+      "key": "guarantee_amount",
+      "label": "担保金额",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "guarantee_period",
+      "label": "担保期限",
+      "type": "string",
+      "required": true,
+      "placeholder": "如：自主合同生效之日起至主债务履行期届满之日后三年"
+    },
+    {
+      "key": "guarantee_purpose",
+      "label": "担保用途",
+      "type": "text",
+      "required": true,
+      "placeholder": "如：为被担保方申请银行综合授信提供担保"
+    },
+    {
+      "key": "counter_guarantee",
+      "label": "是否提供反担保",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "key": "counter_guarantee_detail",
+      "label": "反担保明细",
+      "type": "text"
+    },
+    {
+      "key": "creditor",
+      "label": "债权人",
+      "type": "string"
+    },
+    {
+      "key": "main_contract_amount",
+      "label": "主债权金额",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "cumulative_guarantee_amount",
+      "label": "公司累计对外担保金额",
+      "type": "currency",
+      "unit": "元",
+      "required": true
+    },
+    {
+      "key": "cumulative_guarantee_to_sub",
+      "label": "对控股子公司担保金额",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "overdue_guarantee_amount",
+      "label": "逾期担保金额",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "guarantee_ratio_to_net_assets",
+      "label": "担保金额占净资产比例",
+      "type": "percentage",
+      "unit": "%"
+    },
+    {
+      "key": "board_review_date",
+      "label": "董事会审议日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "approval_required",
+      "label": "是否需股东大会批准",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "key": "publish_date",
+      "label": "披露日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "structure": {
+    "title": {
+      "text": "${company_name}对外担保公告",
+      "level": "H1"
+    },
+    "subtitle": {
+      "text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}",
+      "level": "H2"
+    },
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、担保情况概述",
+        "level": "H2",
+        "body": "${company_name}于${board_review_date}召开董事会，审议通过了《关于为${guaranteed_party}提供担保的议案》，同意为${guaranteed_party}（${guaranteed_party_relationship}）提供${guarantee_type}，担保金额${guarantee_amount}元，担保期限${guarantee_period}。${approval_required:+本项担保尚需提交股东大会审议。}"
+      },
+      {
+        "heading": "二、被担保人基本情况",
+        "level": "H2",
+        "body": "被担保方名称：${guaranteed_party}\n与公司关系：${guaranteed_party_relationship}\n被担保方基本情况详见公告全文。"
+      },
+      {
+        "heading": "三、担保协议的主要内容",
+        "level": "H2",
+        "body": "1.担保类型：${guarantee_type}\n2.担保金额：${guarantee_amount}元\n3.担保期限：${guarantee_period}\n4.担保用途：${guarantee_purpose}\n5.债权人：${creditor}\n6.主债权金额：${main_contract_amount}元\n7.反担保情况：${counter_guarantee}${counter_guarantee_detail:+，反担保明细：${counter_guarantee_detail}}"
+      },
+      {
+        "heading": "四、担保的必要性和合理性",
+        "level": "H2",
+        "body": "本次担保系为满足${guaranteed_party}日常经营资金需求，被担保方经营情况正常，资信状况良好，具备偿债能力，担保风险可控。"
+      },
+      {
+        "heading": "五、累计对外担保数量及逾期担保的数量",
+        "level": "H2",
+        "body": "截至本公告披露日，公司及控股子公司对外担保总额${cumulative_guarantee_amount}元，占公司最近一期经审计净资产的比例为${guarantee_ratio_to_net_assets}%；其中对控股子公司担保${cumulative_guarantee_to_sub}元；公司无逾期对外担保。${overdue_guarantee_amount:+逾期担保${overdue_guarantee_amount}元。}",
+        "subsections": [
+          {
+            "heading": "累计担保情况",
+            "level": "H3",
+            "table": {
+              "caption": "公司累计对外担保情况（单位：元）",
+              "columns": [
+                "项目",
+                "金额"
+              ],
+              "rows": [
+                [
+                  "对外担保总额",
+                  "${cumulative_guarantee_amount}"
+                ],
+                [
+                  "对控股子公司担保额",
+                  "${cumulative_guarantee_to_sub}"
+                ],
+                [
+                  "逾期担保金额",
+                  "${overdue_guarantee_amount}"
+                ],
+                [
+                  "担保占净资产比例",
+                  "${guarantee_ratio_to_net_assets}%"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "六、备查文件",
+        "level": "H2",
+        "body": "1.董事会决议；\n2.独立董事专项意见；\n3.担保协议；\n4.反担保协议（如适用）。"
+      }
+    ],
+    "signature": {
+      "text_template": "${company_name}董事会\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-07-28",
+    "updated_at": "2026-07-28",
+    "source": "manual",
+    "tags": [
+      "上市公司",
+      "对外担保"
+    ]
+  }
+}

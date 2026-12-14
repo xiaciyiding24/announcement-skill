@@ -1,0 +1,66 @@
+{
+  "template_id": "city-investment-trustee-report",
+  "institution_type": "city-investment",
+  "announcement_type": "trustee-report",
+  "name_cn": "受托管理事务报告",
+  "name_en": "Trustee Management Report",
+  "description": "城投平台债券受托管理事务报告模板，含债券基本情况、募集资金使用、发行人经营状况及偿债保障措施执行情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及中国银行间市场交易商协会《受托管理人管理指引》",
+  "fields": [
+    {"key": "issuer_full_name", "label": "发行人全称", "type": "string", "required": true},
+    {"key": "bond_name", "label": "债券简称", "type": "string", "required": true},
+    {"key": "bond_code", "label": "债券代码", "type": "string", "required": true},
+    {"key": "trustee", "label": "受托管理人", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2026年度"},
+    {"key": "bond_basic_info", "label": "债券基本情况", "type": "text", "required": true},
+    {"key": "proceeds_use_status", "label": "募集资金使用情况", "type": "text", "required": true},
+    {"key": "proceeds_use_table", "label": "募集资金使用明细", "type": "table"},
+    {"key": "issuer_operation_status", "label": "发行人经营与财务状况", "type": "text", "required": true},
+    {"key": "debt_safeguard_measures", "label": "偿债保障措施执行情况", "type": "text", "required": true},
+    {"key": "trustee_duty_performance", "label": "受托管理人履职情况", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${bond_name}（${bond_code}）受托管理事务报告", "level": "H1"},
+    "subtitle": {"text": "发行人：${issuer_full_name}  受托管理人：${trustee}  报告期：${report_period}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "受托管理人承诺本报告内容真实、准确、完整、及时，不存在虚假记载、误导性陈述或重大遗漏。"
+    },
+    "sections": [
+      {
+        "heading": "一、债券基本情况",
+        "level": "H2",
+        "body": "债券简称：${bond_name}\n债券代码：${bond_code}\n发行人：${issuer_full_name}\n受托管理人：${trustee}\n报告期：${report_period}\n${bond_basic_info}"
+      },
+      {
+        "heading": "二、募集资金使用情况",
+        "level": "H2",
+        "body": "${proceeds_use_status}",
+        "table": {
+          "caption": "募集资金使用明细表",
+          "columns": ["序号", "募集资金用途", "计划金额（元）", "实际使用金额（元）", "使用进度"],
+          "rows_template": "${proceeds_use_table}"
+        }
+      },
+      {
+        "heading": "三、发行人经营与财务状况",
+        "level": "H2",
+        "body": "${issuer_operation_status}"
+      },
+      {
+        "heading": "四、偿债保障措施执行情况",
+        "level": "H2",
+        "body": "${debt_safeguard_measures}"
+      },
+      {
+        "heading": "五、受托管理人履职情况",
+        "level": "H2",
+        "body": "${trustee_duty_performance}"
+      }
+    ],
+    "signature": {"text_template": "受托管理人：${trustee}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["城投", "受托管理", "债券"]}
+}

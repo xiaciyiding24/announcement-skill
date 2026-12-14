@@ -1,0 +1,93 @@
+{
+  "template_id": "government-normative-document",
+  "institution_type": "government",
+  "announcement_type": "normative-document",
+  "name_cn": "规范性文件",
+  "name_en": "Normative Document",
+  "description": "政府机构规范性文件（红头公文）模板，依据GB/T 9704-2012《党政机关公文格式》",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《党政机关公文处理工作条例》、GB/T 9704-2012《党政机关公文格式》、《政府信息公开条例》",
+  "fields": [
+    {"key": "issuing_authority", "label": "发文机关", "type": "string", "required": true, "placeholder": "如：国务院 / XX省人民政府 / XX部"},
+    {"key": "document_no", "label": "发文字号", "type": "string", "required": true, "placeholder": "如：国发〔2024〕XX号"},
+    {"key": "signer", "label": "签发人", "type": "string"},
+    {"key": "title", "label": "文件标题", "type": "string", "required": true},
+    {"key": "issuing_date", "label": "成文日期", "type": "date", "required": true},
+    {"key": "print_date", "label": "印发日期", "type": "date", "required": true},
+    {"key": "document_type", "label": "公文种类", "type": "enum", "required": true, "options": ["决定", "命令", "公报", "公告", "通告", "意见", "通知", "通报", "报告", "请示", "批复", "议案", "函", "纪要"]},
+    {"key": "security_level", "label": "密级", "type": "enum", "options": ["公开", "秘密", "机密", "绝密"], "default": "公开"},
+    {"key": "urgency_level", "label": "紧急程度", "type": "enum", "options": ["常规", "加急", "特急", "特提"], "default": "常规"},
+    {"key": "subject", "label": "主题词", "type": "string"},
+    {"key": "issuing_purpose", "label": "制定目的", "type": "text", "required": true},
+    {"key": "legal_basis", "label": "制定依据", "type": "text", "required": true},
+    {"key": "applicable_scope", "label": "适用范围", "type": "text", "required": true},
+    {"key": "main_content", "label": "正文内容", "type": "text", "required": true},
+    {"key": "chapters", "label": "章节条款", "type": "table"},
+    {"key": "effective_date", "label": "施行日期", "type": "date", "required": true},
+    {"key": "validity_period", "label": "有效期限", "type": "string"},
+    {"key": "interpretation_authority", "label": "解释机关", "type": "string"},
+    {"key": "cc_list", "label": "抄送机关", "type": "string"},
+    {"key": "issued_to", "label": "主送机关", "type": "string"}
+  ],
+  "structure": {
+    "title": {"text": "${issuing_authority}文件", "level": "H1"},
+    "subtitle": {"text": "${document_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "${issuing_authority}文件"
+    },
+    "sections": [
+      {
+        "heading": "${document_type}标题",
+        "level": "H1",
+        "body": "${title}"
+      },
+      {
+        "heading": "主送机关",
+        "level": "H2",
+        "body": "${issued_to}："
+      },
+      {
+        "heading": "为制定目的与依据",
+        "level": "H2",
+        "body": "为${issuing_purpose}，根据${legal_basis}，制定本${document_type}。"
+      },
+      {
+        "heading": "适用范围",
+        "level": "H2",
+        "body": "${applicable_scope}"
+      },
+      {
+        "heading": "正文",
+        "level": "H2",
+        "body": "${main_content}",
+        "subsections": [
+          {
+            "heading": "章节条款",
+            "level": "H3",
+            "table": {
+              "caption": "本文件章节条款",
+              "columns": ["章", "条", "内容"],
+              "rows_template": "${chapters}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "施行日期与解释",
+        "level": "H2",
+        "body": "本${document_type}自${effective_date}起施行。${validity_period:+有效期限：${validity_period}。}${interpretation_authority:+本${document_type}由${interpretation_authority}负责解释。}"
+      },
+      {
+        "heading": "抄送",
+        "level": "H2",
+        "body": "${cc_list}"
+      }
+    ],
+    "signature": {
+      "text_template": "${issuing_authority}\n${issuing_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["政府", "红头公文", "规范性文件"]}
+}

@@ -1,0 +1,59 @@
+{
+  "template_id": "securities-risk-control",
+  "institution_type": "securities",
+  "announcement_type": "risk-control",
+  "name_cn": "证券公司风险控制指标公告",
+  "name_en": "Securities Company Risk Control Indicators Announcement",
+  "description": "证券公司风险控制指标公告模板，含指标情况、变动分析及合规情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《证券法》及证监会《证券公司风险控制指标管理办法》",
+  "fields": [
+    {"key": "company_full_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2026年第2季度"},
+    {"key": "net_capital", "label": "净资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_risk_capital", "label": "各项风险资本准备之和", "type": "currency", "unit": "元", "required": true},
+    {"key": "risk_coverage_ratio", "label": "风险覆盖率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "liquidity_coverage_ratio", "label": "流动性覆盖率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "net_stable_funding_ratio", "label": "净稳定资金率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "capital_adequacy_ratio", "label": "资本杠杆率", "type": "percentage", "unit": "%"},
+    {"key": "indicator_change_analysis", "label": "指标变动分析", "type": "text", "required": true},
+    {"key": "compliance_status", "label": "合规情况", "type": "text", "required": true},
+    {"key": "risk_control_table", "label": "风险控制指标表", "type": "table", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_full_name}${report_period}风险控制指标公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、风险控制指标情况",
+        "level": "H2",
+        "body": "截至${report_period}末，公司各项风险控制指标如下：",
+        "table": {
+          "caption": "风险控制指标表",
+          "columns": ["指标名称", "本期值", "上期值", "监管预警标准", "监管标准", "是否达标"],
+          "rows_template": "${risk_control_table}"
+        }
+      },
+      {
+        "heading": "二、指标变动分析",
+        "level": "H2",
+        "body": "${indicator_change_analysis}"
+      },
+      {
+        "heading": "三、合规情况",
+        "level": "H2",
+        "body": "${compliance_status}"
+      }
+    ],
+    "signature": {"text_template": "${company_full_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["证券公司", "风险控制", "净资本"]}
+}

@@ -1,0 +1,97 @@
+{
+  "template_id": "private-major-event",
+  "institution_type": "private",
+  "announcement_type": "major-event",
+  "name_cn": "民企重大事项公告",
+  "name_en": "Private Enterprise Major Event Announcement",
+  "description": "民营企业重大事项公告模板，含重大投资、股权变动、战略调整等事项",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《公司法》《公司章程》及相关行业监管规定",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "company_short", "label": "公司简称", "type": "string", "required": true},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "event_type", "label": "事项类型", "type": "enum", "required": true, "options": ["重大投资", "股权变动", "战略调整", "重大资产处置", "重大融资", "重大诉讼", "重大合同", "业务转型", "组织架构调整", "实际控制人变更"]},
+    {"key": "event_summary", "label": "事项概述", "type": "text", "required": true},
+    {"key": "event_background", "label": "事项背景", "type": "text", "required": true},
+    {"key": "event_details", "label": "事项详情", "type": "text", "required": true},
+    {"key": "event_amount", "label": "涉及金额", "type": "currency", "unit": "元"},
+    {"key": "event_party", "label": "交易对方/相关方", "type": "string"},
+    {"key": "decision_authority", "label": "决策主体", "type": "enum", "required": true, "options": ["股东会", "董事会", "执行董事", "总经理办公会"]},
+    {"key": "decision_date", "label": "决策日期", "type": "date", "required": true},
+    {"key": "effective_date", "label": "生效日期", "type": "date", "required": true},
+    {"key": "impact_assessment", "label": "对公司影响", "type": "text", "required": true},
+    {"key": "risk_factors", "label": "风险提示", "type": "text"},
+    {"key": "subsequent_arrangement", "label": "后续工作安排", "type": "text"},
+    {"key": "legal_basis", "label": "决策依据", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "contact_person", "label": "联系人", "type": "string"},
+    {"key": "contact_phone", "label": "联系电话", "type": "string"}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于${event_type}的公告", "level": "H1"},
+    "subtitle": {"text": "公告日期：${publish_date}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、事项概述",
+        "level": "H2",
+        "body": "${company_name}（统一社会信用代码：${uscc}）于${decision_date}经${decision_authority}审议通过，决定实施${event_type}事项。${event_summary}"
+      },
+      {
+        "heading": "二、事项背景",
+        "level": "H2",
+        "body": "${event_background}"
+      },
+      {
+        "heading": "三、事项详情",
+        "level": "H2",
+        "body": "${event_details}",
+        "subsections": [
+          {
+            "heading": "事项主要要素",
+            "level": "H3",
+            "table": {
+              "caption": "本次事项主要要素",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["事项类型", "${event_type}"],
+                ["涉及金额", "${event_amount}元"],
+                ["交易对方/相关方", "${event_party}"],
+                ["决策主体", "${decision_authority}"],
+                ["决策日期", "${decision_date}"],
+                ["生效日期", "${effective_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、决策依据",
+        "level": "H2",
+        "body": "本次事项依据${legal_basis}决策。"
+      },
+      {
+        "heading": "五、对公司的影响",
+        "level": "H2",
+        "body": "${impact_assessment}"
+      },
+      {
+        "heading": "六、风险提示",
+        "level": "H2",
+        "body": "${risk_factors}"
+      },
+      {
+        "heading": "七、后续工作安排",
+        "level": "H2",
+        "body": "${subsequent_arrangement}"
+      },
+      {
+        "heading": "八、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["民企", "重大事项"]}
+}

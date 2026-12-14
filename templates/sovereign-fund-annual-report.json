@@ -1,0 +1,117 @@
+{
+  "template_id": "sovereign-fund-annual-report",
+  "institution_type": "sovereign-fund",
+  "announcement_type": "annual-report",
+  "name_cn": "主权财富基金年度报告",
+  "name_en": "Sovereign Wealth Fund Annual Report",
+  "description": "主权财富基金年度报告模板，依据《主权财富基金国际行为准则》（GAPP/圣地亚哥原则）编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《主权财富基金国际行为准则》（GAPP/圣地亚哥原则）",
+  "fields": [
+    {"key": "fund_name", "label": "基金名称", "type": "string", "required": true},
+    {"key": "management_agency", "label": "管理机构", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "total_assets", "label": "基金资产总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "previous_total_assets", "label": "上年基金资产总额", "type": "currency", "unit": "元"},
+    {"key": "investment_return_rate", "label": "投资收益率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "annualized_return_rate", "label": "年化投资收益率", "type": "percentage", "unit": "%"},
+    {"key": "investment_income", "label": "投资收益", "type": "currency", "unit": "元", "required": true},
+    {"key": "equity_allocation", "label": "权益类资产配置比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "fixed_income_allocation", "label": "固定收益类资产配置比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "alternative_allocation", "label": "另类投资配置比例", "type": "percentage", "unit": "%"},
+    {"key": "cash_allocation", "label": "现金及等价物配置比例", "type": "percentage", "unit": "%"},
+    {"key": "regional_allocation", "label": "区域配置比例", "type": "text"},
+    {"key": "currency_allocation", "label": "币种配置比例", "type": "text"},
+    {"key": "governance_structure", "label": "治理结构说明", "type": "text", "required": true},
+    {"key": "risk_management_description", "label": "风险管理情况", "type": "text", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "管理机构：${management_agency}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金名称：${fund_name}  管理机构：${management_agency}"
+    },
+    "sections": [
+      {
+        "heading": "一、基金概况",
+        "level": "H2",
+        "body": "1.基金名称：${fund_name}\n2.管理机构：${management_agency}\n3.报告期：${report_period}\n4.基金资产总额：${total_assets}元\n5.投资收益率：${investment_return_rate}%\n\n本报告依据《主权财富基金国际行为准则》（GAPP/圣地亚哥原则）及相关规定编制。"
+      },
+      {
+        "heading": "二、资产规模与构成",
+        "level": "H2",
+        "body": "报告期末基金资产规模及构成如下：",
+        "subsections": [
+          {
+            "heading": "资产规模变动",
+            "level": "H3",
+            "table": {
+              "caption": "资产规模变动（单位：元）",
+              "columns": ["项目", "本期金额", "上期金额", "变动"],
+              "rows": [
+                ["基金资产总额", "${total_assets}", "${previous_total_assets}", "${total_assets} - ${previous_total_assets}"],
+                ["投资收益", "${investment_income}", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、投资业绩",
+        "level": "H2",
+        "body": "1.本期投资收益率：${investment_return_rate}%\n2.年化投资收益率：${annualized_return_rate}%\n3.投资收益：${investment_income}元",
+        "subsections": [
+          {
+            "heading": "投资业绩指标",
+            "level": "H3",
+            "table": {
+              "caption": "投资业绩指标",
+              "columns": ["指标", "本期数", "上年数"],
+              "rows": [
+                ["本期投资收益率", "${investment_return_rate}%", "-"],
+                ["年化投资收益率", "${annualized_return_rate}%", "-"],
+                ["投资收益", "${investment_income}元", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、资产配置",
+        "level": "H2",
+        "body": "1.权益类资产：${equity_allocation}%\n2.固定收益类资产：${fixed_income_allocation}%\n3.另类投资：${alternative_allocation}%\n4.现金及等价物：${cash_allocation}%\n5.区域配置：${regional_allocation}\n6.币种配置：${currency_allocation}",
+        "subsections": [
+          {
+            "heading": "资产配置情况",
+            "level": "H3",
+            "table": {
+              "caption": "资产配置情况",
+              "columns": ["资产类别", "配置比例"],
+              "rows": [
+                ["权益类资产", "${equity_allocation}%"],
+                ["固定收益类资产", "${fixed_income_allocation}%"],
+                ["另类投资", "${alternative_allocation}%"],
+                ["现金及等价物", "${cash_allocation}%"],
+                ["合计", "100%"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "五、风险管理",
+        "level": "H2",
+        "body": "${risk_management_description}"
+      },
+      {
+        "heading": "六、治理结构",
+        "level": "H2",
+        "body": "${governance_structure}"
+      }
+    ],
+    "signature": {"text_template": "管理机构：${management_agency}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["主权基金", "年报", "GAPP"]}
+}

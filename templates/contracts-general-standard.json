@@ -1,0 +1,146 @@
+{
+  "template_id": "contract-general-standard",
+  "contract_type": "general",
+  "name_cn": "通用合同模板",
+  "name_en": "General Contract Template",
+  "description": "适用于各类业务场景的通用合同模板，可根据需要自定义条款",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国民法典》合同编",
+  "fields": [
+    {
+      "key": "party_a_name",
+      "label": "甲方名称",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "party_a_address",
+      "label": "甲方地址",
+      "type": "address",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "party_a_contact",
+      "label": "甲方联系人",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "party_a_phone",
+      "label": "甲方联系电话",
+      "type": "phone",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "party_b_name",
+      "label": "乙方名称",
+      "type": "string",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "party_b_address",
+      "label": "乙方地址",
+      "type": "address",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "party_b_contact",
+      "label": "乙方联系人",
+      "type": "string",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "party_b_phone",
+      "label": "乙方联系电话",
+      "type": "phone",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "contract_subject",
+      "label": "合同标的",
+      "type": "text",
+      "required": true,
+      "help": "合同的主要内容或交易对象"
+    },
+    {
+      "key": "contract_amount",
+      "label": "合同金额",
+      "type": "currency",
+      "unit": "元"
+    },
+    {
+      "key": "payment_terms",
+      "label": "付款条件",
+      "type": "text",
+      "help": "付款方式、时间、条件等"
+    },
+    {
+      "key": "contract_period",
+      "label": "合同期限",
+      "type": "date_range"
+    },
+    {
+      "key": "key_terms",
+      "label": "主要条款",
+      "type": "text",
+      "required": true,
+      "help": "合同的核心条款和特殊约定"
+    },
+    {
+      "key": "dispute_resolution",
+      "label": "争议解决方式",
+      "type": "enum",
+      "options": ["协商解决", "提交仲裁", "向法院起诉"],
+      "default": "协商解决"
+    },
+    {
+      "key": "sign_date",
+      "label": "签订日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "clauses": {
+    "preamble": "甲乙双方经友好协商，根据《中华人民共和国民法典》及相关法律法规，本着平等自愿、诚实信用的原则，就以下事项达成一致，特订立本合同。",
+    "definitions": "1.1 本合同中的术语定义如下：\n（具体定义根据合同内容补充）",
+    "subject_matter": "2.1 合同标的：\n${contract_subject}\n2.2 具体内容和要求详见附件。",
+    "price_payment": "3.1 合同金额：人民币${contract_amount}元。\n3.2 付款条件：${payment_terms}\n3.3 乙方应按时足额支付款项。",
+    "delivery": "4.1 合同期限：${contract_period}\n4.2 双方应按照合同约定履行各自的义务。",
+    "acceptance": "5.1 双方应按照合同约定的标准进行验收。\n5.2 验收合格后，应签署书面确认文件。",
+    "warranty": "6.1 双方应保证其提供的产品或服务符合约定的质量标准。\n6.2 质量保证期限按照合同约定执行。",
+    "liability": "7.1 任何一方违反本合同约定的，应承担违约责任。\n7.2 违约方应赔偿守约方因此遭受的直接损失。\n7.3 违约金的计算方式按照合同约定执行。",
+    "confidentiality": "8.1 双方应对本合同的内容及履行过程中获悉的对方商业秘密严格保密。\n8.2 保密期限：本合同终止后 2 年内。",
+    "intellectual_property": "9.1 合同履行过程中产生的知识产权归属，按照合同约定执行。\n9.2 如无特别约定，各自原有的知识产权仍归各自所有。",
+    "termination": "10.1 经双方协商一致，可以解除本合同。\n10.2 一方严重违约的，守约方有权解除合同。\n10.3 因不可抗力致使合同目的不能实现的，双方均可解除合同。",
+    "dispute": "11.1 因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。\n11.2 协商不成的，${dispute_resolution}。",
+    "force_majeure": "12.1 因不可抗力导致本合同不能履行或不能完全履行的，遭受不可抗力的一方不承担违约责任。\n12.2 不可抗力是指不能预见、不能避免并不能克服的客观情况。",
+    "miscellaneous": "13.1 本合同一式两份，甲乙双方各执一份，具有同等法律效力。\n13.2 本合同自双方签字（或盖章）之日起生效。\n13.3 本合同未尽事宜，双方可另行签订补充协议。\n13.4 主要条款：\n${key_terms}",
+    "signatures": "甲方（盖章）：\n法定代表人/授权代表（签字）：\n日期：${sign_date}\n\n乙方（盖章）：\n法定代表人/授权代表（签字）：\n日期：${sign_date}"
+  },
+  "required_clauses": [
+    "subject_matter",
+    "liability",
+    "dispute",
+    "signatures"
+  ],
+  "risk_checks": [
+    "missing_penalty_clause",
+    "vague_subject_matter",
+    "no_termination_right",
+    "missing_dispute_resolution"
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-08-08",
+    "source": "manual",
+    "tags": ["通用", "标准合同"]
+  }
+}

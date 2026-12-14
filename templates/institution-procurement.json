@@ -1,0 +1,82 @@
+{
+  "template_id": "institution-procurement",
+  "institution_type": "institution",
+  "announcement_type": "procurement",
+  "name_cn": "事业单位采购公告",
+  "name_en": "Public Institution Procurement Announcement",
+  "description": "事业单位政府采购项目（货物、服务、工程）招标/竞争性谈判/询价等采购公告模板，采用红头公文格式",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《中华人民共和国政府采购法》、《中华人民共和国政府采购法实施条例》、《政府采购货物和服务招标投标管理办法》（财政部令第87号）",
+  "fields": [
+    {"key": "institution_name", "label": "采购单位全称", "type": "string", "required": true},
+    {"key": "document_no", "label": "发文字号", "type": "string", "placeholder": "如：XX采〔2026〕XX号"},
+    {"key": "project_name", "label": "项目名称", "type": "string", "required": true},
+    {"key": "project_no", "label": "项目编号", "type": "string", "required": true, "placeholder": "如：XX-2026-001"},
+    {"key": "procurement_method", "label": "采购方式", "type": "enum", "required": true, "options": ["公开招标", "邀请招标", "竞争性谈判", "竞争性磋商", "单一来源采购", "询价"]},
+    {"key": "procurement_budget", "label": "采购预算", "type": "currency", "unit": "元", "required": true},
+    {"key": "procurement_content", "label": "采购内容摘要", "type": "text", "required": true},
+    {"key": "supplier_qualifications", "label": "供应商资格要求", "type": "text", "required": true},
+    {"key": "document_obtain_method", "label": "获取采购文件方式", "type": "text", "required": true},
+    {"key": "document_price", "label": "采购文件售价", "type": "currency", "unit": "元"},
+    {"key": "application_deadline", "label": "报名截止日期", "type": "date", "required": true},
+    {"key": "response_submission_deadline", "label": "响应文件提交截止时间", "type": "date", "required": true},
+    {"key": "submission_location", "label": "响应文件提交地点", "type": "string", "required": true},
+    {"key": "opening_time", "label": "开标时间", "type": "date"},
+    {"key": "opening_location", "label": "开标地点", "type": "string"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${institution_name}${project_name}采购公告", "level": "H1"},
+    "subtitle": {"text": "${document_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "${institution_name}文件"
+    },
+    "sections": [
+      {
+        "heading": "一、项目概况",
+        "level": "H2",
+        "body": "项目名称：${project_name}\n项目编号：${project_no}\n采购方式：${procurement_method}\n采购预算：${procurement_budget}元\n采购单位：${institution_name}"
+      },
+      {
+        "heading": "二、采购内容",
+        "level": "H2",
+        "body": "${procurement_content}"
+      },
+      {
+        "heading": "三、供应商资格要求",
+        "level": "H2",
+        "body": "（一）供应商应当具备《政府采购法》第二十二条规定的条件：\n1. 具有独立承担民事责任的能力；\n2. 具有良好的商业信誉和健全的财务会计制度；\n3. 具有履行合同所必需的设备和专业技术能力；\n4. 有依法缴纳税收和社会保障资金的良好记录；\n5. 参加政府采购活动前三年内，在经营活动中没有重大违法记录；\n6. 法律、行政法规规定的其他条件。\n\n（二）本项目特定资格要求：\n${supplier_qualifications}"
+      },
+      {
+        "heading": "四、报名及获取采购文件",
+        "level": "H2",
+        "body": "1. 获取方式：${document_obtain_method}\n2. 文件售价：${document_price:+${document_price}元}${document_price:-免费}\n3. 报名截止日期：${application_deadline}"
+      },
+      {
+        "heading": "五、响应文件提交",
+        "level": "H2",
+        "body": "1. 响应文件提交截止时间：${response_submission_deadline}\n2. 响应文件提交地点：${submission_location}\n3. 逾期送达或不符合规定的响应文件恕不接受。",
+        "subsections": [
+          {
+            "heading": "开标信息",
+            "level": "H3",
+            "body": "开标时间：${opening_time}\n开标地点：${opening_location}"
+          }
+        ]
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "采购单位：${institution_name}\n联系人：${contact_person}\n联系电话：${contact_phone}"
+      }
+    ],
+    "signature": {
+      "text_template": "${institution_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["事业单位", "采购", "政府采购", "红头公文"]}
+}

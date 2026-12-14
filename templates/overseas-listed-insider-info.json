@@ -1,0 +1,60 @@
+{
+  "template_id": "overseas-listed-insider-info",
+  "institution_type": "overseas-listed",
+  "announcement_type": "insider-info",
+  "name_cn": "内幕消息公告",
+  "name_en": "Inside Information Announcement",
+  "description": "海外上市公司根据港交所上市规则第13.09条及《证券及期货条例》第XIVA部发出的内幕消息公告模板，采用中英双语披露",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "香港联合交易所《证券上市规则》第13.09条、《证券及期货条例》（香港法例第571章）第XIVA部内幕消息披露规定",
+  "fields": [
+    {"key": "company_name_cn", "label": "公司中文名称", "type": "string", "required": true},
+    {"key": "company_name_en", "label": "公司英文名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "股票代码", "type": "string", "required": true, "placeholder": "如：0857"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true, "placeholder": "如：2026-001"},
+    {"key": "inside_info_summary", "label": "内幕消息内容摘要", "type": "text", "required": true},
+    {"key": "inside_info_details", "label": "内幕消息详情", "type": "text", "required": true},
+    {"key": "trading_status", "label": "股份买卖状态", "type": "enum", "required": true, "options": ["继续买卖", "暂停买卖", "待恢复买卖"], "default": "继续买卖"},
+    {"key": "board_statement", "label": "董事会声明", "type": "text", "required": true},
+    {"key": "risk_warning", "label": "风险提示", "type": "text", "required": true},
+    {"key": "ir_contact_person", "label": "投资者关系联系人", "type": "string", "required": true},
+    {"key": "ir_contact_phone", "label": "投资者关系联系电话", "type": "string", "required": true},
+    {"key": "ir_contact_email", "label": "投资者关系联系邮箱", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name_cn}（${company_name_en}）内幕消息公告 / Inside Information Announcement", "level": "H1"},
+    "subtitle": {"text": "公告编号 / Announcement No.：${announcement_no}　股票代码 / Stock Code：${stock_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公告乃根据香港联合交易所《证券上市规则》第13.09条及《证券及期货条例》第XIVA部而作出"
+    },
+    "sections": [
+      {
+        "heading": "一、内幕消息说明 / I. Inside Information",
+        "level": "H2",
+        "body": "${inside_info_details}\n\n摘要 / Summary：${inside_info_summary}\n\n本公司股份于本公告刊发时${trading_status}。"
+      },
+      {
+        "heading": "二、董事会声明 / II. Statement of the Board",
+        "level": "H2",
+        "body": "${board_statement}\n\n本公告所载资料乃董事会经作出一切合理查询后所深知、确信属准确及完整，并无遗漏任何其他事项，足以令本公告所载内容产生误导。"
+      },
+      {
+        "heading": "三、风险提示 / III. Risk Warning",
+        "level": "H2",
+        "body": "${risk_warning}\n\n股东及潜在投资者于买卖本公司证券时务请审慎行事。"
+      },
+      {
+        "heading": "四、投资者关系联系方式 / IV. Investor Relations Contact",
+        "level": "H2",
+        "body": "联系人 / Contact：${ir_contact_person}\n电话 / Tel：${ir_contact_phone}\n电邮 / Email：${ir_contact_email}"
+      }
+    ],
+    "signature": {
+      "text_template": "${company_name_cn}\n${company_name_en}\n董事会 Board of Directors\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["海外上市", "内幕消息", "港股披露", "双语披露"]}
+}

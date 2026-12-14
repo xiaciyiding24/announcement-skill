@@ -1,0 +1,57 @@
+{
+  "template_id": "foreign-change-registration",
+  "institution_type": "foreign",
+  "announcement_type": "change-registration",
+  "name_cn": "外商投资企业变更登记公告",
+  "name_en": "Foreign-Invested Enterprise Change Registration Announcement",
+  "description": "外商投资企业变更登记事项公告模板，含变更事项概述、变更内容详情及审批情况",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国外商投资法》及《中华人民共和国外商投资法实施条例》",
+  "fields": [
+    {"key": "enterprise_name_cn", "label": "企业中文名称", "type": "string", "required": true},
+    {"key": "enterprise_name_en", "label": "企业英文名称", "type": "string"},
+    {"key": "unified_social_credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "change_item", "label": "变更事项", "type": "string", "required": true, "placeholder": "如：注册资本、经营范围、法定代表人、股东等"},
+    {"key": "before_change", "label": "变更前内容", "type": "text", "required": true},
+    {"key": "after_change", "label": "变更后内容", "type": "text", "required": true},
+    {"key": "approval_authority", "label": "审批机关", "type": "string", "required": true},
+    {"key": "change_date", "label": "变更日期", "type": "date", "required": true},
+    {"key": "approval_document_no", "label": "批准文号", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${enterprise_name_cn}变更登记公告", "level": "H1"},
+    "subtitle": {"text": "Announcement on Change Registration of ${enterprise_name_en}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、变更事项概述",
+        "level": "H2",
+        "body": "企业名称：${enterprise_name_cn}（${enterprise_name_en}）\n统一社会信用代码：${unified_social_credit_code}\n变更事项：${change_item}\n变更日期：${change_date}\n审批机关：${approval_authority}${approval_document_no:+\n批准文号：${approval_document_no}}"
+      },
+      {
+        "heading": "二、变更内容详情",
+        "level": "H2",
+        "body": "经${approval_authority}批准，${enterprise_name_cn}就${change_item}事项办理了变更登记，具体变更内容如下：",
+        "subsections": [
+          {
+            "heading": "（一）变更前内容",
+            "level": "H3",
+            "body": "${before_change}"
+          },
+          {
+            "heading": "（二）变更后内容",
+            "level": "H3",
+            "body": "${after_change}"
+          }
+        ]
+      },
+      {
+        "heading": "三、审批情况",
+        "level": "H2",
+        "body": "本次变更登记已根据《中华人民共和国外商投资法》及其实施条例的规定，经${approval_authority}审批通过，并完成相关登记手续。自${change_date}起，按变更后内容执行。"
+      }
+    ],
+    "signature": {"text_template": "${enterprise_name_cn}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["外资", "变更登记", "外商投资"]}
+}

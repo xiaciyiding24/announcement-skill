@@ -1,0 +1,49 @@
+{
+  "template_id": "university-degree-announcement",
+  "institution_type": "university",
+  "announcement_type": "degree-announcement",
+  "name_cn": "学位授予公告",
+  "name_en": "Degree Conferment Announcement",
+  "description": "高校学位授予公告模板，含学位授予基本情况、名单及学位评定委员会决议",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国学位条例》及《中华人民共和国学位条例暂行实施办法》",
+  "fields": [
+    {"key": "university_full_name", "label": "学校全称", "type": "string", "required": true},
+    {"key": "degree_level", "label": "学位授予层次", "type": "enum", "required": true, "options": ["学士", "硕士", "博士"]},
+    {"key": "conferred_count", "label": "授予人数", "type": "number", "required": true, "unit": "人"},
+    {"key": "conferred_date", "label": "授予日期", "type": "date", "required": true},
+    {"key": "degree_committee_chair", "label": "学位评定委员会主席", "type": "string", "required": true},
+    {"key": "degree_committee_session", "label": "学位评定委员会届次/会议", "type": "string", "required": true, "placeholder": "如：第X届学位评定委员会第Y次会议"},
+    {"key": "degree_list", "label": "学位授予名单", "type": "table", "required": true},
+    {"key": "committee_resolution", "label": "学位评定委员会决议", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${university_full_name}${degree_level}学位授予公告", "level": "H1"},
+    "subtitle": {"text": "授予日期：${conferred_date}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、学位授予基本情况",
+        "level": "H2",
+        "body": "根据《中华人民共和国学位条例》及《中华人民共和国学位条例暂行实施办法》的规定，经${university_full_name}${degree_committee_session}审议通过，决定授予符合学位授予条件的${conferred_count}名毕业生${degree_level}学位，授予日期为${conferred_date}。"
+      },
+      {
+        "heading": "二、学位授予名单",
+        "level": "H2",
+        "body": "本次${degree_level}学位授予名单如下：",
+        "table": {
+          "caption": "${degree_level}学位授予名单",
+          "columns": ["序号", "姓名", "学位类别", "所在学院", "学科专业"],
+          "rows_template": "${degree_list}"
+        }
+      },
+      {
+        "heading": "三、学位评定委员会决议",
+        "level": "H2",
+        "body": "${committee_resolution}"
+      }
+    ],
+    "signature": {"text_template": "${university_full_name}学位评定委员会\n主席：${degree_committee_chair}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["高校", "学位授予"]}
+}

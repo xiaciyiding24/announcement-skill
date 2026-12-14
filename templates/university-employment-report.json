@@ -1,0 +1,71 @@
+{
+  "template_id": "university-employment-report",
+  "institution_type": "university",
+  "announcement_type": "employment-report",
+  "name_cn": "毕业生就业质量年度报告",
+  "name_en": "Graduate Employment Quality Annual Report",
+  "description": "高校毕业生就业质量年度报告模板，含毕业生基本情况、就业状况分析、就业趋势及就业工作措施",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "教育部《关于编制发布高校毕业生就业质量年度报告的通知》",
+  "fields": [
+    {"key": "university_full_name", "label": "学校全称", "type": "string", "required": true},
+    {"key": "report_year", "label": "报告年度", "type": "string", "required": true, "placeholder": "如：2026"},
+    {"key": "total_graduates", "label": "毕业生总人数", "type": "number", "required": true, "unit": "人"},
+    {"key": "employment_rate", "label": "就业率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "further_study_rate", "label": "升学率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "entrepreneurship_rate", "label": "创业率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "main_industries", "label": "主要就业行业", "type": "text", "required": true},
+    {"key": "main_regions", "label": "主要就业地域", "type": "text", "required": true},
+    {"key": "graduates_brief", "label": "毕业生基本情况", "type": "text", "required": true},
+    {"key": "employment_analysis", "label": "就业状况分析", "type": "text", "required": true},
+    {"key": "employment_trend", "label": "就业趋势分析", "type": "text", "required": true},
+    {"key": "employment_measures", "label": "就业工作措施", "type": "text", "required": true},
+    {"key": "feedback_suggestions", "label": "反馈与建议", "type": "text", "required": true},
+    {"key": "college_employment_table", "label": "各学院就业率表", "type": "table", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${university_full_name}${report_year}届毕业生就业质量年度报告", "level": "H1"},
+    "subtitle": {"text": "毕业生总数：${total_graduates}人  就业率：${employment_rate}%  升学率：${further_study_rate}%  创业率：${entrepreneurship_rate}%", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、毕业生基本情况",
+        "level": "H2",
+        "body": "${graduates_brief}"
+      },
+      {
+        "heading": "二、就业状况分析",
+        "level": "H2",
+        "body": "${employment_analysis}\n主要就业行业：${main_industries}\n主要就业地域：${main_regions}",
+        "subsections": [
+          {
+            "heading": "各学院就业情况",
+            "level": "H3",
+            "table": {
+              "caption": "各学院就业率表",
+              "columns": ["序号", "学院名称", "毕业生人数", "就业人数", "就业率（%）"],
+              "rows_template": "${college_employment_table}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、就业趋势分析",
+        "level": "H2",
+        "body": "${employment_trend}"
+      },
+      {
+        "heading": "四、就业工作措施",
+        "level": "H2",
+        "body": "${employment_measures}"
+      },
+      {
+        "heading": "五、反馈与建议",
+        "level": "H2",
+        "body": "${feedback_suggestions}"
+      }
+    ],
+    "signature": {"text_template": "${university_full_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["高校", "毕业生", "就业", "年度报告"]}
+}

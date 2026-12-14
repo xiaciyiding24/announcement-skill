@@ -1,0 +1,50 @@
+{
+  "template_id": "government-work-report",
+  "institution_type": "government",
+  "announcement_type": "work-report",
+  "name_cn": "政府工作报告",
+  "name_en": "Government Work Report",
+  "description": "各级政府年度/任期工作报告",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《宪法》《地方各级人民代表大会和地方各级人民政府组织法》",
+  "fields": [
+    {"key": "government_name", "label": "政府全称", "type": "string", "required": true},
+    {"key": "congress_session", "label": "人民代表大会届次", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true},
+    {"key": "reviewer", "label": "报告人/职务", "type": "string", "required": true},
+    {"key": "past_year_review", "label": "过去一年工作回顾", "type": "text", "required": true},
+    {"key": "gdp_data", "label": "主要经济指标", "type": "text", "required": true},
+    {"key": "next_year_plan", "label": "下一年工作计划", "type": "text", "required": true},
+    {"key": "key_projects", "label": "重点工程项目", "type": "text", "required": false},
+    {"key": "publish_date", "label": "报告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${government_name}工作报告", "level": "H1"},
+    "subtitle": {"text": "——${report_period}在${congress_session}上", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、过去一年工作回顾",
+        "level": "H2",
+        "body": "${past_year_review}"
+      },
+      {
+        "heading": "二、主要经济指标完成情况",
+        "level": "H2",
+        "body": "${gdp_data}"
+      },
+      {
+        "heading": "三、下一年工作总体部署",
+        "level": "H2",
+        "body": "${next_year_plan}"
+      },
+      {
+        "heading": "四、重点工程项目",
+        "level": "H2",
+        "body": "${key_projects}"
+      }
+    ],
+    "signature": {"text_template": "报告人：${reviewer}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "government-redhead"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["政府", "工作报告"]}
+}

@@ -1,0 +1,103 @@
+{
+  "template_id": "listed-company-related-party-transaction",
+  "institution_type": "listed-company",
+  "announcement_type": "related-party-transaction",
+  "name_cn": "关联交易公告",
+  "name_en": "Related Party Transaction Announcement",
+  "description": "上市公司日常/重大关联交易公告模板，含关联方、交易内容、金额、定价依据及对公司影响",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》《上市公司信息披露管理办法》、沪深北交易所股票上市规则、《公司章程》及关联交易决策制度",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "transaction_nature", "label": "关联交易类型", "type": "enum", "required": true, "options": ["日常关联交易", "偶发性关联交易", "重大关联交易"]},
+    {"key": "related_party_name", "label": "关联方名称", "type": "string", "required": true},
+    {"key": "related_party_relationship", "label": "关联关系", "type": "string", "required": true, "placeholder": "如：公司控股股东的控股子公司"},
+    {"key": "transaction_content", "label": "交易内容", "type": "text", "required": true},
+    {"key": "transaction_amount", "label": "交易金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "pricing_basis", "label": "定价依据", "type": "text", "required": true, "placeholder": "如：市场公允价格、协议价、成本加成"},
+    {"key": "settlement_method", "label": "结算方式", "type": "string"},
+    {"key": "execution_period", "label": "执行期限", "type": "date_range"},
+    {"key": "annual_cap_amount", "label": "年度金额上限", "type": "currency", "unit": "元"},
+    {"key": "prior_year_actual_amount", "label": "上年实际发生金额", "type": "currency", "unit": "元"},
+    {"key": "current_year_actual_amount", "label": "本年已发生金额", "type": "currency", "unit": "元"},
+    {"key": "purpose_impact", "label": "交易目的及对公司影响", "type": "text", "required": true},
+    {"key": "independent_director_opinion", "label": "独立董事事前认可及独立意见", "type": "text", "required": true},
+    {"key": "audit_committee_opinion", "label": "审计委员会意见", "type": "text"},
+    {"key": "board_review_date", "label": "董事会审议日期", "type": "date"},
+    {"key": "approval_required", "label": "是否需股东大会批准", "type": "boolean", "default": false},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关联交易公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、关联交易概述",
+        "level": "H2",
+        "body": "${transaction_nature}：${company_name}拟与${related_party_name}（${related_party_relationship}）发生关联交易，交易内容为${transaction_content}，交易金额${transaction_amount}元。本次交易构成关联交易，不构成《上市公司重大资产重组管理办法》规定的重大资产重组。${approval_required:+本次交易需提交股东大会审议。}"
+      },
+      {
+        "heading": "二、关联方介绍",
+        "level": "H2",
+        "body": "关联方名称：${related_party_name}\n关联关系：${related_party_relationship}\n关联方基本情况详见公告全文。"
+      },
+      {
+        "heading": "三、关联交易标的基本情况",
+        "level": "H2",
+        "body": "${transaction_content}"
+      },
+      {
+        "heading": "四、关联交易定价依据",
+        "level": "H2",
+        "body": "${pricing_basis}\n结算方式：${settlement_method}\n执行期限：${execution_period}"
+      },
+      {
+        "heading": "五、关联交易主要内容及履约安排",
+        "level": "H2",
+        "body": "本次关联交易的主要条款、双方权利义务及履约安排详见公告全文。",
+        "subsections": [
+          {
+            "heading": "日常关联交易金额情况",
+            "level": "H3",
+            "table": {
+              "caption": "日常关联交易金额情况（单位：元）",
+              "columns": ["关联方", "关联交易类别", "年度上限", "上年实际发生金额", "本年已发生金额"],
+              "rows": [
+                ["${related_party_name}", "${transaction_content}", "${annual_cap_amount}", "${prior_year_actual_amount}", "${current_year_actual_amount}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "六、关联交易目的及对公司的影响",
+        "level": "H2",
+        "body": "${purpose_impact}"
+      },
+      {
+        "heading": "七、独立董事事前认可及独立意见",
+        "level": "H2",
+        "body": "${independent_director_opinion}"
+      },
+      {
+        "heading": "八、审计委员会意见",
+        "level": "H2",
+        "body": "${audit_committee_opinion}"
+      },
+      {
+        "heading": "九、备查文件",
+        "level": "H2",
+        "body": "1.董事会决议；\n2.独立董事事前认可及独立意见；\n3.审计委员会意见；\n4.关联交易协议。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "关联交易"]}
+}

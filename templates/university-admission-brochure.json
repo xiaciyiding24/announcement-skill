@@ -1,0 +1,110 @@
+{
+  "template_id": "university-admission-brochure",
+  "institution_type": "university",
+  "announcement_type": "admission-brochure",
+  "name_cn": "招生简章",
+  "name_en": "Admission Brochure",
+  "description": "高校招生简章模板，依据教育部《普通高等学校招生工作规定》",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《高等教育法》、教育部《普通高等学校招生工作规定》《普通高等学校招生体检工作指导意见》",
+  "fields": [
+    {"key": "university_name", "label": "学校名称", "type": "string", "required": true},
+    {"key": "university_code", "label": "院校代码", "type": "string", "required": true},
+    {"key": "university_level", "label": "办学层次", "type": "enum", "required": true, "options": ["本科", "专科（高职）", "研究生", "独立学院", "中外合作办学"]},
+    {"key": "university_nature", "label": "办学性质", "type": "enum", "required": true, "options": ["公办", "民办", "中外合作办学", "内地与港澳台合作办学"]},
+    {"key": "address", "label": "学校地址", "type": "string", "required": true},
+    {"key": "admission_year", "label": "招生年度", "type": "string", "required": true, "placeholder": "如：2025"},
+    {"key": "enrollment_plan_total", "label": "总招生计划", "type": "number", "unit": "人", "required": true},
+    {"key": "enrollment_province_plan", "label": "分省分专业招生计划", "type": "table", "required": true},
+    {"key": "study_duration", "label": "学制", "type": "string", "required": true, "placeholder": "如：本科四年，医学类五年"},
+    {"key": "tuition_standard", "label": "学费标准", "type": "table", "required": true},
+    {"key": "accommodation_fee", "label": "住宿费标准", "type": "currency", "unit": "元/学年"},
+    {"key": "admission_requirements", "label": "报考条件", "type": "text", "required": true},
+    {"key": "physical_exam_requirements", "label": "体检要求", "type": "text"},
+    {"key": "foreign_language_requirement", "label": "外语语种要求", "type": "text"},
+    {"key": "gender_ratio", "label": "男女比例要求", "type": "text"},
+    {"key": "admission_rules", "label": "录取规则", "type": "text", "required": true},
+    {"key": "score_distribution_rule", "label": "进档考生专业分配办法", "type": "text"},
+    {"key": "special_programs", "label": "特殊类型招生", "type": "text", "placeholder": "如：艺术类、体育类、强基计划、国家专项、高校专项"},
+    {"key": "scholarship_system", "label": "奖助学金体系", "type": "text", "required": true},
+    {"key": "graduation_certificate", "label": "学历证书及学位授予", "type": "text", "required": true},
+    {"key": "contact_phone", "label": "招生咨询电话", "type": "string", "required": true},
+    {"key": "website", "label": "学校网址", "type": "string"},
+    {"key": "publish_date", "label": "发布日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${university_name}${admission_year}年招生简章", "level": "H1"},
+    "subtitle": {"text": "院校代码：${university_code}  办学层次：${university_level}  办学性质：${university_nature}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "第一章 学校概况",
+        "level": "H2",
+        "body": "学校名称：${university_name}\n院校代码：${university_code}\n办学层次：${university_level}\n办学性质：${university_nature}\n学校地址：${address}\n学校网址：${website}"
+      },
+      {
+        "heading": "第二章 招生计划与学制",
+        "level": "H2",
+        "body": "${admission_year}年学校${university_level}招生总计划${enrollment_plan_total}人。学制：${study_duration}。",
+        "subsections": [
+          {
+            "heading": "分省分专业招生计划",
+            "level": "H3",
+            "table": {
+              "caption": "分省分专业招生计划",
+              "columns": ["专业名称", "省份", "科类", "计划数", "学制", "学费"],
+              "rows_template": "${enrollment_province_plan}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "第三章 报考条件",
+        "level": "H2",
+        "body": "${admission_requirements}\n\n体检要求：${physical_exam_requirements}\n外语语种要求：${foreign_language_requirement}\n男女比例要求：${gender_ratio}"
+      },
+      {
+        "heading": "第四章 录取规则",
+        "level": "H2",
+        "body": "${admission_rules}\n\n进档考生专业分配办法：${score_distribution_rule}\n\n特殊类型招生：${special_programs}"
+      },
+      {
+        "heading": "第五章 学费与住宿费",
+        "level": "H2",
+        "body": "1.学费标准：",
+        "subsections": [
+          {
+            "heading": "学费标准表",
+            "level": "H3",
+            "table": {
+              "caption": "各专业学费标准",
+              "columns": ["专业大类", "专业名称", "学费标准（元/学年）"],
+              "rows_template": "${tuition_standard}"
+            }
+          },
+          {
+            "heading": "住宿费",
+            "level": "H3",
+            "body": "住宿费标准：${accommodation_fee}元/学年。"
+          }
+        ]
+      },
+      {
+        "heading": "第六章 奖助学金体系",
+        "level": "H2",
+        "body": "${scholarship_system}"
+      },
+      {
+        "heading": "第七章 学历证书与学位授予",
+        "level": "H2",
+        "body": "${graduation_certificate}"
+      },
+      {
+        "heading": "第八章 联系方式",
+        "level": "H2",
+        "body": "招生咨询电话：${contact_phone}\n学校网址：${website}\n学校地址：${address}"
+      }
+    ],
+    "signature": {"text_template": "${university_name}招生办公室\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["高校", "招生"]}
+}

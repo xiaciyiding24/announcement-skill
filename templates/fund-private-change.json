@@ -1,0 +1,79 @@
+{
+  "template_id": "fund-private-change",
+  "institution_type": "fund-private",
+  "announcement_type": "major-change",
+  "name_cn": "私募基金重大事项变更公告",
+  "name_en": "Private Fund Major Change Announcement",
+  "description": "私募基金重大事项变更公告模板，涉及管理人、托管人、投资范围等重大变更",
+  "style_preset": "commercial-clean",
+  "fields": [
+    {"key": "fund_name", "label": "基金名称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金编号", "type": "string", "required": true},
+    {"key": "manager_name", "label": "管理人名称", "type": "string", "required": true},
+    {"key": "change_item", "label": "变更事项", "type": "enum", "required": true, "options": ["管理人变更", "托管人变更", "投资范围变更", "投资策略变更", "存续期限变更", "基金名称变更", "管理人重大事项变更", "其他重大事项变更"]},
+    {"key": "previous_content", "label": "变更前内容", "type": "text", "required": true},
+    {"key": "new_content", "label": "变更后内容", "type": "text", "required": true},
+    {"key": "change_reason", "label": "变更原因", "type": "text", "required": true},
+    {"key": "change_date", "label": "变更日期", "type": "date", "required": true},
+    {"key": "investor_rights_arrangement", "label": "投资人权益安排", "type": "text", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_name}重大事项变更公告", "level": "H1"},
+    "subtitle": {"text": "基金编号：${fund_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、变更事项概述",
+        "level": "H2",
+        "body": "1.基金名称：${fund_name}\n2.基金编号：${fund_code}\n3.管理人名称：${manager_name}\n4.变更事项：${change_item}\n5.变更日期：${change_date}",
+        "subsections": [
+          {
+            "heading": "变更事项概览",
+            "level": "H3",
+            "table": {
+              "caption": "变更事项概览",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金名称", "${fund_name}"],
+                ["基金编号", "${fund_code}"],
+                ["管理人名称", "${manager_name}"],
+                ["变更事项", "${change_item}"],
+                ["变更日期", "${change_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、变更内容详情",
+        "level": "H2",
+        "body": "1.变更前内容：\n${previous_content}\n\n2.变更后内容：\n${new_content}",
+        "subsections": [
+          {
+            "heading": "变更前后对比",
+            "level": "H3",
+            "table": {
+              "caption": "变更内容对比",
+              "columns": ["项目", "变更前", "变更后"],
+              "rows": [
+                ["${change_item}", "${previous_content}", "${new_content}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、变更原因",
+        "level": "H2",
+        "body": "${change_reason}"
+      },
+      {
+        "heading": "四、投资人权益安排",
+        "level": "H2",
+        "body": "${investor_rights_arrangement}\n\n本次变更已按基金合同约定履行相应决策程序（如投资者大会决议等），变更后的相关条款自${change_date}起生效。投资者如有异议，可按基金合同约定的方式行使相关权利。"
+      }
+    ],
+    "signature": {"text_template": "管理人：${manager_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["私募基金", "重大事项变更"]}
+}

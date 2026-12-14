@@ -1,0 +1,92 @@
+{
+  "template_id": "insurance-solvency",
+  "institution_type": "insurance",
+  "announcement_type": "solvency-report",
+  "name_cn": "保险公司偿付能力公告",
+  "name_en": "Insurance Company Solvency Announcement",
+  "description": "保险公司季度偿付能力公告模板，依据银保监会《保险公司偿付能力管理规定》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "银保监会《保险公司偿付能力管理规定》",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "company_short", "label": "公司简称", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2025年第2季度"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "core_solvency_ratio", "label": "核心偿付能力充足率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "comprehensive_solvency_ratio", "label": "综合偿付能力充足率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "risk_comprehensive_rating", "label": "风险综合评级", "type": "enum", "required": true, "options": ["A类", "B类", "C类", "D类"]},
+    {"key": "actual_capital", "label": "实际资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "minimum_capital", "label": "最低资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "core_capital", "label": "核心资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "ancillary_capital", "label": "附属资本", "type": "currency", "unit": "元"},
+    {"key": "core_capital_ratio", "label": "核心资本占比", "type": "percentage", "unit": "%"},
+    {"key": "previous_core_solvency_ratio", "label": "上季度核心偿付能力充足率", "type": "percentage", "unit": "%"},
+    {"key": "previous_comprehensive_solvency_ratio", "label": "上季度综合偿付能力充足率", "type": "percentage", "unit": "%"},
+    {"key": "risk_management_description", "label": "风险管理情况说明", "type": "text", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}偿付能力公告", "level": "H1"},
+    "subtitle": {"text": "公司简称：${company_short}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "公司简称：${company_short}  报告期：${report_period}"
+    },
+    "sections": [
+      {
+        "heading": "一、偿付能力指标",
+        "level": "H2",
+        "body": "报告期末，公司偿付能力主要指标如下：",
+        "subsections": [
+          {
+            "heading": "偿付能力主要指标",
+            "level": "H3",
+            "table": {
+              "caption": "偿付能力主要指标",
+              "columns": ["指标", "本期数", "上季度数", "监管要求"],
+              "rows": [
+                ["核心偿付能力充足率", "${core_solvency_ratio}%", "${previous_core_solvency_ratio}%", "≥50%"],
+                ["综合偿付能力充足率", "${comprehensive_solvency_ratio}%", "${previous_comprehensive_solvency_ratio}%", "≥100%"],
+                ["风险综合评级", "${risk_comprehensive_rating}", "-", "B类及以上"],
+                ["实际资本", "${actual_capital}元", "-", "-"],
+                ["最低资本", "${minimum_capital}元", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、资本构成",
+        "level": "H2",
+        "body": "公司实际资本由核心一级资本、核心二级资本、附属一级资本和附属二级资本构成，明细如下：",
+        "subsections": [
+          {
+            "heading": "实际资本构成",
+            "level": "H3",
+            "table": {
+              "caption": "实际资本构成（单位：元）",
+              "columns": ["资本类型", "金额", "占实际资本比例"],
+              "rows": [
+                ["核心资本", "${core_capital}元", "${core_capital_ratio}%"],
+                ["附属资本", "${ancillary_capital}元", "-"],
+                ["实际资本合计", "${actual_capital}元", "100%"],
+                ["最低资本", "${minimum_capital}元", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、风险管理",
+        "level": "H2",
+        "body": "${risk_management_description}"
+      },
+      {
+        "heading": "四、与上季度对比",
+        "level": "H2",
+        "body": "1.核心偿付能力充足率：本期${core_solvency_ratio}%，上季度${previous_core_solvency_ratio}%，变动${core_solvency_ratio} - ${previous_core_solvency_ratio}个百分点。\n2.综合偿付能力充足率：本期${comprehensive_solvency_ratio}%，上季度${previous_comprehensive_solvency_ratio}%，变动${comprehensive_solvency_ratio} - ${previous_comprehensive_solvency_ratio}个百分点。\n3.变动主要原因及影响分析详见公司风险管理报告。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["保险", "偿付能力", "季度公告"]}
+}

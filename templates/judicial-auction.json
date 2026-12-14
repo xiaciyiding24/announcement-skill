@@ -1,0 +1,61 @@
+{
+  "template_id": "judicial-auction",
+  "institution_type": "judicial",
+  "announcement_type": "auction",
+  "name_cn": "司法拍卖公告",
+  "name_en": "Judicial Auction Notice",
+  "description": "法院司法拍卖公告",
+  "style_preset": "government-redhead",
+  "regulation_basis": "《民事诉讼法》《最高人民法院关于人民法院网络司法拍卖若干问题的规定》",
+  "fields": [
+    {"key": "court_name", "label": "法院全称", "type": "string", "required": true},
+    {"key": "case_number", "label": "案号", "type": "string", "required": true},
+    {"key": "auction_item", "label": "拍卖标的", "type": "text", "required": true},
+    {"key": "evaluation_price", "label": "评估价(元)", "type": "currency", "required": true},
+    {"key": "starting_price", "label": "起拍价(元)", "type": "currency", "required": true},
+    {"key": "margin", "label": "保证金(元)", "type": "currency", "required": true},
+    {"key": "auction_platform", "label": "拍卖平台", "type": "string", "required": true},
+    {"key": "auction_start_time", "label": "拍卖开始时间", "type": "string", "required": true},
+    {"key": "auction_end_time", "label": "拍卖结束时间", "type": "string", "required": true},
+    {"key": "inspection_time", "label": "看样时间", "type": "string", "required": false},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${court_name}司法拍卖公告", "level": "H1"},
+    "sections": [
+      {
+        "heading": "一、拍卖标的",
+        "level": "H2",
+        "body": "${court_name}将于${auction_start_time}至${auction_end_time}在${auction_platform}平台公开拍卖以下标的：\n${auction_item}"
+      },
+      {
+        "heading": "二、拍卖价格",
+        "level": "H2",
+        "table": {
+          "columns": ["项目", "金额(元)"],
+          "rows": [["评估价", "${evaluation_price}"], ["起拍价", "${starting_price}"], ["保证金", "${margin}"]],
+          "caption": "拍卖价格明细"
+        }
+      },
+      {
+        "heading": "三、拍卖时间与平台",
+        "level": "H2",
+        "body": "拍卖平台：${auction_platform}\n拍卖时间：${auction_start_time}至${auction_end_time}\n看样时间：${inspection_time}"
+      },
+      {
+        "heading": "四、竞买条件",
+        "level": "H2",
+        "body": "竞买人须在拍卖开始前交纳保证金${margin}元，方可取得竞买资格。竞买人应当具备完全民事行为能力。"
+      },
+      {
+        "heading": "五、联系方式",
+        "level": "H2",
+        "body": "联系电话：${contact_phone}\n案号：${case_number}"
+      }
+    ],
+    "signature": {"text_template": "${court_name}\n${publish_date}", "align": "right"}
+  },
+  "fonts": {"inherits": "government-redhead"},
+  "metadata": {"source": "manual", "created_at": "2026-07-28", "tags": ["司法", "拍卖"]}
+}

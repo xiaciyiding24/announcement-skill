@@ -1,0 +1,200 @@
+{
+  "template_id": "contract-labor-standard",
+  "contract_type": "labor",
+  "name_cn": "劳动合同",
+  "name_en": "Labor Contract",
+  "description": "适用于企业与员工签订的标准劳动合同",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国劳动合同法》",
+  "fields": [
+    {
+      "key": "employer_name",
+      "label": "用人单位名称",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "employer_address",
+      "label": "用人单位地址",
+      "type": "address",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "employer_representative",
+      "label": "法定代表人",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "employee_name",
+      "label": "劳动者姓名",
+      "type": "string",
+      "required": true,
+      "party": "party_b",
+      "sensitive": true
+    },
+    {
+      "key": "employee_id_number",
+      "label": "身份证号",
+      "type": "id_number",
+      "required": true,
+      "party": "party_b",
+      "sensitive": true
+    },
+    {
+      "key": "employee_address",
+      "label": "户籍地址",
+      "type": "address",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "employee_phone",
+      "label": "联系电话",
+      "type": "phone",
+      "required": true,
+      "party": "party_b",
+      "sensitive": true
+    },
+    {
+      "key": "contract_type",
+      "label": "合同期限类型",
+      "type": "enum",
+      "required": true,
+      "options": ["固定期限", "无固定期限", "以完成一定工作任务为期限"],
+      "default": "固定期限"
+    },
+    {
+      "key": "contract_start_date",
+      "label": "合同起始日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "contract_end_date",
+      "label": "合同终止日期",
+      "type": "date",
+      "help": "固定期限合同填写"
+    },
+    {
+      "key": "probation_period",
+      "label": "试用期",
+      "type": "enum",
+      "options": ["无", "1个月", "2个月", "3个月", "6个月"],
+      "default": "3个月"
+    },
+    {
+      "key": "work_location",
+      "label": "工作地点",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "position",
+      "label": "工作岗位",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "job_description",
+      "label": "工作内容",
+      "type": "text",
+      "help": "主要工作职责描述"
+    },
+    {
+      "key": "working_hours",
+      "label": "工时制度",
+      "type": "enum",
+      "options": ["标准工时制", "综合计算工时制", "不定时工作制"],
+      "default": "标准工时制"
+    },
+    {
+      "key": "base_salary",
+      "label": "基本工资",
+      "type": "currency",
+      "required": true,
+      "unit": "元/月"
+    },
+    {
+      "key": "salary_structure",
+      "label": "薪资结构",
+      "type": "text",
+      "help": "基本工资+绩效+津贴等"
+    },
+    {
+      "key": "payment_date",
+      "label": "发薪日",
+      "type": "string",
+      "default": "每月15日"
+    },
+    {
+      "key": "social_insurance",
+      "label": "社保缴纳",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "housing_fund",
+      "label": "住房公积金",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "annual_leave",
+      "label": "年假天数",
+      "type": "number",
+      "default": 5,
+      "unit": "天"
+    },
+    {
+      "key": "sign_date",
+      "label": "签订日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "clauses": {
+    "preamble": "根据《中华人民共和国劳动合同法》及相关法律法规，甲乙双方遵循合法、公平、平等自愿、协商一致、诚实信用的原则，就建立劳动关系相关事宜达成如下协议。",
+    "definitions": "1.1 \"劳动合同\"是指甲方与乙方确立劳动关系、明确双方权利和义务的协议。\n1.2 \"试用期\"是指甲方和乙方在劳动合同中约定的相互了解、选择的期间。\n1.3 \"工资\"是指甲方依据国家有关规定和劳动合同约定，以货币形式支付给乙方的劳动报酬。",
+    "subject_matter": "2.1 甲方聘用乙方从事${position}岗位工作。\n2.2 工作内容：${job_description}\n2.3 工作地点：${work_location}\n2.4 甲方根据工作需要及乙方的能力和表现，可以合理调整乙方的工作岗位和工作地点。",
+    "price_payment": "3.1 乙方的基本工资为人民币${base_salary}元/月。\n3.2 薪资结构：${salary_structure}\n3.3 甲方于${payment_date}以银行转账方式支付乙方工资。\n3.4 甲方依法从乙方工资中代扣代缴个人所得税及个人应缴纳的社会保险费、住房公积金。\n3.5 试用期工资不低于本单位相同岗位最低档工资的 80% 或不低于劳动合同约定工资的 80%，并不得低于甲方所在地的最低工资标准。",
+    "delivery": "4.1 合同期限：${contract_type}。\n4.2 合同期限自${contract_start_date}起至${contract_end_date}止。\n4.3 试用期：${probation_period}。\n4.4 工时制度：${working_hours}。",
+    "acceptance": "5.1 甲方应为乙方提供符合国家规定的劳动安全卫生条件和必要的劳动防护用品。\n5.2 甲方应对乙方进行劳动安全卫生教育和培训。\n5.3 乙方应遵守甲方依法制定的各项规章制度。",
+    "warranty": "6.1 甲方应依法为乙方缴纳社会保险（养老、医疗、失业、工伤、生育）。\n6.2 甲方应依法为乙方缴纳住房公积金。\n6.3 乙方依法享受法定节假日、年休假、婚假、产假等带薪假期。\n6.4 年休假：${annual_leave}天/年。",
+    "liability": "7.1 甲方违反本合同约定，给乙方造成损害的，应承担赔偿责任。\n7.2 乙方违反本合同约定解除劳动合同，给甲方造成经济损失的，应依法承担赔偿责任。\n7.3 乙方违反培训服务期约定的，应按照约定向甲方支付违约金。\n7.4 乙方违反竞业限制约定的，应按照约定向甲方支付违约金。",
+    "confidentiality": "8.1 乙方在劳动合同存续期间及离职后，应对甲方的商业秘密和知识产权相关事项保密。\n8.2 保密内容包括但不限于：技术秘密、经营信息、客户资料、财务数据等。\n8.3 保密期限：劳动合同终止后 2 年内。\n8.4 违反保密义务的，乙方应赔偿甲方因此遭受的一切损失。",
+    "intellectual_property": "9.1 乙方在工作期间利用甲方的物质技术条件所完成的发明创造或其他智力成果，其知识产权归甲方所有。\n9.2 乙方应配合甲方办理知识产权申请、注册等手续。",
+    "termination": "10.1 甲乙双方协商一致，可以解除劳动合同。\n10.2 乙方提前 30 日以书面形式通知甲方，可以解除劳动合同。试用期内提前 3 日通知。\n10.3 甲方有下列情形之一的，乙方可以解除劳动合同：未按照劳动合同约定提供劳动保护或者劳动条件的；未及时足额支付劳动报酬的；未依法为乙方缴纳社会保险费的。\n10.4 乙方有下列情形之一的，甲方可以解除劳动合同：在试用期间被证明不符合录用条件的；严重违反甲方的规章制度的；严重失职，营私舞弊，给甲方造成重大损害的。",
+    "dispute": "11.1 因本合同引起的争议，双方应协商解决。\n11.2 协商不成的，可以向劳动争议仲裁委员会申请仲裁。\n11.3 对仲裁裁决不服的，可以向人民法院提起诉讼。",
+    "force_majeure": "12.1 因不可抗力导致本合同不能履行的，根据不可抗力的影响，部分或者全部免除责任。\n12.2 不可抗力是指不能预见、不能避免并不能克服的客观情况。",
+    "miscellaneous": "13.1 本合同一式两份，甲乙双方各执一份，具有同等法律效力。\n13.2 本合同自双方签字（或盖章）之日起生效。\n13.3 本合同未尽事宜，按照国家和地方有关规定执行。\n13.4 甲方依法制定的规章制度作为本合同的补充，与本合同具有同等法律效力。",
+    "signatures": "甲方（盖章）：\n法定代表人/授权代表（签字）：\n日期：${sign_date}\n\n乙方（签字）：\n日期：${sign_date}"
+  },
+  "required_clauses": [
+    "subject_matter",
+    "price_payment",
+    "delivery",
+    "liability",
+    "termination",
+    "dispute",
+    "signatures"
+  ],
+  "risk_checks": [
+    "missing_probation_clause",
+    "illegal_probation_period",
+    "salary_below_minimum",
+    "missing_social_insurance",
+    "illegal_termination_conditions",
+    "missing_confidentiality",
+    "excessive_penalty"
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-08-08",
+    "source": "manual",
+    "tags": ["劳动", "雇佣", "员工"]
+  }
+}

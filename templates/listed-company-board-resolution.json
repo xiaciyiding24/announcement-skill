@@ -1,0 +1,72 @@
+{
+  "template_id": "listed-company-board-resolution",
+  "institution_type": "listed-company",
+  "announcement_type": "board-resolution",
+  "name_cn": "董事会决议公告",
+  "name_en": "Board Resolution Announcement",
+  "description": "上市公司董事会决议公告模板，会议通知方式、审议议案及表决结果",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》《上市公司信息披露管理办法》及沪深北交易所股票上市规则、《公司章程》",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "meeting_type", "label": "会议类型", "type": "enum", "required": true, "options": ["董事会会议", "临时董事会", "现场董事会", "通讯表决"], "default": "董事会会议"},
+    {"key": "meeting_no", "label": "届次", "type": "string", "required": true, "placeholder": "如：第X届董事会第Y次会议"},
+    {"key": "notice_date", "label": "通知日期", "type": "date", "required": true},
+    {"key": "meeting_date", "label": "召开日期", "type": "date", "required": true},
+    {"key": "meeting_method", "label": "召开方式", "type": "enum", "required": true, "options": ["现场", "通讯", "现场结合通讯"]},
+    {"key": "venue", "label": "召开地点", "type": "string"},
+    {"key": "should_attend", "label": "应出席董事人数", "type": "number", "required": true, "unit": "人"},
+    {"key": "actual_attend", "label": "实际出席董事人数", "type": "number", "required": true, "unit": "人"},
+    {"key": "supervisor_attend", "label": "列席监事/高管", "type": "string"},
+    {"key": "chairman", "label": "主持人", "type": "string", "required": true},
+    {"key": "motions", "label": "审议议案", "type": "table", "required": true},
+    {"key": "voting_results", "label": "表决结果汇总", "type": "text", "required": true},
+    {"key": "independent_director_opinions", "label": "独立董事专项意见", "type": "text"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${meeting_no}决议公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、董事会会议召开情况",
+        "level": "H2",
+        "body": "${company_name}${meeting_no}于${notice_date}以书面、邮件等方式发出会议通知，于${meeting_date}以${meeting_method}方式${venue:+在${venue}}召开。本次会议应出席董事${should_attend}名，实际出席董事${actual_attend}名。会议由${chairman}主持。${supervisor_attend:+监事、高级管理人员${supervisor_attend}列席了本次会议。}本次会议的召集、召开符合《公司法》及《公司章程》的规定，会议合法有效。"
+      },
+      {
+        "heading": "二、议案审议及表决情况",
+        "level": "H2",
+        "body": "本次董事会会议经审议，形成如下决议：",
+        "table": {
+          "caption": "议案审议及表决情况",
+          "columns": ["序号", "议案名称", "表决结果（赞成/反对/弃权）", "是否通过"],
+          "rows_template": "${motions}"
+        }
+      },
+      {
+        "heading": "三、表决结果汇总",
+        "level": "H2",
+        "body": "${voting_results}"
+      },
+      {
+        "heading": "四、独立董事专项意见",
+        "level": "H2",
+        "body": "${independent_director_opinions}"
+      },
+      {
+        "heading": "五、备查文件",
+        "level": "H2",
+        "body": "1. 经与会董事签字确认的董事会决议；\n2. 独立董事专项意见；\n3. 其他相关文件。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "董事会", "决议"]}
+}

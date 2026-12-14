@@ -1,0 +1,116 @@
+{
+  "preset_id": "government-redhead",
+  "name_cn": "政务红头公文风格",
+  "name_en": "Government Red-header Document",
+  "description": "GB/T 9704-2012 党政机关公文格式，红头标题+仿宋正文+黑体一级标题+楷体二级标题",
+  "applicable_institutions": ["government", "soe", "judicial", "institution"],
+  "fonts": {
+    "red_header": {
+      "font": {"cn": "STXiaoBiaoSong", "en": "STXiaoBiaoSong"},
+      "size": 72,
+      "bold": true,
+      "color": "FF0000",
+      "align": "center",
+      "spaceAfter": 240
+    },
+    "doc_number": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 32,
+      "align": "center",
+      "color": "000000",
+      "spaceAfter": 480
+    },
+    "title": {
+      "font": {"cn": "STXiaoBiaoSong", "en": "STXiaoBiaoSong"},
+      "size": 52,
+      "bold": true,
+      "align": "center",
+      "color": "000000",
+      "spaceBefore": 240,
+      "spaceAfter": 480
+    },
+    "h1": {
+      "font": {"cn": "SimHei", "en": "SimHei"},
+      "size": 32,
+      "bold": true,
+      "color": "000000",
+      "indent": 640,
+      "spaceBefore": 240,
+      "spaceAfter": 120
+    },
+    "h2": {
+      "font": {"cn": "KaiTi", "en": "KaiTi"},
+      "size": 32,
+      "bold": true,
+      "color": "000000",
+      "indent": 640,
+      "spaceBefore": 180,
+      "spaceAfter": 120
+    },
+    "h3": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 32,
+      "bold": true,
+      "color": "000000",
+      "indent": 640
+    },
+    "body": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 32,
+      "color": "000000",
+      "align": "justify",
+      "indent": 640,
+      "lineSpacing": 560
+    },
+    "table_header": {
+      "font": {"cn": "SimHei", "en": "SimHei"},
+      "size": 24,
+      "bold": true,
+      "align": "center",
+      "color": "000000",
+      "bgColor": "D9D9D9"
+    },
+    "table_cell": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 21,
+      "align": "center",
+      "color": "000000"
+    },
+    "caption": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 21,
+      "italic": true,
+      "align": "center",
+      "color": "595959"
+    },
+    "signature": {
+      "font": {"cn": "FangSong", "en": "Times New Roman"},
+      "size": 32,
+      "align": "right",
+      "color": "000000",
+      "spaceBefore": 480
+    }
+  },
+  "page": {
+    "margin": {"top": 2098, "bottom": 1985, "left": 1588, "right": 1474},
+    "header_distance": 720,
+    "footer_distance": 720
+  },
+  "numbering": {
+    "h1_style": "chinese_ideograph",
+    "h1_format": "一、",
+    "h2_style": "chinese_paren",
+    "h2_format": "（一）",
+    "h3_style": "arabic_dot",
+    "h3_format": "1.",
+    "h4_style": "arabic_paren",
+    "h4_format": "（1）"
+  },
+  "red_line": {
+    "enabled": true,
+    "color": "FF0000",
+    "width": 12,
+    "space_before": 120,
+    "space_after": 240
+  }
+}

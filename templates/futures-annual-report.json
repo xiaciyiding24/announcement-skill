@@ -1,0 +1,100 @@
+{
+  "template_id": "futures-annual-report",
+  "institution_type": "futures",
+  "announcement_type": "annual-report",
+  "name_cn": "期货公司年度报告",
+  "name_en": "Futures Company Annual Report",
+  "description": "期货公司年度报告模板，依据证监会《期货公司监督管理办法》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《期货公司监督管理办法》",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "company_short", "label": "公司简称", "type": "string", "required": true},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "operating_income", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_assets", "label": "净资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_capital", "label": "净资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "risk_capital_reserve", "label": "风险资本准备", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_capital_ratio", "label": "净资本/风险资本准备比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "net_capital_to_net_assets", "label": "净资本/净资产比例", "type": "percentage", "unit": "%"},
+    {"key": "client_trading_volume", "label": "客户交易额", "type": "currency", "unit": "元"},
+    {"key": "client_margin_balance", "label": "客户保证金余额", "type": "currency", "unit": "元"},
+    {"key": "business_overview", "label": "业务概况", "type": "text", "required": true},
+    {"key": "risk_management_description", "label": "风险管理情况", "type": "text", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${uscc}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "公司简称：${company_short}  统一社会信用代码：${uscc}"
+    },
+    "sections": [
+      {
+        "heading": "一、公司简介",
+        "level": "H2",
+        "body": "1.公司全称：${company_name}\n2.公司简称：${company_short}\n3.统一社会信用代码：${uscc}\n4.报告期：${report_period}\n本报告依据证监会《期货公司监督管理办法》及相关规定编制。"
+      },
+      {
+        "heading": "二、主要财务数据",
+        "level": "H2",
+        "body": "报告期内公司主要财务数据如下：",
+        "subsections": [
+          {
+            "heading": "主要财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务数据（单位：元）",
+              "columns": ["项目", "本期金额", "上期金额", "同比变动"],
+              "rows": [
+                ["营业收入", "${operating_income}", "-", "-"],
+                ["净利润", "${net_profit}", "-", "-"],
+                ["总资产", "${total_assets}", "-", "-"],
+                ["净资产", "${net_assets}", "-", "-"],
+                ["客户交易额", "${client_trading_volume}", "-", "-"],
+                ["客户保证金余额", "${client_margin_balance}", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、风险监管指标",
+        "level": "H2",
+        "body": "报告期末公司风险监管指标如下：",
+        "subsections": [
+          {
+            "heading": "风险监管指标",
+            "level": "H3",
+            "table": {
+              "caption": "风险监管指标",
+              "columns": ["指标", "本期数", "监管要求"],
+              "rows": [
+                ["净资本", "${net_capital}元", "≥3000万元"],
+                ["风险资本准备", "${risk_capital_reserve}元", "-"],
+                ["净资本/风险资本准备", "${net_capital_ratio}%", "≥100%"],
+                ["净资本/净资产", "${net_capital_to_net_assets}%", "≥40%"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、业务概况",
+        "level": "H2",
+        "body": "${business_overview}"
+      },
+      {
+        "heading": "五、风险管理",
+        "level": "H2",
+        "body": "${risk_management_description}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["期货", "年报", "风险监管"]}
+}

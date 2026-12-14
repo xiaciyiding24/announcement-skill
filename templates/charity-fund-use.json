@@ -1,0 +1,66 @@
+{
+  "template_id": "charity-fund-use",
+  "institution_type": "charity",
+  "announcement_type": "fund-use",
+  "name_cn": "慈善资金使用情况公告",
+  "name_en": "Charity Fund Usage Announcement",
+  "description": "慈善组织定期公开资金收支及使用情况公告模板，含支出明细表",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国慈善法》第七十一条、第七十二条信息公开要求、《慈善组织信息公开办法》（民政部令第54号）",
+  "fields": [
+    {"key": "organization_name", "label": "组织全称", "type": "string", "required": true},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "reporting_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2026年第一季度 / 2026年1月1日至2026年3月31日"},
+    {"key": "beginning_balance", "label": "期初资金余额", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_income", "label": "本年度收入总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_expenditure", "label": "本年度支出总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "ending_balance", "label": "期末资金余额", "type": "currency", "unit": "元", "required": true},
+    {"key": "income_details", "label": "收入明细", "type": "text", "required": true, "placeholder": "如：定向捐赠XX元、公开募捐XX元、投资收益XX元等"},
+    {"key": "expenditure_details", "label": "支出明细", "type": "table", "required": true},
+    {"key": "major_projects_usage", "label": "主要使用项目情况", "type": "text", "required": true},
+    {"key": "audit_status", "label": "审计情况", "type": "text"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${organization_name}${reporting_period}慈善资金使用情况公告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${credit_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、资金收支概况",
+        "level": "H2",
+        "body": "报告期：${reporting_period}\n期初资金余额：${beginning_balance}元\n本年度收入总额：${total_income}元\n本年度支出总额：${total_expenditure}元\n期末资金余额：${ending_balance}元"
+      },
+      {
+        "heading": "二、收入明细",
+        "level": "H2",
+        "body": "${income_details}"
+      },
+      {
+        "heading": "三、支出明细",
+        "level": "H2",
+        "body": "本报告期支出明细如下：",
+        "subsections": [
+          {
+            "heading": "支出明细表",
+            "level": "H3",
+            "table": {
+              "caption": "支出明细表（${reporting_period}）",
+              "columns": ["项目", "金额（元）", "占比（%）", "用途"],
+              "rows_template": "${expenditure_details}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、主要使用项目情况",
+        "level": "H2",
+        "body": "${major_projects_usage}${audit_status:+\n\n审计情况：${audit_status}}"
+      }
+    ],
+    "signature": {
+      "text_template": "${organization_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["慈善", "资金使用", "信息公开"]}
+}

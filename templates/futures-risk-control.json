@@ -1,0 +1,70 @@
+{
+  "template_id": "futures-risk-control",
+  "institution_type": "futures",
+  "announcement_type": "risk-control-report",
+  "name_cn": "期货公司风险监管指标公告",
+  "name_en": "Futures Company Risk Control Indicators Announcement",
+  "description": "期货公司风险监管指标月度/季度报告模板，依据证监会《期货公司风险监管指标管理办法》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《期货公司风险监管指标管理办法》",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "company_short", "label": "公司简称", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2025年6月"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "net_capital", "label": "净资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "risk_capital_reserve", "label": "风险资本准备", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_capital_ratio", "label": "净资本/风险资本准备比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "net_capital_to_net_assets", "label": "净资本/净资产比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "current_ratio", "label": "流动比率", "type": "number", "unit": "倍", "required": true},
+    {"key": "debt_to_assets_ratio", "label": "资产负债率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "previous_net_capital", "label": "上期净资本", "type": "currency", "unit": "元"},
+    {"key": "previous_net_capital_ratio", "label": "上期净资本/风险资本准备比例", "type": "percentage", "unit": "%"},
+    {"key": "compliance_status", "label": "合规情况说明", "type": "text", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}风险监管指标公告", "level": "H1"},
+    "subtitle": {"text": "公司简称：${company_short}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "公司简称：${company_short}  报告期：${report_period}"
+    },
+    "sections": [
+      {
+        "heading": "一、风险监管指标",
+        "level": "H2",
+        "body": "报告期末公司风险监管指标如下：",
+        "subsections": [
+          {
+            "heading": "风险监管指标",
+            "level": "H3",
+            "table": {
+              "caption": "风险监管指标",
+              "columns": ["指标", "本期数", "上期数", "监管要求", "是否达标"],
+              "rows": [
+                ["净资本", "${net_capital}元", "${previous_net_capital}元", "≥3000万元", "-"],
+                ["风险资本准备", "${risk_capital_reserve}元", "-", "-", "-"],
+                ["净资本/风险资本准备", "${net_capital_ratio}%", "${previous_net_capital_ratio}%", "≥100%", "-"],
+                ["净资本/净资产", "${net_capital_to_net_assets}%", "-", "≥40%", "-"],
+                ["流动比率", "${current_ratio}倍", "-", "≥1", "-"],
+                ["资产负债率", "${debt_to_assets_ratio}%", "-", "≤85%", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、指标变动分析",
+        "level": "H2",
+        "body": "1.净资本变动：本期净资本${net_capital}元，上期${previous_net_capital}元，变动${net_capital} - ${previous_net_capital}元。\n2.净资本/风险资本准备比例变动：本期${net_capital_ratio}%，上期${previous_net_capital_ratio}%，变动${net_capital_ratio} - ${previous_net_capital_ratio}个百分点。\n3.主要变动原因分析详见公司风险管理报告。"
+      },
+      {
+        "heading": "三、合规情况",
+        "level": "H2",
+        "body": "${compliance_status}\n\n报告期内，公司各项风险监管指标均符合证监会《期货公司风险监管指标管理办法》的监管要求。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["期货", "风险监管", "月度报告"]}
+}

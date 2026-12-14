@@ -1,0 +1,60 @@
+# announcement-skill v1.5.1 Python 依赖
+# ======================================
+# 三层依赖，按需安装（逐层单独给命令，pip 没有"只装某一层"的开关）：
+#
+#   第1层 核心（公告/合同生成、审核、库管理，纯 Python 即可）
+#     pip install requests>=2.28.0 beautifulsoup4>=4.12.0 lxml>=4.9.0 \
+#                 "python-docx>=0.8.11" "openpyxl>=3.1.0"
+#
+#   第2层 PDF/OCR（脚本内部用 subprocess 调系统 Python 3.11，见 references/ocr-pipeline.md）
+#     <SYS_PY311> -m pip install "PyMuPDF>=1.23.0" "pdfplumber>=0.10.0" \
+#                 "paddleocr>=2.8.0" "pytesseract>=0.3.10" "Pillow>=10.0.0" \
+#                 "playwright>=1.40.0"
+#     playwright 装完还需下载浏览器内核：<SYS_PY311> -m playwright install chromium
+#
+#   第3层 云端增强（需 API Key，不装也能跑完整流程）
+#     pip install "openai>=1.0.0"     # httpx 由 openai SDK 自动带入
+#
+#   MCP Server 运行时（只有 scripts/mcp_server.py 需要，其余脚本不需要）
+#     pip install "mcp>=1.0.0"
+#     没装也能自检：python scripts/mcp_server.py check 会列出 24 个工具与依赖状态；
+#     但直接启动服务会打印安装提示并以退出码 2 结束（不提供 stdio 服务）。
+#
+# 一次装齐第1+2层（第3层在文件里是注释状态，需要时取消注释或单独执行上面的命令）：
+#   pip install -r requirements.txt
+# 国内镜像加速：
+#   pip install -r requirements.txt --extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# 注意：第2层装到默认 Python 上也能 import，但 parse_pdf.py / ocr_image.py 的
+# 调用约定是系统 Python 3.11（ANNOUNCEMENT_SYS_PY311），paddleocr 对更新版本
+# 的 Python 常常没有可用的轮子。
+
+# ============================================================
+# 第1层：核心公告生成 / 搜索 / 爬取 / 库管理（默认 Python）
+# ============================================================
+requests>=2.28.0          # HTTP 请求（政策文件库检索、公告网页抓取）
+beautifulsoup4>=4.12.0    # HTML 解析
+lxml>=4.9.0               # 高性能 HTML 解析器后端
+python-docx>=0.8.11       # Markdown → Word 转换
+openpyxl>=3.1.0           # Excel 索引表导出
+
+# ============================================================
+# 第2层：PDF 解析 / OCR / HTML→PDF 渲染（建议系统 Python 3.11）
+# ============================================================
+PyMuPDF>=1.23.0           # PDF 文本层解析 (import fitz)
+pdfplumber>=0.10.0        # PDF 表格提取
+paddleocr>=2.8.0          # 中文 OCR 主力引擎
+pytesseract>=0.3.10       # 英文 OCR 兜底
+Pillow>=10.0.0            # 图像处理（OCR 预处理/验证）
+playwright>=1.40.0        # HTML→PDF 浏览器渲染（非 OCR，与上一层一起装）
+
+# ============================================================
+# 第3层：可选增强（需 API Key，核心功能不依赖）
+# ============================================================
+# openai>=1.0.0           # GPT-4o Vision OCR 兜底（需 OPENAI_API_KEY）
+# httpx>=0.25.0           # openai SDK 底层依赖，通常无需显式安装
+
+# ============================================================
+# MCP Server 运行时（不进 -r 默认安装，对应 pyproject 的 mcp 分组）
+# ============================================================
+# mcp>=1.0.0              # scripts/mcp_server.py 的 FastMCP 服务端

@@ -1,0 +1,68 @@
+{
+  "template_id": "fund-private-filing",
+  "institution_type": "fund-private",
+  "announcement_type": "filing-announcement",
+  "name_cn": "私募基金备案信息公告",
+  "name_en": "Private Fund Filing Announcement",
+  "description": "私募基金在中国证券投资基金业协会完成备案后的信息公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "中国证券投资基金业协会《私募投资基金备案须知》",
+  "fields": [
+    {"key": "fund_name", "label": "基金名称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金编号", "type": "string", "required": true},
+    {"key": "manager_name", "label": "管理人名称", "type": "string", "required": true},
+    {"key": "manager_registration_code", "label": "管理人登记编号", "type": "string", "required": true},
+    {"key": "fund_type", "label": "基金类型", "type": "enum", "required": true, "options": ["私募证券投资基金", "私募股权投资基金", "创业投资基金", "其他私募投资基金", "私募资产配置基金"]},
+    {"key": "fund_structure", "label": "基金组织形式", "type": "enum", "required": true, "options": ["契约型", "公司型", "合伙型"]},
+    {"key": "establishment_date", "label": "成立日期", "type": "date", "required": true},
+    {"key": "filing_date", "label": "备案日期", "type": "date", "required": true},
+    {"key": "raising_scale", "label": "募集规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "investor_count", "label": "投资者人数", "type": "number", "unit": "人", "required": true},
+    {"key": "custodian", "label": "托管人", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_name}备案信息公告", "level": "H1"},
+    "subtitle": {"text": "基金编号：${fund_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、基金基本信息",
+        "level": "H2",
+        "body": "1.基金名称：${fund_name}\n2.基金编号：${fund_code}\n3.基金类型：${fund_type}\n4.基金组织形式：${fund_structure}\n5.成立日期：${establishment_date}\n6.备案日期：${filing_date}\n7.募集规模：${raising_scale}元\n8.投资者人数：${investor_count}人",
+        "subsections": [
+          {
+            "heading": "基金基本信息表",
+            "level": "H3",
+            "table": {
+              "caption": "基金基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金名称", "${fund_name}"],
+                ["基金编号", "${fund_code}"],
+                ["基金类型", "${fund_type}"],
+                ["基金组织形式", "${fund_structure}"],
+                ["成立日期", "${establishment_date}"],
+                ["备案日期", "${filing_date}"],
+                ["募集规模", "${raising_scale}元"],
+                ["投资者人数", "${investor_count}人"],
+                ["托管人", "${custodian}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、管理人信息",
+        "level": "H2",
+        "body": "1.管理人名称：${manager_name}\n2.管理人登记编号：${manager_registration_code}\n\n管理人为本基金依法登记的私募基金管理人，已在中国证券投资基金业协会完成管理人登记。管理人将按照《私募投资基金监督管理暂行办法》及基金合同约定，勤勉尽责履行管理人职责。"
+      },
+      {
+        "heading": "三、备案情况",
+        "level": "H2",
+        "body": "本基金已于${filing_date}在中国证券投资基金业协会完成备案，备案编号：${fund_code}。\n\n备案信息可通过中国证券投资基金业协会官方网站（https://www.amac.org.cn/）私募基金产品公示板块查询。\n\n特别提示：中国证券投资基金业协会为私募基金办理备案不构成对私募基金管理人投资能力的认可，亦不构成对基金财产安全的保证。投资者应当理性判断并自行承担投资风险。"
+      }
+    ],
+    "signature": {"text_template": "管理人：${manager_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["私募基金", "备案", "中基协"]}
+}

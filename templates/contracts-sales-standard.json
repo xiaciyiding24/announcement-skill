@@ -1,0 +1,158 @@
+{
+  "template_id": "contract-sales-standard",
+  "contract_type": "sales",
+  "name_cn": "销售合同",
+  "name_en": "Sales Contract",
+  "description": "适用于企业间产品销售交易的标准合同模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国民法典》合同编",
+  "fields": [
+    {
+      "key": "seller_name",
+      "label": "卖方名称",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "seller_address",
+      "label": "卖方地址",
+      "type": "address",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "seller_contact",
+      "label": "卖方联系人",
+      "type": "string",
+      "required": true,
+      "party": "party_a"
+    },
+    {
+      "key": "buyer_name",
+      "label": "买方名称",
+      "type": "string",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "buyer_address",
+      "label": "买方地址",
+      "type": "address",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "buyer_contact",
+      "label": "买方联系人",
+      "type": "string",
+      "required": true,
+      "party": "party_b"
+    },
+    {
+      "key": "product_description",
+      "label": "产品描述",
+      "type": "text",
+      "required": true,
+      "help": "产品名称、规格、型号、数量等"
+    },
+    {
+      "key": "total_amount",
+      "label": "合同总金额",
+      "type": "currency",
+      "required": true,
+      "unit": "元"
+    },
+    {
+      "key": "total_amount_cn",
+      "label": "合同金额（大写）",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "tax_rate",
+      "label": "税率",
+      "type": "percentage",
+      "default": 13
+    },
+    {
+      "key": "payment_terms",
+      "label": "付款条件",
+      "type": "enum",
+      "required": true,
+      "options": ["预付款", "货到付款", "分期付款", "月结30天", "月结60天"],
+      "default": "货到付款"
+    },
+    {
+      "key": "delivery_date",
+      "label": "交货日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "delivery_location",
+      "label": "交货地点",
+      "type": "address",
+      "required": true
+    },
+    {
+      "key": "warranty_period",
+      "label": "质保期",
+      "type": "string",
+      "default": "12个月"
+    },
+    {
+      "key": "dispute_resolution",
+      "label": "争议解决方式",
+      "type": "enum",
+      "required": true,
+      "options": ["协商解决", "提交仲裁", "向法院起诉"],
+      "default": "协商解决"
+    },
+    {
+      "key": "sign_date",
+      "label": "签订日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "clauses": {
+    "preamble": "甲乙双方经友好协商，根据《中华人民共和国民法典》及相关法律法规，本着平等互利、诚实信用的原则，就甲方向乙方销售以下产品事宜达成一致，特订立本合同。",
+    "definitions": "1.1 \"产品\"是指本合同附件一所列的销售物品。\n1.2 \"交货\"是指甲方将产品交付给乙方或其指定收货人的行为。\n1.3 \"验收\"是指乙方按照本合同约定的标准对产品进行检验并确认合格的过程。",
+    "subject_matter": "2.1 甲方向乙方销售以下产品：\n${product_description}\n2.2 产品的规格、型号、数量、单价详见附件一《产品清单》。",
+    "price_payment": "3.1 合同总金额：人民币${total_amount}元（大写：${total_amount_cn}）。\n3.2 上述价格为含税价格，税率${tax_rate}%。\n3.3 付款条件：${payment_terms}。\n3.4 乙方应按时足额支付货款。\n3.5 甲方应在收到货款后 5 个工作日内开具等额增值税发票。",
+    "delivery": "4.1 交货时间：${delivery_date}。\n4.2 交货地点：${delivery_location}。\n4.3 甲方负责将产品运送至交货地点，运费由甲方承担。\n4.4 产品毁损灭失的风险，自乙方签收后转移至乙方。",
+    "acceptance": "5.1 乙方应在收货后 7 个工作日内完成验收。\n5.2 验收标准：按照合同约定的规格、型号、数量及产品标准执行。\n5.3 验收合格后，乙方应签署《验收确认书》。\n5.4 如验收不合格，乙方有权拒收并要求甲方在 5 个工作日内更换。",
+    "warranty": "6.1 质保期：自验收合格之日起${warranty_period}。\n6.2 质保期内，甲方应对产品质量问题负责免费维修或更换。\n6.3 质保期内，甲方应在接到乙方通知后 24 小时内响应。",
+    "liability": "7.1 甲方逾期交货的，每逾期一日，应向乙方支付合同总金额 0.05% 的违约金。\n7.2 乙方逾期付款的，每逾期一日，应向甲方支付逾期金额 0.05% 的违约金。\n7.3 任何一方违约给对方造成损失的，违约方应赔偿守约方的实际损失。",
+    "confidentiality": "8.1 双方应对本合同的内容及履行过程中获悉的对方商业秘密严格保密。\n8.2 保密期限：本合同终止后 2 年内。",
+    "intellectual_property": "9.1 甲方保证其销售的产品不侵犯任何第三方的知识产权。\n9.2 如因产品知识产权纠纷导致乙方损失，甲方应承担全部赔偿责任。",
+    "termination": "10.1 经双方协商一致，可以解除本合同。\n10.2 一方严重违约，经催告后 15 日内仍未纠正的，守约方有权解除合同。\n10.3 因不可抗力致使合同目的不能实现的，双方均可解除合同。",
+    "dispute": "11.1 因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。\n11.2 协商不成的，${dispute_resolution}。",
+    "force_majeure": "12.1 因不可抗力导致本合同不能履行或不能完全履行的，遭受不可抗力的一方不承担违约责任。\n12.2 不可抗力是指不能预见、不能避免并不能克服的客观情况。\n12.3 遭受不可抗力的一方应在 5 日内书面通知对方。",
+    "miscellaneous": "13.1 本合同一式两份，甲乙双方各执一份，具有同等法律效力。\n13.2 本合同自双方签字（或盖章）之日起生效。\n13.3 本合同未尽事宜，双方可另行签订补充协议。",
+    "signatures": "卖方（甲方）盖章：\n法定代表人/授权代表（签字）：\n日期：${sign_date}\n\n买方（乙方）盖章：\n法定代表人/授权代表（签字）：\n日期：${sign_date}"
+  },
+  "required_clauses": [
+    "subject_matter",
+    "price_payment",
+    "delivery",
+    "acceptance",
+    "liability",
+    "dispute",
+    "signatures"
+  ],
+  "risk_checks": [
+    "missing_penalty_clause",
+    "vague_delivery_terms",
+    "no_termination_right",
+    "missing_warranty",
+    "payment_without_invoice"
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-08-08",
+    "source": "manual",
+    "tags": ["销售", "产品", "买卖"]
+  }
+}

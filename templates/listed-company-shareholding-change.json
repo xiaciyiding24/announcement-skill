@@ -1,0 +1,66 @@
+{
+  "template_id": "listed-company-shareholding-change",
+  "institution_type": "listed-company",
+  "announcement_type": "shareholding-change",
+  "name_cn": "股东增减持公告",
+  "name_en": "Shareholding Change Announcement",
+  "description": "上市公司股东及董监高增减持股份公告模板，含变动人基本情况、变动情况说明及变动后持股情况",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及证监会《上市公司收购管理办法》《上市公司股东、董监高减持股份的若干规定》及沪深北交易所股票上市规则",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "changer_name", "label": "变动人名称", "type": "string", "required": true},
+    {"key": "changer_identity", "label": "变动人身份", "type": "enum", "required": true, "options": ["持股5%以上股东", "控股股东", "实际控制人", "董事", "监事", "高级管理人员"]},
+    {"key": "change_method", "label": "变动方式", "type": "enum", "required": true, "options": ["增持", "减持", "被动稀释"]},
+    {"key": "change_period", "label": "变动期间", "type": "date_range", "required": true},
+    {"key": "change_shares", "label": "变动股数", "type": "number", "required": true, "unit": "股"},
+    {"key": "change_ratio", "label": "变动比例", "type": "percentage", "required": true, "unit": "%"},
+    {"key": "change_price_range", "label": "变动价格区间", "type": "string", "placeholder": "如：6.50-7.20元/股"},
+    {"key": "total_change_amount", "label": "变动总金额", "type": "currency", "unit": "元"},
+    {"key": "shares_after_change", "label": "变动后持股数", "type": "number", "required": true, "unit": "股"},
+    {"key": "ratio_after_change", "label": "变动后持股比例", "type": "percentage", "required": true, "unit": "%"},
+    {"key": "change_detail", "label": "变动明细", "type": "table"},
+    {"key": "other_explanation", "label": "其他说明", "type": "text"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于股东${change_method}股份的公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司及董事会全体成员保证公告内容真实、准确和完整，没有虚假记载、误导性陈述或者重大遗漏。"
+    },
+    "sections": [
+      {
+        "heading": "一、变动人基本情况",
+        "level": "H2",
+        "body": "变动人名称：${changer_name}\n变动人身份：${changer_identity}\n变动方式：${change_method}"
+      },
+      {
+        "heading": "二、变动情况说明",
+        "level": "H2",
+        "body": "${changer_name}于${change_period}期间，通过${change_method}方式变动公司股份。本次变动股数${change_shares}股，变动比例${change_ratio}%，变动价格区间${change_price_range}，变动总金额${total_change_amount}元。",
+        "table": {
+          "caption": "股份变动明细表",
+          "columns": ["变动日期", "变动方式", "变动股数（股）", "变动价格（元/股）", "变动比例（%）"],
+          "rows_template": "${change_detail}"
+        }
+      },
+      {
+        "heading": "三、变动后持股情况",
+        "level": "H2",
+        "body": "本次变动后，${changer_name}持有公司股份${shares_after_change}股，占公司总股本的${ratio_after_change}%。"
+      },
+      {
+        "heading": "四、其他说明",
+        "level": "H2",
+        "body": "${other_explanation}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "股东", "增减持", "股份变动"]}
+}

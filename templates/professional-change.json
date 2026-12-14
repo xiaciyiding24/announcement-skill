@@ -1,0 +1,59 @@
+{
+  "template_id": "professional-change",
+  "institution_type": "professional",
+  "announcement_type": "change",
+  "name_cn": "专业机构变更公告",
+  "name_en": "Professional Firm Change Announcement",
+  "description": "律师事务所、会计师事务所、评估机构、咨询机构等专业服务机构重要事项变更公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "本机构《章程》/《合伙协议》及相关行业主管部门关于机构变更信息公示的规定",
+  "fields": [
+    {"key": "firm_name", "label": "机构全称", "type": "string", "required": true, "placeholder": "如：XX律师事务所 / XX会计师事务所"},
+    {"key": "credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "firm_type", "label": "机构类型", "type": "enum", "required": true, "options": ["律师事务所", "会计师事务所", "资产评估机构", "税务师事务所", "造价咨询机构", "管理咨询机构", "其他"]},
+    {"key": "change_item", "label": "变更事项", "type": "enum", "required": true, "options": ["名称变更", "住所变更", "法定代表人/执行事务合伙人变更", "经营范围变更", "注册资本变更", "股权/合伙结构变更", "执业资质变更"]},
+    {"key": "change_before", "label": "变更前内容", "type": "text", "required": true},
+    {"key": "change_after", "label": "变更后内容", "type": "text", "required": true},
+    {"key": "change_reason", "label": "变更原因", "type": "text"},
+    {"key": "approval_authority", "label": "批准机关", "type": "string", "placeholder": "如：XX市司法局 / XX市财政局"},
+    {"key": "approval_date", "label": "批准日期", "type": "date"},
+    {"key": "change_date", "label": "变更日期", "type": "date", "required": true},
+    {"key": "impact_on_clients", "label": "对客户影响说明", "type": "text", "required": true},
+    {"key": "business_continuity", "label": "业务连续性说明", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "contact_address", "label": "联系地址", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${firm_name}关于${change_item}的公告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${credit_code}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、变更事项概述",
+        "level": "H2",
+        "body": "机构全称：${firm_name}\n机构类型：${firm_type}\n变更事项：${change_item}\n变更日期：${change_date}${approval_authority:+\n批准机关：${approval_authority}}${approval_date:+\n批准日期：${approval_date}}${change_reason:+\n变更原因：${change_reason}}"
+      },
+      {
+        "heading": "二、变更详情",
+        "level": "H2",
+        "body": "变更前：${change_before}\n\n变更后：${change_after}"
+      },
+      {
+        "heading": "三、对客户影响",
+        "level": "H2",
+        "body": "${impact_on_clients}${business_continuity:+\n\n业务连续性说明：${business_continuity}}"
+      },
+      {
+        "heading": "四、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}${contact_address:+\n联系地址：${contact_address}}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${firm_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["专业机构", "变更", "信息公示"]}
+}

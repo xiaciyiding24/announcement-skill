@@ -1,0 +1,74 @@
+{
+  "template_id": "listed-company-prospectus",
+  "institution_type": "listed-company",
+  "announcement_type": "prospectus",
+  "name_cn": "招股说明书公告",
+  "name_en": "Prospectus Announcement",
+  "description": "首次公开发行股票招股说明书摘要公告模板，含发行概况、发行方式、发行价格及募集资金用途等",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及证监会《首次公开发行股票并上市管理办法》《证券发行与承销管理办法》及沪深北交易所股票上市规则",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "sponsor", "label": "保荐机构（主承销商）", "type": "string", "required": true},
+    {"key": "issue_shares", "label": "发行股数", "type": "number", "required": true, "unit": "股"},
+    {"key": "issue_price", "label": "发行价格", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "pe_ratio", "label": "发行市盈率", "type": "number", "unit": "倍", "required": true},
+    {"key": "total_fundraising", "label": "募资总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "fundraising_use", "label": "募集资金用途", "type": "table", "required": true},
+    {"key": "issue_date", "label": "发行日期", "type": "date", "required": true},
+    {"key": "listing_date", "label": "上市日期", "type": "date", "required": true},
+    {"key": "issue_method", "label": "发行方式", "type": "string", "required": true},
+    {"key": "risk_factors", "label": "风险因素", "type": "text", "required": true},
+    {"key": "issuer_brief", "label": "发行人基本情况", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}首次公开发行股票招股说明书摘要公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  保荐机构（主承销商）：${sponsor}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "发行人及全体董事、监事、高级管理人员承诺招股说明书及其摘要不存在虚假记载、误导性陈述或重大遗漏，并对其真实性、准确性、完整性承担个别和连带的法律责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、发行概况",
+        "level": "H2",
+        "body": "发行人：${company_name}\n保荐机构（主承销商）：${sponsor}\n发行股数：${issue_shares}股\n发行价格：${issue_price}元/股\n募资总额：${total_fundraising}元\n发行方式：${issue_method}\n发行日期：${issue_date}\n上市日期：${listing_date}"
+      },
+      {
+        "heading": "二、发行方式与发行数量",
+        "level": "H2",
+        "body": "本次发行采用${issue_method}方式，发行股数为${issue_shares}股，发行价格为${issue_price}元/股。"
+      },
+      {
+        "heading": "三、发行价格",
+        "level": "H2",
+        "body": "本次发行价格为${issue_price}元/股，对应的发行市盈率为${pe_ratio}倍。"
+      },
+      {
+        "heading": "四、募集资金用途",
+        "level": "H2",
+        "body": "本次发行募集资金总额${total_fundraising}元，扣除发行费用后，募集资金净额将用于以下项目：",
+        "table": {
+          "caption": "募集资金用途表",
+          "columns": ["序号", "募集资金投资项目", "投资总额（元）", "拟用募集资金投入（元）"],
+          "rows_template": "${fundraising_use}"
+        }
+      },
+      {
+        "heading": "五、发行人基本情况",
+        "level": "H2",
+        "body": "${issuer_brief}"
+      },
+      {
+        "heading": "六、风险因素",
+        "level": "H2",
+        "body": "投资者在评价发行人本次发行时，除招股说明书提供的其他各项资料外，应特别认真考虑下述各项风险因素：\n${risk_factors}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "招股说明书", "IPO", "首次公开发行"]}
+}

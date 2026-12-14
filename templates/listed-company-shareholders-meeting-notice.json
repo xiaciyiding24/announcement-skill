@@ -1,0 +1,82 @@
+{
+  "template_id": "listed-company-shareholders-meeting-notice",
+  "institution_type": "listed-company",
+  "announcement_type": "shareholders-meeting-notice",
+  "name_cn": "召开股东大会通知",
+  "name_en": "Shareholders Meeting Notice",
+  "description": "上市公司召开股东大会通知公告模板，含会议时间、地点、议程、股权登记日及网络投票安排",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》《上市公司股东大会规则》及沪深北交易所股票上市规则、《公司章程》",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "meeting_type", "label": "股东大会类型", "type": "enum", "required": true, "options": ["年度股东大会", "临时股东大会"], "default": "年度股东大会"},
+    {"key": "meeting_no", "label": "届次", "type": "string", "required": true},
+    {"key": "meeting_date", "label": "现场会议召开日期", "type": "date", "required": true},
+    {"key": "meeting_time", "label": "现场会议召开时间", "type": "string", "required": true, "placeholder": "如：上午 9:30"},
+    {"key": "venue", "label": "现场会议地点", "type": "string", "required": true},
+    {"key": "network_voting", "label": "网络投票方式", "type": "enum", "options": ["上交所网络投票系统", "深交所网络投票系统", "北交所网络投票系统", "无"], "required": true},
+    {"key": "voting_period", "label": "网络投票时间", "type": "text"},
+    {"key": "equity_record_date", "label": "股权登记日", "type": "date", "required": true},
+    {"key": "agenda", "label": "审议事项", "type": "table", "required": true},
+    {"key": "special_shareholders_motions", "label": "股东特别决议议案", "type": "text"},
+    {"key": "cumulative_voting_motions", "label": "累积投票议案", "type": "text"},
+    {"key": "hearing_shareholders_motions", "label": "需听取的议案", "type": "text"},
+    {"key": "attendee_requirements", "label": "出席对象", "type": "text"},
+    {"key": "registration_method", "label": "登记方式", "type": "text", "required": true},
+    {"key": "registration_date", "label": "登记时间", "type": "date_range", "required": true},
+    {"key": "contact_person", "label": "联系人", "type": "string"},
+    {"key": "contact_phone", "label": "联系电话", "type": "string"},
+    {"key": "contact_address", "label": "联系地址", "type": "string"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于召开${meeting_type}的通知", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、会议召开基本情况",
+        "level": "H2",
+        "body": "1.股东大会届次：${meeting_type}（${meeting_no}）\n2.会议召集人：公司董事会\n3.会议召开的合法合规性：本次股东大会的召开符合《公司法》《公司章程》等规定。\n4.现场会议召开的日期、时间和地点：\n  日期：${meeting_date}\n  时间：${meeting_time}\n  地点：${venue}\n5.网络投票的系统、起止日期和投票时间：\n  网络投票系统：${network_voting}\n  网络投票时间：${voting_period}"
+      },
+      {
+        "heading": "二、会议审议事项",
+        "level": "H2",
+        "body": "本次股东大会审议如下议案：",
+        "table": {
+          "caption": "本次股东大会审议议案",
+          "columns": ["序号", "议案名称", "是否特别决议", "是否累积投票", "听取议案"],
+          "rows_template": "${agenda}"
+        },
+        "subsections": [
+          {"heading": "需特别决议通过的议案", "level": "H3", "body": "${special_shareholders_motions}"},
+          {"heading": "累积投票议案", "level": "H3", "body": "${cumulative_voting_motions}"},
+          {"heading": "需听取的议案", "level": "H3", "body": "${hearing_shareholders_motions}"}
+        ]
+      },
+      {
+        "heading": "三、会议出席对象",
+        "level": "H2",
+        "body": "${attendee_requirements}\n\n股权登记日：${equity_record_date}。截至${equity_record_date}下午收市后在中国证券登记结算有限责任公司上海/深圳分公司登记在册的公司股东有权出席本次股东大会。"
+      },
+      {
+        "heading": "四、会议登记方法",
+        "level": "H2",
+        "body": "1.登记方式：${registration_method}\n2.登记时间：${registration_date}\n3.登记地点及联系方式：\n  联系人：${contact_person}\n  联系电话：${contact_phone}\n  联系地址：${contact_address}"
+      },
+      {
+        "heading": "五、其他事项",
+        "level": "H2",
+        "body": "1.会期半天，与会股东或其委托代理人食宿及交通费自理。\n2.会议联系方式详见上文。\n3.请出席会议的股东提前半小时到达会议地点。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "股东大会", "通知"]}
+}

@@ -1,0 +1,110 @@
+{
+  "template_id": "insurance-annual-report",
+  "institution_type": "insurance",
+  "announcement_type": "annual-report",
+  "name_cn": "保险公司年度报告",
+  "name_en": "Insurance Company Annual Report",
+  "description": "保险公司年度信息披露报告模板，依据银保监会《保险公司信息披露管理办法》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "银保监会《保险公司信息披露管理办法》",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "company_short", "label": "公司简称", "type": "string", "required": true},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true},
+    {"key": "original_premium_income", "label": "原保险保费收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "claims_paid", "label": "赔付支出", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_assets", "label": "净资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "solvency_adequacy_ratio", "label": "偿付能力充足率", "type": "percentage", "unit": "%"},
+    {"key": "comprehensive_solvency_ratio", "label": "综合偿付能力充足率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "core_solvency_ratio", "label": "核心偿付能力充足率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "risk_comprehensive_rating", "label": "风险综合评级", "type": "enum", "required": true, "options": ["A类", "B类", "C类", "D类"]},
+    {"key": "investment_income", "label": "投资收益", "type": "currency", "unit": "元"},
+    {"key": "insurance_business_income", "label": "保险业务收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_revenue", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "risk_management_description", "label": "风险管理情况说明", "type": "text", "required": true},
+    {"key": "related_party_transactions", "label": "关联交易情况", "type": "text", "required": true},
+    {"key": "major_events", "label": "重大事项", "type": "text"}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${uscc}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "公司简称：${company_short}  统一社会信用代码：${uscc}"
+    },
+    "sections": [
+      {
+        "heading": "一、公司简介",
+        "level": "H2",
+        "body": "1.公司全称：${company_name}\n2.公司简称：${company_short}\n3.统一社会信用代码：${uscc}\n4.报告期：${report_period}\n本报告依据银保监会《保险公司信息披露管理办法》及相关规定编制，旨在披露本公司的财务状况、经营成果、偿付能力及风险管理情况。"
+      },
+      {
+        "heading": "二、主要会计数据",
+        "level": "H2",
+        "body": "报告期内公司主要会计数据如下表所示：",
+        "subsections": [
+          {
+            "heading": "主要财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要会计数据及财务指标（单位：元）",
+              "columns": ["项目", "本期金额", "上期金额", "同比变动"],
+              "rows": [
+                ["营业收入", "${total_revenue}", "-", "-"],
+                ["保险业务收入", "${insurance_business_income}", "-", "-"],
+                ["原保险保费收入", "${original_premium_income}", "-", "-"],
+                ["赔付支出", "${claims_paid}", "-", "-"],
+                ["投资收益", "${investment_income}", "-", "-"],
+                ["净利润", "${net_profit}", "-", "-"],
+                ["总资产", "${total_assets}", "-", "-"],
+                ["净资产", "${net_assets}", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、偿付能力状况",
+        "level": "H2",
+        "body": "报告期末，公司偿付能力充足率指标如下：",
+        "subsections": [
+          {
+            "heading": "偿付能力指标",
+            "level": "H3",
+            "table": {
+              "caption": "偿付能力指标",
+              "columns": ["指标", "本期数", "上期数", "监管要求"],
+              "rows": [
+                ["核心偿付能力充足率", "${core_solvency_ratio}%", "-", "≥50%"],
+                ["综合偿付能力充足率", "${comprehensive_solvency_ratio}%", "-", "≥100%"],
+                ["风险综合评级", "${risk_comprehensive_rating}", "-", "B类及以上"],
+                ["偿付能力充足率", "${solvency_adequacy_ratio}%", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "四、风险管理",
+        "level": "H2",
+        "body": "${risk_management_description}"
+      },
+      {
+        "heading": "五、关联交易",
+        "level": "H2",
+        "body": "${related_party_transactions}"
+      },
+      {
+        "heading": "六、重大事项",
+        "level": "H2",
+        "body": "${major_events}"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["保险", "年报", "偿付能力"]}
+}

@@ -1,0 +1,126 @@
+{
+  "template_id": "bank-annual-report",
+  "institution_type": "bank",
+  "announcement_type": "annual-report",
+  "name_cn": "银行年度报告",
+  "name_en": "Bank Annual Report",
+  "description": "银行年度报告模板，依据《商业银行信息披露办法》及银保监会相关要求",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "银保监会《商业银行信息披露办法》《商业银行资本管理办法（试行）》",
+  "fields": [
+    {"key": "bank_name", "label": "银行名称", "type": "string", "required": true},
+    {"key": "bank_short", "label": "银行简称", "type": "string", "required": true},
+    {"key": "bank_type", "label": "银行类型", "type": "enum", "required": true, "options": ["政策性银行", "国有大型银行", "股份制银行", "城市商业银行", "农村商业银行", "农村信用合作社", "民营银行", "外资法人银行"]},
+    {"key": "uscc", "label": "统一社会信用代码", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true},
+    {"key": "board_chairman", "label": "董事长", "type": "string", "required": true},
+    {"key": "president", "label": "行长", "type": "string", "required": true},
+    {"key": "audit_institution", "label": "审计机构", "type": "string", "required": true},
+    {"key": "audit_opinion", "label": "审计意见", "type": "enum", "required": true, "options": ["标准无保留意见", "带强调事项段的无保留意见", "保留意见", "无法表示意见", "否定意见"]},
+    {"key": "total_assets", "label": "资产总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_liabilities", "label": "负债总额", "type": "currency", "unit": "元", "required": true},
+    {"key": "deposits_balance", "label": "存款余额", "type": "currency", "unit": "元", "required": true},
+    {"key": "loans_balance", "label": "贷款余额", "type": "currency", "unit": "元", "required": true},
+    {"key": "operating_income", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "npl_ratio", "label": "不良贷款率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "provision_coverage", "label": "拨备覆盖率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "capital_adequacy_ratio", "label": "资本充足率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "tier1_capital_ratio", "label": "一级资本充足率", "type": "percentage", "unit": "%"},
+    {"key": "core_tier1_capital_ratio", "label": "核心一级资本充足率", "type": "percentage", "unit": "%"},
+    {"key": "leverage_ratio", "label": "杠杆率", "type": "percentage", "unit": "%"},
+    {"key": "liquidity_ratio", "label": "流动性比例", "type": "percentage", "unit": "%"},
+    {"key": "liquidity_coverage_ratio", "label": "流动性覆盖率（LCR）", "type": "percentage", "unit": "%"},
+    {"key": "loan_to_deposit_ratio", "label": "存贷比", "type": "percentage", "unit": "%"},
+    {"key": "roa", "label": "资产回报率（ROA）", "type": "percentage", "unit": "%"},
+    {"key": "roe", "label": "净资产收益率（ROE）", "type": "percentage", "unit": "%"},
+    {"key": "cost_to_income_ratio", "label": "成本收入比", "type": "percentage", "unit": "%"},
+    {"key": "business_review", "label": "经营情况回顾", "type": "text", "required": true},
+    {"key": "risk_management", "label": "风险管理情况", "type": "text", "required": true},
+    {"key": "branch_count", "label": "分支机构数量", "type": "number", "unit": "家"},
+    {"key": "employee_count", "label": "员工人数", "type": "number", "unit": "人"}
+  ],
+  "structure": {
+    "title": {"text": "${bank_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "统一社会信用代码：${uscc}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "第一节 重要提示",
+        "level": "H2",
+        "body": "本行董事会及全体董事保证本年度报告内容真实、准确、完整，不存在虚假记载、误导性陈述或重大遗漏，并承担个别和连带的法律责任。\n\n经${audit_institution}审计，本行${report_period}年度财务报告为${audit_opinion}。"
+      },
+      {
+        "heading": "第二节 银行基本情况",
+        "level": "H2",
+        "body": "银行名称：${bank_name}\n简称：${bank_short}\n类型：${bank_type}\n统一社会信用代码：${uscc}\n董事长：${board_chairman}\n行长：${president}\n报告期：${report_period}\n披露日期：${publish_date}\n分支机构数量：${branch_count}家\n员工人数：${employee_count}人"
+      },
+      {
+        "heading": "第三节 主要会计数据和财务指标",
+        "level": "H2",
+        "body": "本行报告期末主要会计数据及财务指标如下：",
+        "subsections": [
+          {
+            "heading": "主要财务数据",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务数据（单位：元）",
+              "columns": ["项目", "本期末", "上年末", "增减"],
+              "rows": [
+                ["资产总额", "${total_assets}", "-", "-"],
+                ["负债总额", "${total_liabilities}", "-", "-"],
+                ["存款余额", "${deposits_balance}", "-", "-"],
+                ["贷款余额", "${loans_balance}", "-", "-"]
+              ]
+            }
+          },
+          {
+            "heading": "主要监管指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要监管指标",
+              "columns": ["指标", "本期", "监管要求"],
+              "rows": [
+                ["资本充足率", "${capital_adequacy_ratio}%", "≥10.5%"],
+                ["一级资本充足率", "${tier1_capital_ratio}%", "≥8.5%"],
+                ["核心一级资本充足率", "${core_tier1_capital_ratio}%", "≥7.5%"],
+                ["不良贷款率", "${npl_ratio}%", "≤5%"],
+                ["拨备覆盖率", "${provision_coverage}%", "≥150%"],
+                ["杠杆率", "${leverage_ratio}%", "≥4%"],
+                ["流动性覆盖率", "${liquidity_coverage_ratio}%", "≥100%"],
+                ["存贷比", "${loan_to_deposit_ratio}%", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "第四节 经营情况回顾",
+        "level": "H2",
+        "body": "${business_review}"
+      },
+      {
+        "heading": "第五节 风险管理情况",
+        "level": "H2",
+        "body": "${risk_management}"
+      },
+      {
+        "heading": "第六节 公司治理",
+        "level": "H2",
+        "body": "本行按照《公司法》《商业银行法》建立股东大会-董事会-监事会-高级管理层的公司治理架构，治理结构符合相关监管要求。"
+      },
+      {
+        "heading": "第七节 资本充足率情况",
+        "level": "H2",
+        "body": "本行严格按照《商业银行资本管理办法（试行）》计算并披露资本充足率指标，报告期末资本充足率${capital_adequacy_ratio}%，一级资本充足率${tier1_capital_ratio}%，核心一级资本充足率${core_tier1_capital_ratio}%，均满足监管要求。"
+      },
+      {
+        "heading": "第八节 重要事项",
+        "level": "H2",
+        "body": "报告期内重大事项详见年度报告全文。"
+      }
+    ],
+    "signature": {"text_template": "${bank_name}\n董事长：${board_chairman}\n行长：${president}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["银行", "年报"]}
+}

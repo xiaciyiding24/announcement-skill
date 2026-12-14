@@ -1,0 +1,83 @@
+{
+  "template_id": "securities-annual-report",
+  "institution_type": "securities",
+  "announcement_type": "annual-report",
+  "name_cn": "证券公司年度报告",
+  "name_en": "Securities Company Annual Report",
+  "description": "证券公司年度报告模板，含公司简介、主要财务数据、风险控制指标、业务概况及风险管理",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及证监会《证券公司信息披露管理办法》《证券公司风险控制指标管理办法》",
+  "fields": [
+    {"key": "company_full_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "unified_social_credit_code", "label": "统一社会信用代码", "type": "string", "required": true, "pattern": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string"},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "string", "required": true, "placeholder": "如：2026年度"},
+    {"key": "operating_revenue", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit", "label": "净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_capital", "label": "净资本", "type": "currency", "unit": "元", "required": true},
+    {"key": "risk_coverage_ratio", "label": "风险覆盖率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "liquidity_coverage_ratio", "label": "流动性覆盖率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "net_stable_funding_ratio", "label": "净稳定资金率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "business_overview", "label": "业务概况", "type": "text", "required": true},
+    {"key": "risk_management", "label": "风险管理情况", "type": "text", "required": true},
+    {"key": "related_transactions", "label": "关联交易情况", "type": "text", "required": true},
+    {"key": "financial_data_table", "label": "主要财务数据表", "type": "table"},
+    {"key": "risk_control_table", "label": "风险控制指标表", "type": "table"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_full_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本报告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "一、公司简介",
+        "level": "H2",
+        "body": "公司名称：${company_full_name}\n统一社会信用代码：${unified_social_credit_code}\n报告期：${report_period}"
+      },
+      {
+        "heading": "二、主要财务数据",
+        "level": "H2",
+        "body": "报告期内，公司经营情况稳健，主要财务数据如下：",
+        "table": {
+          "caption": "主要财务数据表",
+          "columns": ["项目", "本报告期", "上年同期", "增减幅度（%）"],
+          "rows_template": "${financial_data_table}"
+        }
+      },
+      {
+        "heading": "三、风险控制指标",
+        "level": "H2",
+        "body": "报告期末，公司各项风险控制指标均符合监管要求，具体如下：",
+        "table": {
+          "caption": "风险控制指标表",
+          "columns": ["指标名称", "本期值", "监管标准", "是否达标"],
+          "rows_template": "${risk_control_table}"
+        }
+      },
+      {
+        "heading": "四、业务概况",
+        "level": "H2",
+        "body": "${business_overview}"
+      },
+      {
+        "heading": "五、风险管理",
+        "level": "H2",
+        "body": "${risk_management}"
+      },
+      {
+        "heading": "六、关联交易",
+        "level": "H2",
+        "body": "${related_transactions}"
+      }
+    ],
+    "signature": {"text_template": "${company_full_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["证券公司", "年度报告", "风险控制"]}
+}

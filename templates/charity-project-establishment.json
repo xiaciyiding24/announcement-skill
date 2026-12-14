@@ -1,0 +1,69 @@
+{
+  "template_id": "charity-project-establishment",
+  "institution_type": "charity",
+  "announcement_type": "project-establishment",
+  "name_cn": "慈善项目立项公告",
+  "name_en": "Charity Project Establishment Announcement",
+  "description": "慈善组织新设立慈善项目的立项公告模板",
+  "style_preset": "commercial-clean",
+  "regulation_basis": "《中华人民共和国慈善法》、《慈善组织信息公开办法》（民政部令第54号）",
+  "fields": [
+    {"key": "organization_name", "label": "组织全称", "type": "string", "required": true},
+    {"key": "project_name", "label": "项目名称", "type": "string", "required": true},
+    {"key": "project_no", "label": "项目编号", "type": "string", "placeholder": "如：XX-2026-001"},
+    {"key": "project_background", "label": "项目背景", "type": "text", "required": true},
+    {"key": "project_goal", "label": "项目目标", "type": "text", "required": true},
+    {"key": "beneficiary_object", "label": "受益对象", "type": "text", "required": true},
+    {"key": "beneficiary_count", "label": "预计受益人数", "type": "number", "unit": "人"},
+    {"key": "project_period", "label": "项目周期", "type": "date_range", "required": true},
+    {"key": "project_budget", "label": "项目预算", "type": "currency", "unit": "元", "required": true},
+    {"key": "fund_source", "label": "资金来源", "type": "text", "required": true, "placeholder": "如：定向捐赠 / 公开募捐 / 自有资金"},
+    {"key": "execution_method", "label": "执行方式", "type": "text", "required": true, "placeholder": "如：自行执行 / 合作执行 / 委托执行"},
+    {"key": "execution_plan", "label": "执行计划", "type": "text", "required": true},
+    {"key": "supervision_method", "label": "监督方式", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${organization_name}关于设立${project_name}的公告", "level": "H1"},
+    "subtitle": {"text": "${project_no:+项目编号：${project_no}}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、项目背景",
+        "level": "H2",
+        "body": "${project_background}"
+      },
+      {
+        "heading": "二、项目目标与受益对象",
+        "level": "H2",
+        "body": "项目目标：${project_goal}\n\n受益对象：${beneficiary_object}${beneficiary_count:+\n预计受益人数：${beneficiary_count}人}"
+      },
+      {
+        "heading": "三、项目方案",
+        "level": "H2",
+        "body": "项目周期：${project_period}\n执行方式：${execution_method}\n${supervision_method:+监督方式：${supervision_method}\n}项目方案详情：${execution_plan}"
+      },
+      {
+        "heading": "四、资金预算",
+        "level": "H2",
+        "body": "项目预算：${project_budget}元\n资金来源：${fund_source}"
+      },
+      {
+        "heading": "五、执行计划",
+        "level": "H2",
+        "body": "${execution_plan}"
+      },
+      {
+        "heading": "六、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}\n特此公告。"
+      }
+    ],
+    "signature": {
+      "text_template": "${organization_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["慈善", "项目立项", "基金会"]}
+}

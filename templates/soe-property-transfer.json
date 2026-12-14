@@ -1,0 +1,100 @@
+{
+  "template_id": "soe-property-transfer",
+  "institution_type": "soe",
+  "announcement_type": "property-transfer",
+  "name_cn": "产权转让公告",
+  "name_en": "State-owned Property Transfer Announcement",
+  "description": "国有产权转让公告模板，依据国资委《企业国有资产交易监督管理办法》（32号令）",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《企业国有资产法》、国资委《企业国有资产交易监督管理办法》（第32号令）",
+  "fields": [
+    {"key": "transferor", "label": "转让方名称", "type": "string", "required": true},
+    {"key": "transferor_nature", "label": "转让方性质", "type": "enum", "required": true, "options": ["国有独资企业", "国有控股企业", "国有参股企业", "机关事业单位", "其他"]},
+    {"key": "transferor_uscc", "label": "转让方统一社会信用代码", "type": "string", "required": true},
+    {"key": "target_name", "label": "标的企业名称", "type": "string", "required": true},
+    {"key": "target_uscc", "label": "标的企业统一社会信用代码", "type": "string", "required": true},
+    {"key": "target_registered_capital", "label": "标的企业注册资本", "type": "currency", "unit": "元"},
+    {"key": "transfer_equity_ratio", "label": "转让股权比例", "type": "percentage", "unit": "%", "required": true},
+    {"key": "transfer_equity_amount", "label": "转让出资额", "type": "currency", "unit": "元", "required": true},
+    {"key": "transfer_method", "label": "转让方式", "type": "enum", "required": true, "options": ["公开挂牌转让", "非公开协议转让"]},
+    {"key": "listing_venue", "label": "产权交易机构", "type": "string", "required": true, "placeholder": "如：北京产权交易所、上海联合产权交易所"},
+    {"key": "base_price", "label": "挂牌底价", "type": "currency", "unit": "元", "required": true},
+    {"key": "valuation_basis_date", "label": "评估基准日", "type": "date", "required": true},
+    {"key": "valuation_value", "label": "评估值", "type": "currency", "unit": "元", "required": true},
+    {"key": "valuation_method", "label": "评估方法", "type": "enum", "options": ["资产基础法", "收益法", "市场法"]},
+    {"key": "appraisal_agency", "label": "评估机构", "type": "string", "required": true},
+    {"key": "filing_authority", "label": "评估备案/核准机关", "type": "string"},
+    {"key": "listing_period", "label": "挂牌公告期", "type": "date_range", "required": true},
+    {"key": "bidder_qualification", "label": "受让方资格条件", "type": "text", "required": true},
+    {"key": "payment_method", "label": "价款支付方式", "type": "enum", "required": true, "options": ["一次性支付", "分期支付"]},
+    {"key": "payment_period", "label": "价款支付期限", "type": "string"},
+    {"key": "employee_arrangement", "label": "职工安置方案", "type": "text", "required": true},
+    {"key": "creditor_creditor_arrangement", "label": "债权债务处置方案", "type": "text", "required": true},
+    {"key": "other_conditions", "label": "其他交易条件", "type": "text"},
+    {"key": "contact_person", "label": "联系人", "type": "string", "required": true},
+    {"key": "contact_phone", "label": "联系电话", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${transferor}关于转让${target_name}${transfer_equity_ratio}%产权的公告", "level": "H1"},
+    "subtitle": {"text": "产权交易机构：${listing_venue}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、转让标的基本情况",
+        "level": "H2",
+        "body": "1.标的企业名称：${target_name}\n2.统一社会信用代码：${target_uscc}\n3.注册资本：${target_registered_capital}元\n4.企业类型：\n5.经营范围：\n6.评估基准日：${valuation_basis_date}\n7.评估值：${valuation_value}元（评估方法：${valuation_method}，评估机构：${appraisal_agency}）",
+        "subsections": [
+          {
+            "heading": "标的企业股权结构",
+            "level": "H3",
+            "table": {
+              "caption": "标的企业前十位出资人情况",
+              "columns": ["序号", "出资人名称", "出资比例（%）", "出资额（元）"],
+              "rows": [
+                ["1", "${transferor}", "${transfer_equity_ratio}%", "${transfer_equity_amount}"],
+                ["-", "其他股东", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、转让方基本情况",
+        "level": "H2",
+        "body": "1.转让方：${transferor}\n2.性质：${transferor_nature}\n3.统一社会信用代码：${transferor_uscc}"
+      },
+      {
+        "heading": "三、产权转让行为决策及批准情况",
+        "level": "H2",
+        "body": "本次产权转让已按《企业国有资产法》及国资委32号令规定履行内部决策程序，并经${filing_authority}批准/备案。"
+      },
+      {
+        "heading": "四、转让底价及交易条件",
+        "level": "H2",
+        "body": "1.转让方式：${transfer_method}\n2.挂牌底价：${base_price}元\n3.挂牌公告期：${listing_period}\n4.受让方资格条件：${bidder_qualification}\n5.价款支付方式：${payment_method}（${payment_period}）\n6.其他交易条件：${other_conditions}"
+      },
+      {
+        "heading": "五、职工安置及债权债务处置",
+        "level": "H2",
+        "body": "1.职工安置方案：${employee_arrangement}\n2.债权债务处置方案：${creditor_creditor_arrangement}"
+      },
+      {
+        "heading": "六、受让方资格条件",
+        "level": "H2",
+        "body": "${bidder_qualification}"
+      },
+      {
+        "heading": "七、其他事项",
+        "level": "H2",
+        "body": "1.意向受让方应在挂牌公告期内向${listing_venue}提出受让申请并交纳交易保证金。\n2.挂牌期满，如征集到两个及以上符合条件的意向受让方，将采用拍卖/网络竞价方式确定受让方。\n3.详细信息请登录${listing_venue}网站查询。"
+      },
+      {
+        "heading": "八、联系方式",
+        "level": "H2",
+        "body": "联系人：${contact_person}\n联系电话：${contact_phone}"
+      }
+    ],
+    "signature": {"text_template": "转让方：${transferor}\n产权交易机构：${listing_venue}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["国企", "产权转让"]}
+}

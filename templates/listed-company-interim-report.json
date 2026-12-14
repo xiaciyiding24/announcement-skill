@@ -1,0 +1,116 @@
+{
+  "template_id": "listed-company-interim-report",
+  "institution_type": "listed-company",
+  "announcement_type": "interim-report",
+  "name_cn": "半年度报告",
+  "name_en": "Interim Report",
+  "description": "上市公司半年度报告模板，依据证监会《公开发行证券的公司信息披露内容与格式准则第3号—半年度报告》",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公开发行证券的公司信息披露内容与格式准则第3号—半年度报告》《上市公司信息披露管理办法》及沪深北交易所股票上市规则",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "exchange", "label": "上市交易所", "type": "enum", "required": true, "options": ["上海证券交易所", "深圳证券交易所", "北京证券交易所"]},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2024-01-01 至 2024-06-30"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true},
+    {"key": "board_secretary", "label": "董事会秘书", "type": "string"},
+    {"key": "audit_institution", "label": "审计机构", "type": "string"},
+    {"key": "audit_opinion", "label": "审计意见", "type": "enum", "options": ["未经审计", "标准无保留意见", "审阅"], "default": "未经审计"},
+    {"key": "revenue", "label": "营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "revenue_yoy", "label": "营业收入同比增减", "type": "percentage", "unit": "%"},
+    {"key": "net_profit_attributable", "label": "归属于上市公司股东的净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit_yoy", "label": "净利润同比增减", "type": "percentage", "unit": "%"},
+    {"key": "net_profit_deducted", "label": "扣非净利润", "type": "currency", "unit": "元"},
+    {"key": "operating_cash_flow", "label": "经营活动现金流量净额", "type": "currency", "unit": "元"},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元"},
+    {"key": "net_assets_attributable", "label": "归属于上市公司股东的净资产", "type": "currency", "unit": "元"},
+    {"key": "eps_basic", "label": "基本每股收益", "type": "currency", "unit": "元/股"},
+    {"key": "roe_weighted", "label": "加权平均净资产收益率", "type": "percentage", "unit": "%"},
+    {"key": "business_review", "label": "经营情况讨论与分析", "type": "text", "required": true},
+    {"key": "major_events", "label": "报告期内重要事项", "type": "text"},
+    {"key": "dividend_proposal", "label": "中期利润分配预案", "type": "text"},
+    {"key": "top_shareholders", "label": "前十大股东持股", "type": "table"}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}半年度报告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "第一节 重要提示",
+        "level": "H2",
+        "body": "本半年度报告摘要来自半年度报告全文，投资者欲了解详细内容，应当仔细阅读同时刊载于${exchange}网站的半年度报告全文。\n\n公司董事会、监事会及董事、监事、高级管理人员保证半年度报告内容的真实、准确、完整，不存在虚假记载、误导性陈述或重大遗漏，并承担个别和连带的法律责任。\n\n本报告${audit_opinion}。"
+      },
+      {
+        "heading": "第二节 公司简介和主要财务指标",
+        "level": "H2",
+        "body": "公司名称：${company_name}\n证券代码：${stock_code}  证券简称：${stock_abbreviation}\n交易所：${exchange}\n董事会秘书：${board_secretary}\n报告期：${report_period}",
+        "subsections": [
+          {
+            "heading": "主要会计数据和财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "本报告期主要会计数据和财务指标（单位：元）",
+              "columns": ["项目", "本报告期", "上年同期", "本报告期比上年同期增减"],
+              "rows": [
+                ["营业收入", "${revenue}", "—", "${revenue_yoy}%"],
+                ["归属于上市公司股东的净利润", "${net_profit_attributable}", "—", "${net_profit_yoy}%"],
+                ["归属于上市公司股东的扣除非经常性损益的净利润", "${net_profit_deducted}", "—", "—"],
+                ["经营活动产生的现金流量净额", "${operating_cash_flow}", "—", "—"],
+                ["归属于上市公司股东的净资产", "${net_assets_attributable}", "—", "—"],
+                ["总资产", "${total_assets}", "—", "—"],
+                ["基本每股收益（元/股）", "${eps_basic}", "—", "—"],
+                ["加权平均净资产收益率（%）", "${roe_weighted}", "—", "—"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "第三节 管理层讨论与分析",
+        "level": "H2",
+        "body": "${business_review}"
+      },
+      {
+        "heading": "第四节 公司治理",
+        "level": "H2",
+        "body": "报告期内，公司严格按照《公司法》《证券法》及《公司章程》规范运作，治理结构符合相关要求。"
+      },
+      {
+        "heading": "第五节 环境和社会责任",
+        "level": "H2",
+        "body": "报告期内，公司持续履行环境保护与社会责任，详细情况见公司同期披露的ESG报告或社会责任报告。"
+      },
+      {
+        "heading": "第六节 重要事项",
+        "level": "H2",
+        "body": "${major_events}",
+        "subsections": [
+          {"heading": "中期利润分配预案", "level": "H3", "body": "${dividend_proposal}"}
+        ]
+      },
+      {
+        "heading": "第七节 股份变动及股东情况",
+        "level": "H2",
+        "body": "报告期末，公司普通股股东总数及前十名股东持股情况如下。",
+        "table": {
+          "caption": "前10名股东持股情况",
+          "columns": ["序号", "股东名称", "股东性质", "持股数量", "持股比例"],
+          "rows_template": "${top_shareholders}"
+        }
+      },
+      {
+        "heading": "第八节 财务报告",
+        "level": "H2",
+        "body": "本报告期财务报表${audit_opinion}，详细财务数据见半年度报告全文。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "定期报告", "半年报"]}
+}

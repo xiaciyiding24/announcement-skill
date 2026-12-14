@@ -1,0 +1,70 @@
+{
+  "template_id": "listed-company-equity-incentive",
+  "institution_type": "listed-company",
+  "announcement_type": "equity-incentive",
+  "name_cn": "股权激励公告",
+  "name_en": "Equity Incentive Plan Announcement",
+  "description": "上市公司股权激励计划公告模板，含激励计划概述、激励对象、授予价格及有效期等",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》及证监会《上市公司股权激励管理办法》及沪深北交易所股票上市规则、《公司章程》",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "plan_type", "label": "激励计划类型", "type": "enum", "required": true, "options": ["限制性股票", "股票期权", "限制性股票与股票期权组合"]},
+    {"key": "total_rights", "label": "拟授出权益总数", "type": "number", "required": true, "unit": "份"},
+    {"key": "underlying_shares", "label": "涉及标的股票数量", "type": "number", "required": true, "unit": "股"},
+    {"key": "share_ratio", "label": "占公司股本总额比例", "type": "percentage", "required": true, "unit": "%"},
+    {"key": "incentive_count", "label": "激励对象人数", "type": "number", "required": true, "unit": "人"},
+    {"key": "grant_price", "label": "授予价格", "type": "currency", "unit": "元/股", "required": true},
+    {"key": "grant_price_basis", "label": "授予价格确定方法", "type": "text", "required": true},
+    {"key": "validity_period", "label": "有效期", "type": "string", "required": true, "placeholder": "如：自激励对象获授之日起60个月"},
+    {"key": "lock_up_period", "label": "限售/等待期安排", "type": "text", "required": true},
+    {"key": "unlock_condition", "label": "解除限售/行权条件", "type": "text", "required": true},
+    {"key": "performance_target", "label": "公司层面业绩考核目标", "type": "text", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${plan_type}股权激励计划公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司及董事会全体成员保证公告内容真实、准确和完整，没有虚假记载、误导性陈述或者重大遗漏。"
+    },
+    "sections": [
+      {
+        "heading": "一、激励计划概述",
+        "level": "H2",
+        "body": "${company_name}拟实施${plan_type}股权激励计划。本激励计划拟授出权益总数${total_rights}份，涉及标的股票数量${underlying_shares}股，占公司股本总额的${share_ratio}%。本激励计划的激励对象共${incentive_count}人。"
+      },
+      {
+        "heading": "二、激励对象",
+        "level": "H2",
+        "body": "本激励计划的激励对象包括公司（含子公司）任职的董事、高级管理人员、中层管理人员及核心骨干员工，共计${incentive_count}人。激励对象的确定依据和范围符合《上市公司股权激励管理办法》的相关规定。"
+      },
+      {
+        "heading": "三、授予价格及确定方法",
+        "level": "H2",
+        "body": "本激励计划的授予价格为${grant_price}元/股。\n授予价格确定方法：${grant_price_basis}"
+      },
+      {
+        "heading": "四、有效期及限售安排",
+        "level": "H2",
+        "body": "本激励计划的有效期为${validity_period}。\n限售/等待期安排：${lock_up_period}"
+      },
+      {
+        "heading": "五、授予与解除限售/行权条件",
+        "level": "H2",
+        "body": "解除限售/行权条件：${unlock_condition}\n公司层面业绩考核目标：${performance_target}"
+      },
+      {
+        "heading": "六、其他说明",
+        "level": "H2",
+        "body": "本激励计划经公司股东大会审议通过后方可实施。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "股权激励", "限制性股票", "股票期权"]}
+}

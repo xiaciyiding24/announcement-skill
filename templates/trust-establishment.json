@@ -1,0 +1,99 @@
+{
+  "template_id": "trust-establishment",
+  "institution_type": "trust",
+  "announcement_type": "product-establishment",
+  "name_cn": "信托产品成立公告",
+  "name_en": "Trust Product Establishment Announcement",
+  "description": "信托公司信托产品成立公告模板，依据银保监会《信托公司管理办法》编制",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "银保监会《信托公司管理办法》",
+  "fields": [
+    {"key": "trust_company_name", "label": "信托公司全称", "type": "string", "required": true},
+    {"key": "trust_company_short", "label": "信托公司简称", "type": "string", "required": true},
+    {"key": "product_name", "label": "信托产品名称", "type": "string", "required": true},
+    {"key": "product_code", "label": "产品编码", "type": "string", "required": true},
+    {"key": "trust_type", "label": "信托类型", "type": "enum", "required": true, "options": ["集合资金信托", "单一资金信托", "财产权信托", "家族信托", "公益慈善信托", "其他"]},
+    {"key": "trust_scale", "label": "信托规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "trust_term", "label": "信托期限", "type": "string", "unit": "月", "required": true, "placeholder": "如：24个月"},
+    {"key": "expected_return_rate", "label": "预期收益率（如有）", "type": "percentage", "unit": "%"},
+    {"key": "trust_purpose", "label": "信托目的", "type": "text", "required": true},
+    {"key": "client_scope", "label": "委托人范围", "type": "text", "required": true},
+    {"key": "fund_use_method", "label": "信托资金运用方式", "type": "enum", "required": true, "options": ["贷款", "股权投资", "证券投资", "资产收益权投资", "组合运用", "其他"]},
+    {"key": "establishment_date", "label": "成立日期", "type": "date", "required": true},
+    {"key": "custodian", "label": "保管银行", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${product_name}成立公告", "level": "H1"},
+    "subtitle": {"text": "受托人：${trust_company_name}  产品编码：${product_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "信托公司简称：${trust_company_short}  产品编码：${product_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、产品基本信息",
+        "level": "H2",
+        "body": "1.信托产品名称：${product_name}\n2.产品编码：${product_code}\n3.信托类型：${trust_type}\n4.信托目的：${trust_purpose}\n5.委托人范围：${client_scope}\n6.受托人：${trust_company_name}\n7.保管银行：${custodian}\n8.成立日期：${establishment_date}",
+        "subsections": [
+          {
+            "heading": "产品基本信息表",
+            "level": "H3",
+            "table": {
+              "caption": "信托产品基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["产品名称", "${product_name}"],
+                ["产品编码", "${product_code}"],
+                ["信托类型", "${trust_type}"],
+                ["信托目的", "${trust_purpose}"],
+                ["委托人范围", "${client_scope}"],
+                ["受托人", "${trust_company_name}"],
+                ["保管银行", "${custodian}"],
+                ["成立日期", "${establishment_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、信托规模与期限",
+        "level": "H2",
+        "body": "1.信托规模：${trust_scale}元\n2.信托期限：${trust_term}\n3.预期收益率（如有）：${expected_return_rate}%\n\n注：预期收益率仅为测算参考，不构成对信托财产收益的保证或承诺，实际收益以信托财产清算分配结果为准。",
+        "subsections": [
+          {
+            "heading": "规模与期限",
+            "level": "H3",
+            "table": {
+              "caption": "信托规模与期限",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["信托规模", "${trust_scale}元"],
+                ["信托期限", "${trust_term}"],
+                ["预期收益率（如有）", "${expected_return_rate}%"],
+                ["资金运用方式", "${fund_use_method}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "三、信托资金运用方式",
+        "level": "H2",
+        "body": "本信托计划资金运用方式为：${fund_use_method}。\n\n信托资金将按照信托合同约定的方式运用，受托人将勤勉尽责履行受托职责，保障信托财产安全。具体运用方式及限制详见《信托合同》及《信托计划说明书》。"
+      },
+      {
+        "heading": "四、风险提示",
+        "level": "H2",
+        "body": "1.信托产品不承诺保本或最低收益，存在信托财产损失风险。\n2.信托财产运用可能面临信用风险、市场风险、流动性风险、操作风险、合规风险等。\n3.委托人应充分阅读《信托合同》《信托计划说明书》及《风险申明书》，充分了解本信托计划的风险特征。\n4.信托财产独立于受托人的固有财产，不作为受托人破产清算财产。"
+      },
+      {
+        "heading": "五、受托人信息",
+        "level": "H2",
+        "body": "受托人：${trust_company_name}\n受托人依法持有银保监会核发的金融许可证，按法律法规及信托合同约定履行受托人职责，为受益人最大利益处理信托事务。\n\n保管银行：${custodian}，依法履行信托财产保管职责。"
+      }
+    ],
+    "signature": {"text_template": "受托人：${trust_company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["信托", "产品成立", "集合信托"]}
+}

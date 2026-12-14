@@ -1,0 +1,8 @@
+interface:
+  display_name: "公告生成与管理"
+  short_description: "Generate and manage formal announcements for any organization"
+  default_prompt: "Use $announcement-skill to write, search, parse, or manage announcements for any organization type."
+  brand_color: "#1E40AF"
+
+policy:
+  allow_implicit_invocation: true

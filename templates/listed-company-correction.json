@@ -1,0 +1,69 @@
+{
+  "template_id": "listed-company-correction",
+  "institution_type": "listed-company",
+  "announcement_type": "correction",
+  "name_cn": "更正公告",
+  "name_en": "Correction Announcement",
+  "description": "上市公司前期公告更正公告模板，含更正事项概述、更正内容对比及更正原因",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公司法》《证券法》《上市公司信息披露管理办法》及沪深北交易所股票上市规则关于信息披露更正的规定",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "original_announcement_no", "label": "原公告编号", "type": "string", "required": true},
+    {"key": "original_announcement_date", "label": "原公告日期", "type": "date", "required": true},
+    {"key": "original_announcement_title", "label": "原公告标题", "type": "string", "required": true},
+    {"key": "correction_summary", "label": "更正内容摘要", "type": "text", "required": true},
+    {"key": "correction_before", "label": "更正前内容", "type": "text", "required": true},
+    {"key": "correction_after", "label": "更正后内容", "type": "text", "required": true},
+    {"key": "correction_reason", "label": "更正原因", "type": "text", "required": true},
+    {"key": "other_explanation", "label": "其他说明", "type": "text"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}关于${original_announcement_title}的更正公告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司及董事会全体成员保证公告内容真实、准确和完整，没有虚假记载、误导性陈述或者重大遗漏。"
+    },
+    "sections": [
+      {
+        "heading": "一、更正事项概述",
+        "level": "H2",
+        "body": "${company_name}于${original_announcement_date}在指定信息披露媒体披露了《${original_announcement_title}》（公告编号：${original_announcement_no}）。经事后核查，因${correction_reason}，上述公告部分内容需要更正。现将相关内容更正如下："
+      },
+      {
+        "heading": "二、更正内容对比",
+        "level": "H2",
+        "body": "更正内容摘要：${correction_summary}",
+        "subsections": [
+          {
+            "heading": "（一）更正前内容",
+            "level": "H3",
+            "body": "${correction_before}"
+          },
+          {
+            "heading": "（二）更正后内容",
+            "level": "H3",
+            "body": "${correction_after}"
+          }
+        ]
+      },
+      {
+        "heading": "三、更正原因",
+        "level": "H2",
+        "body": "${correction_reason}"
+      },
+      {
+        "heading": "四、其他说明",
+        "level": "H2",
+        "body": "除上述更正内容外，原公告其他内容保持不变。${other_explanation}因本次更正给投资者带来的不便，公司深表歉意，敬请广大投资者谅解。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "更正", "信息披露"]}
+}

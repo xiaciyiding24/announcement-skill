@@ -1,0 +1,75 @@
+{
+  "template_id": "reits-distribution",
+  "institution_type": "reits",
+  "announcement_type": "distribution-announcement",
+  "name_cn": "公募REITs收益分配公告",
+  "name_en": "Public REITs Distribution Announcement",
+  "description": "公开募集基础设施证券投资基金收益分配公告模板",
+  "style_preset": "listed-disclosure",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "distribution_round", "label": "分配期次", "type": "string", "required": true, "placeholder": "如：2025年度第1次"},
+    {"key": "distribution_plan", "label": "分配方案", "type": "text", "required": true},
+    {"key": "distribution_per_share", "label": "每份分配金额", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "total_distribution", "label": "分配总金额", "type": "currency", "unit": "元", "required": true},
+    {"key": "record_date", "label": "权益登记日", "type": "date", "required": true},
+    {"key": "ex_dividend_date", "label": "除息日", "type": "date", "required": true},
+    {"key": "payment_date", "label": "现金红利发放日", "type": "date", "required": true},
+    {"key": "manager", "label": "基金管理人", "type": "string", "required": true},
+    {"key": "custodian", "label": "基金托管人", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${fund_full_name}收益分配公告", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}  ${distribution_round}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "基金简称：${fund_short_name}  基金代码：${fund_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、收益分配方案",
+        "level": "H2",
+        "body": "1.基金全称：${fund_full_name}\n2.基金简称：${fund_short_name}\n3.基金代码：${fund_code}\n4.分配期次：${distribution_round}\n5.分配方案：${distribution_plan}\n6.每份分配金额：${distribution_per_share}元/份\n7.分配总金额：${total_distribution}元",
+        "subsections": [
+          {
+            "heading": "分配方案概览",
+            "level": "H3",
+            "table": {
+              "caption": "收益分配方案",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["基金简称/代码", "${fund_short_name} / ${fund_code}"],
+                ["分配期次", "${distribution_round}"],
+                ["每份分配金额", "${distribution_per_share}元/份"],
+                ["分配总金额", "${total_distribution}元"],
+                ["权益登记日", "${record_date}"],
+                ["除息日", "${ex_dividend_date}"],
+                ["现金红利发放日", "${payment_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、权益登记日与除息日",
+        "level": "H2",
+        "body": "1.权益登记日：${record_date}\n2.除息日：${ex_dividend_date}\n\n权益登记日交易结束后登记在册的本基金基金份额持有人享有本次收益分配权益。在权益登记日交易时间买入的基金份额，享有本次分配权益；在权益登记日交易时间卖出的基金份额，不享有本次分配权益。"
+      },
+      {
+        "heading": "三、现金红利发放安排",
+        "level": "H2",
+        "body": "1.现金红利发放日：${payment_date}\n2.分配方式：本次收益分配仅采用现金分红方式。\n3.发放方式：现金红利将于现金红利发放日通过登记结算机构划付至基金份额持有人账户。\n4.基金份额持有人如在权益登记日未选择分配方式，默认采用现金分红方式。"
+      },
+      {
+        "heading": "四、税务说明",
+        "level": "H2",
+        "body": "1.根据财政部、国家税务总局相关规定，基金向投资者分配的收益，暂不征收个人所得税。\n2.基金从证券市场中取得的差价收入，暂不征收企业所得税。\n3.投资者取得的本基金收益分配涉及的税务问题，按国家有关税收法律法规规定执行。投资者如对税务处理有疑问，建议咨询专业税务顾问。\n4.基金管理人不承担就本次收益分配向投资者代扣代缴个人所得税的义务（除法律法规另有规定外）。"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${manager}\n基金托管人：${custodian}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["REITs", "收益分配", "现金分红"]}
+}

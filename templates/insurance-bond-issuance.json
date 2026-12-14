@@ -1,0 +1,94 @@
+{
+  "template_id": "insurance-bond-issuance",
+  "institution_type": "insurance",
+  "announcement_type": "bond-issuance",
+  "name_cn": "保险公司资本补充债券发行公告",
+  "name_en": "Insurance Company Capital Supplement Bond Issuance Announcement",
+  "description": "保险公司发行资本补充债券（资本补充债/次级定期债务/永续债）发行公告模板",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "银保监会《保险公司资本补充性债券发行管理暂行办法》",
+  "fields": [
+    {"key": "issuer_name", "label": "保险公司全称", "type": "string", "required": true},
+    {"key": "issuer_short", "label": "保险公司简称", "type": "string", "required": true},
+    {"key": "bond_short", "label": "债券简称", "type": "string", "required": true},
+    {"key": "bond_code", "label": "债券代码", "type": "string", "required": true},
+    {"key": "bond_type", "label": "债券品种", "type": "enum", "required": true, "options": ["资本补充债", "次级定期债务", "永续债", "可转债"]},
+    {"key": "issuance_scale", "label": "发行规模", "type": "currency", "unit": "元", "required": true},
+    {"key": "face_value", "label": "债券面值", "type": "currency", "unit": "元/张", "default": 100},
+    {"key": "term_years", "label": "债券期限（年）", "type": "number", "unit": "年", "required": true},
+    {"key": "coupon_rate", "label": "票面利率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "interest_type", "label": "计息方式", "type": "enum", "required": true, "options": ["固定利率", "浮动利率"]},
+    {"key": "interest_payment_frequency", "label": "付息频率", "type": "enum", "options": ["按年付息", "半年付息", "到期一次还本付息"]},
+    {"key": "issuance_method", "label": "发行方式", "type": "enum", "required": true, "options": ["簿记建档", "公开招标", "定向发行"]},
+    {"key": "issuance_period", "label": "发行日期", "type": "date_range", "required": true},
+    {"key": "value_date", "label": "起息日", "type": "date", "required": true},
+    {"key": "maturity_date", "label": "到期日", "type": "date", "required": true},
+    {"key": "credit_rating_agency", "label": "信用评级机构", "type": "string", "required": true},
+    {"key": "subject_rating", "label": "主体信用评级", "type": "string", "required": true},
+    {"key": "debt_rating", "label": "债项信用评级", "type": "string", "required": true},
+    {"key": "use_of_proceeds", "label": "募集资金用途", "type": "text", "required": true},
+    {"key": "lead_underwriter", "label": "主承销商", "type": "string", "required": true},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "${issuer_name}${bond_type}发行公告", "level": "H1"},
+    "subtitle": {"text": "债券简称：${bond_short}  债券代码：${bond_code}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "发行人简称：${issuer_short}  债券代码：${bond_code}"
+    },
+    "sections": [
+      {
+        "heading": "一、发行概况",
+        "level": "H2",
+        "body": "1.发行人：${issuer_name}\n2.债券简称/代码：${bond_short} / ${bond_code}\n3.债券品种：${bond_type}\n4.发行规模：${issuance_scale}元\n5.债券面值：${face_value}元\n6.债券期限：${term_years}年\n7.票面利率：${coupon_rate}%\n8.计息方式：${interest_type}\n9.付息频率：${interest_payment_frequency}\n10.发行方式：${issuance_method}\n11.发行日期：${issuance_period}\n12.起息日：${value_date}\n13.到期日：${maturity_date}",
+        "subsections": [
+          {
+            "heading": "本期债券基本要素",
+            "level": "H3",
+            "table": {
+              "caption": "本期债券基本要素",
+              "columns": ["要素", "内容"],
+              "rows": [
+                ["债券品种", "${bond_type}"],
+                ["债券简称/代码", "${bond_short} / ${bond_code}"],
+                ["发行人", "${issuer_name}"],
+                ["发行规模", "${issuance_scale}元"],
+                ["债券面值", "${face_value}元"],
+                ["债券期限", "${term_years}年"],
+                ["票面利率", "${coupon_rate}%"],
+                ["计息方式", "${interest_type}"],
+                ["付息频率", "${interest_payment_frequency}"],
+                ["发行方式", "${issuance_method}"],
+                ["起息日", "${value_date}"],
+                ["到期日", "${maturity_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、募集资金用途",
+        "level": "H2",
+        "body": "本期债券募集资金扣除发行费用后，将用于：\n${use_of_proceeds}"
+      },
+      {
+        "heading": "三、信用评级情况",
+        "level": "H2",
+        "body": "经${credit_rating_agency}综合评定，发行人主体长期信用等级为${subject_rating}，本期债券的债项信用等级为${debt_rating}。"
+      },
+      {
+        "heading": "四、风险提示",
+        "level": "H2",
+        "body": "1.本期债券仅向符合《全国银行间债券市场机构投资者管理办法》规定的机构投资者发行，不向个人投资者发行。\n2.投资者认购本期债券视为同意《债券募集说明书》及《债券受托管理协议》的全部条款。\n3.本期债券风险提示详见《债券募集说明书》，包括但不限于利率风险、流动性风险、偿付风险、信用风险、再投资风险等。\n4.发行人偿付本期债券本息的资金主要来源于保险公司日常经营收入，存在因经营情况变化导致偿付能力下降的风险。"
+      },
+      {
+        "heading": "五、备查文件",
+        "level": "H2",
+        "body": "1.《${bond_type}募集说明书》\n2.《${bond_type}募集说明书摘要》\n3.《信用评级报告》\n4.《法律意见书》\n5.主承销商${lead_underwriter}出具的承销协议\n6.银保监会关于本期债券发行的批复文件"
+      }
+    ],
+    "signature": {"text_template": "发行人：${issuer_name}\n主承销商：${lead_underwriter}\n${publish_date}", "align": "left"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["保险", "资本补充债", "债券发行"]}
+}

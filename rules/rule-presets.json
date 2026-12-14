@@ -1,0 +1,152 @@
+{
+  "_说明": "审核规则预设。每个预设是一组针对特定场景的规则集合，可用 manage_audit_rules.py preset 命令一键加载。",
+  "presets": {
+    "strict-disclosure": {
+      "name": "严格披露模式",
+      "description": "适用于上市公司正式披露公告的最严格审核标准",
+      "rules": [
+        {
+          "id": "PRESET-001",
+          "enabled": true,
+          "name": "须含风险提示",
+          "type": "required_block",
+          "keywords": ["风险提示", "特别提示", "重大风险提示"],
+          "severity": "错误",
+          "message": "公告缺少风险提示章节",
+          "suggestion": "在正文增设风险提示章节",
+          "basis": "交易所信息披露指引",
+          "scope": {"institution": ["listed-company"], "template": [], "region": "全文"}
+        },
+        {
+          "id": "PRESET-002",
+          "enabled": true,
+          "name": "须含备查文件",
+          "type": "required_block",
+          "keywords": ["备查文件", "备查", "查阅文件"],
+          "severity": "警告",
+          "message": "公告缺少备查文件章节",
+          "suggestion": "在文末补充备查文件清单",
+          "basis": "交易所信息披露格式指引",
+          "scope": {"institution": ["listed-company"], "template": [], "region": "全文"}
+        },
+        {
+          "id": "PRESET-003",
+          "enabled": true,
+          "name": "须含董事会声明",
+          "type": "required_regex",
+          "pattern": "本公司(?:董事会|及全体董事).{0,50}保证(?:本)?公告内容",
+          "severity": "错误",
+          "message": "公告缺少董事会/董事保证声明",
+          "suggestion": "在正文开头补充董事会及全体董事保证声明",
+          "basis": "《证券法》第八十二条",
+          "scope": {"institution": ["listed-company"], "template": [], "region": "全文"}
+        },
+        {
+          "id": "PRESET-004",
+          "enabled": true,
+          "name": "禁止预测股价",
+          "type": "forbidden_keyword",
+          "keywords": ["股价必然", "保证上涨", "目标价保证", "股价将达", "必涨"],
+          "severity": "错误",
+          "message": "公告中出现对股价走势的预测性保证",
+          "suggestion": "删除对股价走势的预测性表述",
+          "basis": "《上市公司信息披露管理办法》",
+          "scope": {"institution": ["listed-company"], "template": [], "region": "全文"}
+        }
+      ]
+    },
+    "gov-document": {
+      "name": "政府公文模式",
+      "description": "适用于政府公告、规范性文件的审核标准",
+      "rules": [
+        {
+          "id": "PRESET-010",
+          "enabled": true,
+          "name": "须有发文机关",
+          "type": "required_keyword",
+          "keywords": ["人民政府", "委员会", "办公厅", "局", "部"],
+          "match": "any",
+          "severity": "错误",
+          "message": "政府公文未明确标注发文机关",
+          "suggestion": "在标题或文首明确写出发文机关全称",
+          "basis": "《党政机关公文处理工作条例》",
+          "scope": {"institution": ["government"], "template": [], "region": "标题"}
+        },
+        {
+          "id": "PRESET-011",
+          "enabled": true,
+          "name": "须有发文字号",
+          "type": "required_regex",
+          "pattern": "[A-Za-z]+〔\\d{4}〕\\d+号",
+          "severity": "警告",
+          "message": "政府公文缺少规范的发文字号",
+          "suggestion": "补充发文字号（格式：机关代字〔年份〕序号）",
+          "basis": "《党政机关公文格式》GB/T 9704",
+          "scope": {"institution": ["government"], "template": [], "region": "全文"}
+        }
+      ]
+    },
+    "fund-report": {
+      "name": "基金报告模式",
+      "description": "适用于公募/私募基金公告的审核标准",
+      "rules": [
+        {
+          "id": "PRESET-020",
+          "enabled": true,
+          "name": "须有风险提示",
+          "type": "required_keyword",
+          "keywords": ["投资有风险", "过往业绩", "不构成", "预测"],
+          "match": "all",
+          "severity": "错误",
+          "message": "基金公告缺少必要的风险提示声明",
+          "suggestion": "补充标准的基金风险提示声明",
+          "basis": "《证券投资基金销售管理办法》",
+          "scope": {"institution": ["fund-public", "fund-private"], "template": [], "region": "全文"}
+        },
+        {
+          "id": "PRESET-021",
+          "enabled": true,
+          "name": "禁止承诺收益",
+          "type": "forbidden_keyword",
+          "keywords": ["保证收益", "承诺回报", "稳赚", "保本", "零风险", "刚性兑付"],
+          "severity": "错误",
+          "message": "基金公告含承诺收益/保本用语，违反资管新规",
+          "suggestion": "删除承诺性用语",
+          "basis": "《关于规范金融机构资产管理业务的指导意见》",
+          "scope": {"institution": ["fund-public", "fund-private"], "template": [], "region": "全文"}
+        }
+      ]
+    },
+    "basic-quality": {
+      "name": "基础质量模式",
+      "description": "适用于所有类型公告的基础质量审核",
+      "rules": [
+        {
+          "id": "PRESET-030",
+          "enabled": true,
+          "name": "禁用口语化助词",
+          "type": "forbidden_keyword",
+          "keywords": ["呃", "啊", "吧", "嘛", "呢", "哈", "哦", "哟"],
+          "severity": "警告",
+          "message": "公告中出现口语化语气助词",
+          "suggestion": "删除口语化语气助词，改用书面语",
+          "basis": "公告属正式文书，不应使用口语化语气助词",
+          "scope": {"institution": [], "template": [], "region": "全文"}
+        },
+        {
+          "id": "PRESET-031",
+          "enabled": true,
+          "name": "标题不能为空",
+          "type": "length",
+          "target": "title",
+          "min": 2,
+          "severity": "错误",
+          "message": "公告标题过短或为空",
+          "suggestion": "补充完整公告标题",
+          "basis": "公告必须具备明确标题",
+          "scope": {"institution": [], "template": [], "region": "标题"}
+        }
+      ]
+    }
+  }
+}

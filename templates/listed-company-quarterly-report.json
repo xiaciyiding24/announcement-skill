@@ -1,0 +1,98 @@
+{
+  "template_id": "listed-company-quarterly-report",
+  "institution_type": "listed-company",
+  "announcement_type": "quarterly-report",
+  "name_cn": "季度报告",
+  "name_en": "Quarterly Report",
+  "description": "上市公司第一季度/第三季度报告模板，依据证监会《公开发行证券的公司信息披露编报规则第13号—季度报告》",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《公开发行证券的公司信息披露编报规则第13号—季度报告》《上市公司信息披露管理办法》及沪深北交易所股票上市规则",
+  "fields": [
+    {"key": "company_name", "label": "公司名称", "type": "string", "required": true},
+    {"key": "stock_code", "label": "证券代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "stock_abbreviation", "label": "证券简称", "type": "string", "required": true},
+    {"key": "exchange", "label": "上市交易所", "type": "enum", "required": true, "options": ["上海证券交易所", "深圳证券交易所", "北京证券交易所"]},
+    {"key": "announcement_no", "label": "公告编号", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true, "placeholder": "如：2024年第一季度 / 2024年第三季度"},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true},
+    {"key": "audit_opinion", "label": "审计意见", "type": "enum", "options": ["未经审计"], "default": "未经审计"},
+    {"key": "revenue_current", "label": "本季度营业收入", "type": "currency", "unit": "元", "required": true},
+    {"key": "revenue_ytd", "label": "年初至报告期末营业收入", "type": "currency", "unit": "元"},
+    {"key": "revenue_yoy", "label": "营业收入同比增减", "type": "percentage", "unit": "%"},
+    {"key": "net_profit_current", "label": "本季度归属于上市公司股东的净利润", "type": "currency", "unit": "元", "required": true},
+    {"key": "net_profit_ytd", "label": "年初至报告末归母净利润", "type": "currency", "unit": "元"},
+    {"key": "net_profit_yoy", "label": "净利润同比增减", "type": "percentage", "unit": "%"},
+    {"key": "net_profit_deducted_ytd", "label": "年初至报告末扣非净利润", "type": "currency", "unit": "元"},
+    {"key": "operating_cash_flow_ytd", "label": "年初至报告末经营活动现金流量净额", "type": "currency", "unit": "元"},
+    {"key": "total_assets", "label": "总资产", "type": "currency", "unit": "元"},
+    {"key": "net_assets_attributable", "label": "归属于上市公司股东的净资产", "type": "currency", "unit": "元"},
+    {"key": "eps_basic", "label": "基本每股收益", "type": "currency", "unit": "元/股"},
+    {"key": "roe_weighted", "label": "加权平均净资产收益率", "type": "percentage", "unit": "%"},
+    {"key": "top_shareholders", "label": "前十大股东持股", "type": "table"},
+    {"key": "performance_explanation", "label": "业绩变动说明", "type": "text"},
+    {"key": "major_events", "label": "报告期内重要事项", "type": "text"}
+  ],
+  "structure": {
+    "title": {"text": "${company_name}${report_period}季度报告", "level": "H1"},
+    "subtitle": {"text": "证券代码：${stock_code}  证券简称：${stock_abbreviation}  公告编号：${announcement_no}", "level": "H2"},
+    "disclosure_header": {
+      "enabled": true,
+      "text_template": "本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带责任。"
+    },
+    "sections": [
+      {
+        "heading": "第一节 重要提示",
+        "level": "H2",
+        "body": "公司董事会、监事会及董事、监事、高级管理人员保证季度报告内容的真实、准确、完整，不存在虚假记载、误导性陈述或重大遗漏，并承担个别和连带的法律责任。\n\n本季度财务报表${audit_opinion}。"
+      },
+      {
+        "heading": "第二节 公司基本情况",
+        "level": "H2",
+        "body": "公司名称：${company_name}\n证券代码：${stock_code}  证券简称：${stock_abbreviation}\n交易所：${exchange}\n报告期：${report_period}\n披露日期：${publish_date}",
+        "subsections": [
+          {
+            "heading": "主要会计数据和财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "本报告期主要财务数据（单位：元）",
+              "columns": ["项目", "本报告期", "本报告期比上年同期增减", "年初至报告期末", "年初至报告期末比上年同期增减"],
+              "rows": [
+                ["营业收入", "${revenue_current}", "${revenue_yoy}%", "${revenue_ytd}", "—"],
+                ["归属于上市公司股东的净利润", "${net_profit_current}", "${net_profit_yoy}%", "${net_profit_ytd}", "—"],
+                ["归属于上市公司股东的扣除非经常性损益的净利润", "—", "—", "${net_profit_deducted_ytd}", "—"],
+                ["经营活动产生的现金流量净额", "—", "—", "${operating_cash_flow_ytd}", "—"],
+                ["基本每股收益（元/股）", "${eps_basic}", "—", "—", "—"],
+                ["加权平均净资产收益率（%）", "${roe_weighted}", "—", "—", "—"]
+              ]
+            }
+          },
+          {
+            "heading": "非经常性损益项目和金额",
+            "level": "H3",
+            "body": "公司报告期非经常性损益的具体项目及金额详见季度报告全文附表。"
+          }
+        ]
+      },
+      {
+        "heading": "第三节 重要事项",
+        "level": "H2",
+        "body": "${major_events}",
+        "subsections": [
+          {"heading": "主要财务指标大幅变动说明", "level": "H3", "body": "${performance_explanation}"}
+        ]
+      },
+      {
+        "heading": "第四节 股东信息",
+        "level": "H2",
+        "body": "报告期末公司普通股股东总数及前十名股东持股情况：",
+        "table": {
+          "caption": "前10名股东持股情况",
+          "columns": ["序号", "股东名称", "股东性质", "持股数量", "持股比例"],
+          "rows_template": "${top_shareholders}"
+        }
+      }
+    ],
+    "signature": {"text_template": "${company_name}董事会\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["上市公司", "定期报告", "季报"]}
+}

@@ -1,0 +1,172 @@
+{
+  "template_id": "bank-branch-change",
+  "institution_type": "bank",
+  "announcement_type": "branch-change",
+  "name_cn": "银行分支机构变更公告",
+  "name_en": "Bank Branch Change Announcement",
+  "description": "银行分支机构开业、终止、变更营业场所或业务范围等变更公告模板",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "《中华人民共和国商业银行法》、银保监会《中资商业银行行政许可事项实施办法》",
+  "fields": [
+    {
+      "key": "bank_name",
+      "label": "银行名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "bank_short",
+      "label": "银行简称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "uscc",
+      "label": "统一社会信用代码",
+      "type": "string"
+    },
+    {
+      "key": "change_type",
+      "label": "变更事项",
+      "type": "enum",
+      "required": true,
+      "options": [
+        "分支机构开业",
+        "分支机构终止",
+        "分支机构更名",
+        "营业场所变更",
+        "业务范围变更",
+        "升格/降格"
+      ]
+    },
+    {
+      "key": "branch_name",
+      "label": "分支机构名称",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "branch_old_name",
+      "label": "原分支机构名称",
+      "type": "string"
+    },
+    {
+      "key": "approval_authority",
+      "label": "批准机关",
+      "type": "string",
+      "required": true,
+      "default": "国家金融监督管理总局XX监管局"
+    },
+    {
+      "key": "approval_doc_no",
+      "label": "批准文件文号",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "approval_date",
+      "label": "批准日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "new_address",
+      "label": "变更后营业场所",
+      "type": "string"
+    },
+    {
+      "key": "old_address",
+      "label": "原营业场所",
+      "type": "string"
+    },
+    {
+      "key": "business_scope",
+      "label": "业务范围",
+      "type": "text"
+    },
+    {
+      "key": "effective_date",
+      "label": "变更生效日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "contact_phone",
+      "label": "联系电话",
+      "type": "string"
+    },
+    {
+      "key": "publish_date",
+      "label": "公告日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "structure": {
+    "title": {
+      "text": "${bank_name}关于${change_type}的公告",
+      "level": "H1"
+    },
+    "subtitle": {
+      "text": "分支机构：${branch_name}",
+      "level": "H2"
+    },
+    "sections": [
+      {
+        "heading": "一、变更事项概述",
+        "level": "H2",
+        "body": "经${approval_authority}批准（批准文号：${approval_doc_no}，批准日期：${approval_date}），${bank_name}${branch_name}自${effective_date}起${change_type}。"
+      },
+      {
+        "heading": "二、变更前后情况对照",
+        "level": "H2",
+        "body": "本次变更前后情况如下：",
+        "table": {
+          "caption": "分支机构变更前后情况对照",
+          "columns": [
+            "项目",
+            "变更前",
+            "变更后"
+          ],
+          "rows": [
+            [
+              "分支机构名称",
+              "${branch_old_name}",
+              "${branch_name}"
+            ],
+            [
+              "营业场所",
+              "${old_address}",
+              "${new_address}"
+            ],
+            [
+              "业务范围",
+              "-",
+              "${business_scope}"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "三、其他事项",
+        "level": "H2",
+        "body": "1.本次变更已依法向市场监督管理部门办理变更登记手续。\n2.分支机构变更后，原${branch_old_name}的债权债务由${bank_name}承继。\n3.客户咨询可拨打本行客服电话：${contact_phone}。"
+      }
+    ],
+    "signature": {
+      "text_template": "${bank_name}\n${publish_date}",
+      "align": "right"
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_at": "2026-07-28",
+    "updated_at": "2026-07-28",
+    "source": "manual",
+    "tags": [
+      "银行",
+      "分支机构",
+      "变更"
+    ]
+  }
+}

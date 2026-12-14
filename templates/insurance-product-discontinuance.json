@@ -1,0 +1,65 @@
+{
+  "template_id": "insurance-product-discontinuance",
+  "institution_type": "insurance",
+  "announcement_type": "product-discontinuance",
+  "name_cn": "保险产品停售公告",
+  "name_en": "Insurance Product Discontinuance Announcement",
+  "description": "保险公司停售某款保险产品的公告模板，面向投保人及社会公众",
+  "style_preset": "commercial-clean",
+  "fields": [
+    {"key": "company_name", "label": "公司全称", "type": "string", "required": true},
+    {"key": "product_name", "label": "产品名称", "type": "string", "required": true},
+    {"key": "product_code", "label": "产品编码", "type": "string", "required": true},
+    {"key": "product_type", "label": "产品类型", "type": "enum", "required": true, "options": ["人寿保险", "健康保险", "意外伤害保险", "年金保险", "财产保险", "责任保险", "其他"]},
+    {"key": "discontinuance_date", "label": "停售日期", "type": "date", "required": true},
+    {"key": "discontinuance_reason", "label": "停售原因", "type": "text", "required": true},
+    {"key": "existing_customer_solution", "label": "在售客户处理方案", "type": "text", "required": true},
+    {"key": "customer_service_phone", "label": "客服电话", "type": "string", "required": true},
+    {"key": "official_website", "label": "公司官网", "type": "string"},
+    {"key": "publish_date", "label": "公告日期", "type": "date", "required": true}
+  ],
+  "structure": {
+    "title": {"text": "关于${product_name}停售的公告", "level": "H1"},
+    "subtitle": {"text": "${company_name}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "一、停售产品信息",
+        "level": "H2",
+        "body": "1.产品名称：${product_name}\n2.产品编码：${product_code}\n3.产品类型：${product_type}\n4.停售日期：${discontinuance_date}",
+        "subsections": [
+          {
+            "heading": "停售产品基本信息",
+            "level": "H3",
+            "table": {
+              "caption": "停售产品基本信息",
+              "columns": ["项目", "内容"],
+              "rows": [
+                ["产品名称", "${product_name}"],
+                ["产品编码", "${product_code}"],
+                ["产品类型", "${product_type}"],
+                ["停售日期", "${discontinuance_date}"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "二、停售原因",
+        "level": "H2",
+        "body": "${discontinuance_reason}"
+      },
+      {
+        "heading": "三、客户服务安排",
+        "level": "H2",
+        "body": "对于已购买${product_name}的客户，公司将按以下方案妥善处理：\n${existing_customer_solution}\n\n自${discontinuance_date}起，公司将不再接受${product_name}的新单投保申请。已生效保单的效力不受影响，公司将严格按照保险合同约定继续承担保险责任并提供理赔服务。"
+      },
+      {
+        "heading": "四、联系方式",
+        "level": "H2",
+        "body": "如对本次产品停售有任何疑问，欢迎通过以下方式联系我们：\n1.客服电话：${customer_service_phone}\n2.公司官网：${official_website}\n3.您也可前往${company_name}各分支机构柜台咨询。"
+      }
+    ],
+    "signature": {"text_template": "${company_name}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["保险", "产品停售", "客户公告"]}
+}

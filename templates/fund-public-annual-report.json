@@ -1,0 +1,156 @@
+{
+  "template_id": "fund-public-annual-report",
+  "institution_type": "fund-public",
+  "announcement_type": "annual-report",
+  "name_cn": "公募基金年度报告",
+  "name_en": "Public Fund Annual Report",
+  "description": "公募基金年度报告模板，依据证监会《公开募集证券投资基金信息披露管理办法》及《公开募集证券投资基金信息披露XBRL模板》",
+  "style_preset": "listed-disclosure",
+  "regulation_basis": "证监会《公开募集证券投资基金信息披露管理办法》《公开募集证券投资基金信息披露XBRL模板第3号<年度报告>》",
+  "fields": [
+    {"key": "fund_full_name", "label": "基金全称", "type": "string", "required": true},
+    {"key": "fund_short_name", "label": "基金简称", "type": "string", "required": true},
+    {"key": "fund_code", "label": "基金代码", "type": "string", "required": true, "pattern": "^\\d{6}$"},
+    {"key": "fund_type", "label": "基金类型", "type": "enum", "required": true, "options": ["股票型", "混合型", "债券型", "货币市场基金", "指数型", "QDII", "FOF", "REITs", "ETF", "LOF"]},
+    {"key": "management_company", "label": "基金管理人", "type": "string", "required": true},
+    {"key": "custodian", "label": "基金托管人", "type": "string", "required": true},
+    {"key": "report_period", "label": "报告期", "type": "date_range", "required": true},
+    {"key": "publish_date", "label": "披露日期", "type": "date", "required": true},
+    {"key": "fund_manager", "label": "基金经理", "type": "string", "required": true},
+    {"key": "net_asset_value", "label": "期末基金资产净值", "type": "currency", "unit": "元", "required": true},
+    {"key": "fund_share_balance", "label": "期末基金份额总额", "type": "number", "unit": "份", "required": true},
+    {"key": "unit_nav", "label": "期末基金份额净值", "type": "currency", "unit": "元/份", "required": true},
+    {"key": "cumulative_nav", "label": "期末累计净值", "type": "currency", "unit": "元/份"},
+    {"key": "period_return_rate", "label": "本期利润", "type": "currency", "unit": "元"},
+    {"key": "weighted_return_rate", "label": "本期加权平均净值利润率", "type": "percentage", "unit": "%"},
+    {"key": "annual_return_rate", "label": "本期份额净值增长率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "benchmark_return_rate", "label": "同期业绩比较基准收益率", "type": "percentage", "unit": "%", "required": true},
+    {"key": "benchmark_difference", "label": "超额收益", "type": "percentage", "unit": "%"},
+    {"key": "investment_strategy_review", "label": "投资策略和运作分析", "type": "text", "required": true},
+    {"key": "performance_review", "label": "业绩表现分析", "type": "text", "required": true},
+    {"key": "market_outlook", "label": "管理人对宏观经济、证券市场及行业走势的简要展望", "type": "text", "required": true},
+    {"key": "top_holdings", "label": "前十大股票/债券投资明细", "type": "table"},
+    {"key": "industry_allocation", "label": "行业分类股票投资组合", "type": "table"},
+    {"key": "asset_allocation", "label": "期末资产组合", "type": "table"},
+    {"key": "major_events", "label": "报告期内重大事件", "type": "text"},
+    {"key": "audit_opinion", "label": "审计意见", "type": "enum", "required": true, "options": ["标准无保留意见", "带强调事项段的无保留意见", "保留意见", "无法表示意见", "否定意见"]}
+  ],
+  "structure": {
+    "title": {"text": "${fund_full_name}${report_period}年度报告", "level": "H1"},
+    "subtitle": {"text": "基金简称：${fund_short_name}  基金代码：${fund_code}  基金类型：${fund_type}", "level": "H2"},
+    "sections": [
+      {
+        "heading": "重要提示",
+        "level": "H2",
+        "body": "基金管理人的董事会及董事保证本报告所载资料不存在虚假记载、误导性陈述或重大遗漏，并对其内容的真实性、准确性和完整性承担个别及连带法律责任。\n\n本年度报告已经三分之二以上独立董事签字同意，并由董事长签发。\n\n基金托管人${custodian}根据本基金合同规定，于${publish_date}复核了本报告中的财务指标、净值表现、利润分配情况、财务会计报告、投资组合报告等内容，保证复核内容真实、准确、完整。"
+      },
+      {
+        "heading": "基金简介",
+        "level": "H2",
+        "body": "1.基金基本情况\n基金全称：${fund_full_name}\n基金简称：${fund_short_name}\n基金代码：${fund_code}\n基金类型：${fund_type}\n基金管理人：${management_company}\n基金托管人：${custodian}\n报告期：${report_period}"
+      },
+      {
+        "heading": "主要财务指标、基金净值表现及利润分配",
+        "level": "H2",
+        "subsections": [
+          {
+            "heading": "主要会计数据和财务指标",
+            "level": "H3",
+            "table": {
+              "caption": "主要财务指标（单位：元）",
+              "columns": ["项目", "本期数据"],
+              "rows": [
+                ["本期已实现收益", "-"],
+                ["本期利润", "${period_return_rate}"],
+                ["加权平均基金份额本期利润", "-"],
+                ["期末基金资产净值", "${net_asset_value}"],
+                ["期末基金份额净值", "${unit_nav}元/份"],
+                ["期末累计净值", "${cumulative_nav}元/份"]
+              ]
+            }
+          },
+          {
+            "heading": "基金净值表现",
+            "level": "H3",
+            "table": {
+              "caption": "基金净值表现与业绩比较基准对比",
+              "columns": ["阶段", "份额净值增长率", "业绩比较基准收益率", "差值"],
+              "rows": [
+                ["过去三个月", "-", "-", "-"],
+                ["过去六个月", "-", "-", "-"],
+                ["过去一年", "${annual_return_rate}%", "${benchmark_return_rate}%", "${benchmark_difference}%"],
+                ["过去三年", "-", "-", "-"],
+                ["自基金合同生效起至今", "-", "-", "-"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "管理人报告",
+        "level": "H2",
+        "body": "1.基金经理简介：${fund_manager}\n2.报告期内基金投资策略和运作分析：${investment_strategy_review}\n3.报告期内基金的业绩表现：${performance_review}\n4.管理人对宏观经济、证券市场及行业走势的简要展望：${market_outlook}"
+      },
+      {
+        "heading": "托管人报告",
+        "level": "H2",
+        "body": "本报告期内，本基金托管人${custodian}严格遵守《证券投资基金法》及其他法律法规和基金合同的规定，对${fund_full_name}的投资运作等方面进行了监督，未发现基金管理人有损害基金份额持有人利益的行为。"
+      },
+      {
+        "heading": "审计报告",
+        "level": "H2",
+        "body": "本基金年度财务报告已经审计，审计意见类型：${audit_opinion}。"
+      },
+      {
+        "heading": "投资组合报告",
+        "level": "H2",
+        "subsections": [
+          {
+            "heading": "期末基金资产组合情况",
+            "level": "H3",
+            "table": {
+              "caption": "期末基金资产组合",
+              "columns": ["序号", "项目", "金额（元）", "占基金总资产比例（%）"],
+              "rows_template": "${asset_allocation}"
+            }
+          },
+          {
+            "heading": "按行业分类的股票投资组合",
+            "level": "H3",
+            "table": {
+              "caption": "期末按行业分类的股票投资组合",
+              "columns": ["代码", "行业类别", "公允价值（元）", "占基金资产净值比例（%）"],
+              "rows_template": "${industry_allocation}"
+            }
+          },
+          {
+            "heading": "期末按公允价值占基金资产净值比例大小排序的前十名股票投资明细",
+            "level": "H3",
+            "table": {
+              "caption": "期末前十大股票投资明细",
+              "columns": ["序号", "股票代码", "股票名称", "数量（股）", "公允价值（元）", "占基金资产净值比例（%）"],
+              "rows_template": "${top_holdings}"
+            }
+          }
+        ]
+      },
+      {
+        "heading": "基金份额持有人信息",
+        "level": "H2",
+        "body": "报告期末基金份额持有人户数及结构详见报告全文。"
+      },
+      {
+        "heading": "开放式基金份额变动",
+        "level": "H2",
+        "body": "本报告期基金份额总额变动情况：\n期末基金份额总额：${fund_share_balance}份。"
+      },
+      {
+        "heading": "重大事件揭示",
+        "level": "H2",
+        "body": "${major_events}"
+      }
+    ],
+    "signature": {"text_template": "基金管理人：${management_company}\n基金托管人：${custodian}\n${publish_date}", "align": "right"}
+  },
+  "metadata": {"version": "1.0.0", "created_at": "2026-07-28", "updated_at": "2026-07-28", "source": "manual", "tags": ["公募基金", "年报"]}
+}
