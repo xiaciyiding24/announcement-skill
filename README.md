@@ -4,9 +4,9 @@
 
 ![封面：公告与合同 合规生成器 — Announcement & Contract Generator](assets/cover.png)
 
-> **中文** · 93 套公告模板 × 25 类机构，三引擎确定性合规审核，逐条给出合同修改依据。
+> **中文** · 公告与合同生成：93 套模板 × 25 类机构，三引擎合规审核、合同逐条审查，28 个 MCP 工具，默认免 Key
 >
-> **English** · One tool for institutional announcements, disclosures, official documents and contracts: 93 templates, 25 institution types, deterministic three-engine compliance review, contract audit and 28 stdio MCP tools — no API key by default.
+> **English** · Announcement and contract generator: 93 templates across 25 institution types, three-engine compliance review, clause-level contract audit, 28 MCP tools, no API key
 
 **中文** · [English](#english)
 
