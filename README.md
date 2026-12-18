@@ -10,6 +10,8 @@
 
 **中文** · [English](#english)
 
+[![Listed on m8ven.ai](https://img.shields.io/badge/m8ven.ai-Listed-7c3aed?style=for-the-badge)](https://m8ven.ai/mcp/xiaciyiding24/announcement-skill)
+
 ---
 
 <!-- quickstart:start -->
