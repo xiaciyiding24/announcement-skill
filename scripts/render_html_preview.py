@@ -311,6 +311,9 @@ def build_css(preset: dict, template: dict, registry: dict) -> str:
     css_blocks.append(block("h2", "h2", "left"))
     css_blocks.append(block("h3", "h3", "left"))
     css_blocks.append(block("body", "body", "justify"))
+    css_blocks.append(""".body-lines {
+  text-indent: 0;
+}""")
     css_blocks.append(block("table-header", "table_header", "center"))
     css_blocks.append(block("table-cell", "table_cell", "left"))
     css_blocks.append(block("caption", "caption", "center"))
@@ -406,9 +409,10 @@ def render_section_html(section: dict, data: dict, depth: int = 2) -> str:
         for para in re.split(r"\n\s*\n", body_text):
             para = para.strip()
             if para:
-                # 段内换行保留
+                # 段内换行保留；字段/编号型多行块不沿用普通段落的首行缩进。
                 para_html = html.escape(para).replace("\n", "<br>")
-                parts.append(f'<p class="body">{para_html}</p>')
+                para_class = "body body-lines" if "\n" in para else "body"
+                parts.append(f'<p class="{para_class}">{para_html}</p>')
 
     table = section.get("table")
     if table:
@@ -483,20 +487,17 @@ def render_html(template: dict, data: dict, preset: dict, registry: dict, editab
     edit_toolbar = ""
     if editable:
         edit_toolbar = """
-  <div id="edit-toolbar" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#1F4E79;color:#fff;padding:10px 20px;font-family:'Microsoft YaHei',Arial,sans-serif;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+  <div id="edit-toolbar" style="position:sticky;top:0;z-index:9999;background:#1F4E79;color:#fff;padding:10px 20px;margin-bottom:16px;font-family:'Microsoft YaHei',Arial,sans-serif;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
     <span style="font-weight:bold;">✏️ 编辑模式</span>
     <span style="margin-left:15px;opacity:0.8;">直接在页面上点击编辑文字、表格内容</span>
     <button onclick="exportEdited()" style="float:right;background:#fff;color:#1F4E79;border:none;padding:6px 18px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:13px;">📥 导出修改后的 HTML</button>
     <button onclick="exportMarkdown()" style="float:right;margin-right:10px;background:transparent;color:#fff;border:1px solid #fff;padding:5px 15px;border-radius:4px;cursor:pointer;font-size:13px;">📝 导出 Markdown</button>
   </div>
-  <div style="height:50px;"></div>
   <script>
   function exportEdited(){
     var clone = document.documentElement.cloneNode(true);
     var toolbar = clone.querySelector('#edit-toolbar');
     if(toolbar) toolbar.remove();
-    var spacer = clone.querySelector('div[style*="height:50px"]');
-    if(spacer) spacer.remove();
     clone.querySelector('.page').removeAttribute('contenteditable');
     var html = '<!DOCTYPE html>\\n' + clone.outerHTML;
     var blob = new Blob([html], {type:'text/html;charset=utf-8'});

@@ -41,8 +41,11 @@ PY = sys.executable
 ALLOWED_DIRS = ("scripts", "templates", "rules", "references", "presets", "fonts")
 ROOT_FILES = ("SKILL.md", "package.json", "pyproject.toml", "requirements.txt", "setup.sh")
 DEV_ONLY = ("build_skill_zip.py", "build_expert_package.py", "make_avatar.py",
-            "clean.py", "README.md", "CHANGELOG.md", ".gitignore", "pytest.ini")
-DEV_ONLY_DIRS = ("agents", ".codebuddy-plugin", "avatars", "skills", "_avatar_assets")
+            "clean.py", "README.md", "CHANGELOG.md", ".gitignore", "pytest.ini",
+            "cordis.patch.yml", "icon.svg")
+# DSH bundle 的目录与资产不进入旧 WorkBuddy 上传 zip。
+DEV_ONLY_DIRS = ("agents", ".codebuddy-plugin", "avatars", "skills", "_avatar_assets",
+                 "docs", "locale", "skill", "assets")
 BANNED_DIRS = ("__pycache__", "library", "output", "tests", "data", "node_modules",
                ".git", ".pytest_cache", ".venv", "venv", "dist", "build")
 TEXT_EXT = {".md", ".py", ".json", ".js", ".sh", ".toml", ".txt", ".yaml", ".ini"}
@@ -193,7 +196,7 @@ def check_version_chain(fields: dict) -> str:
 
 
 def check_tool_count_claim(fields: dict) -> int:
-    """文档里的 24 个工具必须与 mcp_server 的 TOOL_DEFS 实数对得上。"""
+    """文档里的 28 个工具必须与 mcp_server 的 TOOL_DEFS 实数对得上。"""
     mcpt = (ROOT / "scripts" / "mcp_server.py").read_text(encoding="utf-8")
     block = mcpt.split("TOOL_DEFS = [", 1)
     if len(block) != 2:

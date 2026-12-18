@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "announcement-skill"
-version = "1.5.1"
+version = "1.6.0"
 description = "面向各类机构的公告、披露、公文、合同生成、搜索、解析、审核与管理系统"
 readme = "SKILL.md"
 requires-python = ">=3.8"
@@ -34,7 +34,7 @@ parse = [
     "Pillow>=10.0.0",
     "playwright>=1.40.0",
 ]
-# MCP Server 运行时
+# 可选：仅 --sdk 兼容路径需要；默认内置 stdio 服务无需 mcp 包
 mcp = ["mcp>=1.0.0"]
 
 [tool.setuptools]

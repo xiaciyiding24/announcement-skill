@@ -81,10 +81,10 @@ def find_template(template_id: str) -> dict | None:
 
 
 def list_templates(institution: str | None = None, atype: str | None = None) -> list[dict]:
-    """列出所有模板。"""
+    """列出所有公告模板（不含 contracts-*.json 合同模板）。"""
     templates = []
     for p in sorted(TEMPLATES_DIR.rglob("*.json")):
-        if p.name.startswith("_"):
+        if p.name.startswith("_") or p.name.startswith("contracts-"):
             continue
         try:
             d = json.loads(p.read_text(encoding="utf-8"))

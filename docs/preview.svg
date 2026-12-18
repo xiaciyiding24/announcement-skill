@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="An announcement document passes a shield check and becomes a completed compliance checklist">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAFCFF"/>
+      <stop offset="1" stop-color="#EAF3FC"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1F8FF"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3D7BC0"/>
+      <stop offset="1" stop-color="#1F4F8A"/>
+    </linearGradient>
+    <linearGradient id="sealFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD66B"/>
+      <stop offset="1" stop-color="#EBA32C"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="640" height="300" rx="24"/></clipPath>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#A6C5E2"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="640" height="300" rx="24" fill="url(#bg)"/>
+    <circle cx="29" cy="36" r="72" fill="#D9E9F9" opacity=".55"/>
+    <circle cx="614" cy="277" r="96" fill="#D9E9F9" opacity=".5"/>
+    <rect x="520" y="22" width="94" height="48" fill="url(#dots)" opacity=".55"/>
+  </g>
+
+  <!-- Left: an announcement document with a gold seal -->
+  <g transform="translate(-8 0)">
+    <rect x="78" y="50" width="174" height="210" rx="18" fill="#B9D0E8" opacity=".55"/>
+    <rect x="70" y="42" width="174" height="210" rx="18" fill="url(#paper)" stroke="#BDD3EA" stroke-width="2"/>
+    <path d="M88 42h138a18 18 0 0 1 18 18v20H70V60a18 18 0 0 1 18-18Z" fill="#245B9E"/>
+    <rect x="86" y="56" width="96" height="8" rx="4" fill="#F7FBFF"/>
+    <rect x="86" y="69" width="58" height="4" rx="2" fill="#9FC8EC"/>
+    <circle cx="226" cy="57" r="5" fill="#F5BD4B"/>
+    <rect x="88" y="95" width="114" height="10" rx="5" fill="#274F7C"/>
+    <rect x="88" y="117" width="124" height="6" rx="3" fill="#C7D8E8"/>
+    <rect x="88" y="135" width="102" height="6" rx="3" fill="#C7D8E8"/>
+    <rect x="88" y="153" width="136" height="6" rx="3" fill="#D4E1EE"/>
+    <rect x="88" y="171" width="114" height="6" rx="3" fill="#D4E1EE"/>
+    <rect x="88" y="189" width="132" height="6" rx="3" fill="#D4E1EE"/>
+    <rect x="88" y="207" width="98" height="6" rx="3" fill="#D4E1EE"/>
+    <rect x="88" y="225" width="74" height="6" rx="3" fill="#D4E1EE"/>
+    <circle cx="210" cy="215" r="26" fill="#F9FCFF"/>
+    <circle cx="210" cy="215" r="22.5" fill="url(#sealFill)"/>
+    <circle cx="210" cy="215" r="18" fill="none" stroke="#FFF3C4" stroke-width="1.4" opacity=".9"/>
+    <path d="M210 205 219.5 211.9 214.2 216.4 215.9 223.1 210 219.4 204.1 223.1 205.8 216.4 200.5 211.9Z" fill="#FFF6DA"/>
+  </g>
+
+  <!-- Flow arrows -->
+  <path d="M245 154h19m-7-6 7 6-7 6" fill="none" stroke="#7EA6CB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M383 154h18m-7-6 7 6-7 6" fill="none" stroke="#7EA6CB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center: the deterministic compliance check -->
+  <circle cx="320" cy="154" r="56" fill="#D9E9F8"/>
+  <circle cx="320" cy="154" r="49" fill="#ECF5FE"/>
+  <path d="M320 100 362 116V148C362 177 343.4 197.8 320 208 296.6 197.8 278 177 278 148V116Z" fill="url(#shieldFill)"/>
+  <path d="M320 100 362 116V148C362 177 343.4 197.8 320 208 296.6 197.8 278 177 278 148V116Z" transform="translate(320 154) scale(.82) translate(-320 -154)" fill="none" stroke="#B3D4F2" stroke-width="2.4" opacity=".65"/>
+  <path d="M298 153l15 15 29-33" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m367 95 3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5Z" fill="#F2B544"/>
+
+  <!-- Right: a verified compliance checklist -->
+  <rect x="412" y="55" width="170" height="192" rx="18" fill="#B9D0E8" opacity=".55"/>
+  <rect x="404" y="47" width="170" height="192" rx="18" fill="url(#paper)" stroke="#BDD3EA" stroke-width="2"/>
+  <rect x="426" y="70" width="82" height="10" rx="5" fill="#214A76"/>
+  <rect x="426" y="88" width="52" height="5" rx="2.5" fill="#A9BDD2"/>
+  <circle cx="550" cy="77" r="14" fill="#E3F6EC"/>
+  <path d="m543 77 5 5 10-11" fill="none" stroke="#1D9568" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M426 107h126" fill="none" stroke="#D7E4F1" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="440" cy="128" r="11.5" fill="#E4F6EC"/>
+  <path d="m434 128 4 4 8-8" fill="none" stroke="#269A6C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="458" y="120" width="78" height="8" rx="4" fill="#416487"/>
+  <rect x="458" y="133" width="48" height="5" rx="2.5" fill="#B6C8DA"/>
+
+  <circle cx="440" cy="155" r="11.5" fill="#E4F6EC"/>
+  <path d="m434 155 4 4 8-8" fill="none" stroke="#269A6C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="458" y="147" width="67" height="8" rx="4" fill="#416487"/>
+  <rect x="458" y="160" width="54" height="5" rx="2.5" fill="#B6C8DA"/>
+
+  <circle cx="440" cy="182" r="11.5" fill="#E4F6EC"/>
+  <path d="m434 182 4 4 8-8" fill="none" stroke="#269A6C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="458" y="174" width="82" height="8" rx="4" fill="#416487"/>
+  <rect x="458" y="187" width="41" height="5" rx="2.5" fill="#B6C8DA"/>
+
+  <circle cx="440" cy="209" r="11.5" fill="#E4F6EC"/>
+  <path d="m434 209 4 4 8-8" fill="none" stroke="#269A6C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="458" y="201" width="73" height="8" rx="4" fill="#416487"/>
+  <rect x="458" y="214" width="50" height="5" rx="2.5" fill="#B6C8DA"/>
+</svg>

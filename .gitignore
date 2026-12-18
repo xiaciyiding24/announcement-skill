@@ -16,3 +16,8 @@ Thumbs.db
 # 打包产物
 dist/
 *.zip
+*.tgz
+
+# 插件运行期数据（模板库索引等）
+library/
+node_modules/

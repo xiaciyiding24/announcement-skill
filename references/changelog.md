@@ -2,6 +2,20 @@
 
 SKILL.md 只保留最近一版要点，完整历史记录在此。两点阅读约定：文中出现的路径为当时结构，现役路径以 SKILL.md 正文与 `scripts/` 代码为准；文中提到的 `tests/` 及其文件名属于开发仓库产物，**不随本技能包分发**，发布前的形状断言与端到端自证由开发侧构建脚本把守。
 
+## v1.6.0 更新日志（2026-12-18）
+
+本轮把 announcement-skill 改造成可上架 dsh-market 的 DeepSeek Harness 原生插件，并把 stdio MCP 服务改为零第三方依赖的内置实现。
+
+- **DSH bundle**：`package.json` 增加 `dsh.bundle.patch`、`engines.dsh` 与打包白名单；新增 `cordis.patch.yml`，动态从已安装包解析路径，挂载 `@deepseek-ai/dsh-mcp-client`（serverName `announcement`）和 `@deepseek-ai/dsh-skill-filesystem` 的短指南。
+- **中英文元数据与配图**：新增 `locale/zh.json`、`locale/en.json`（能力、依赖、联网/外传边界、停用影响与法律提示）、`docs/DETAIL.md`、`docs/DETAIL.zh.md`、`docs/preview.svg`、`icon.svg` 与 `assets/store-icon.png`。
+- **内置 stdio JSON-RPC 服务**：`scripts/mcp_server.py` 默认无需 `mcp` 包即可提供 initialize、tools/list、tools/call 等 28 个工具；支持 2025-06-18、2025-03-26、2024-11-05 协议回退，`--sdk` 保留旧 SDK 兼容路径。
+- **工具契约与错误边界**：`tools/list` 的 inputSchema 从函数签名派生；校验未知参数、必填项与标量类型（布尔值不当作整数）；工具异常统一返回脱敏的错误与 `isError`。
+- **缺陷修复**：公告模板列表不再混入 `contracts-*.json` 合同模板。
+- **环境自检真实化**：`check_environment` 报告真实 Python 版本、当前解释器的依赖 import 探测与逐项 `capabilities`（含 `missing` 与限制说明）；`ok:true` 只表示基础运行时可用，不再暗示可选依赖已就绪。
+- **可编辑 HTML 预览**：编辑工具栏改为 sticky，滚动后不再盖住正文；含换行的字段型段落取消首行缩进，普通叙述段落保持原缩进。
+- **DSH 指南与 README**：新增 `skill/announcement-contract-toolkit/SKILL.md`，引导先检查环境，再按模板→补全→预览→导出工作；说明联网搜索、云端 OCR 的边界。README 改为完整双语说明。
+- **测试**：新增 `tests/test_dsh_bundle.py` 回归，检查插件清单、locale、详情图、技能 bundle 与打包白名单；版本链同步到 1.6.0。
+
 ## v1.5.1 更新日志（2026-11-29）
 
 本轮只做**技能规范合规**，功能、模板与规则内容零改动（依据 <https://open.workbuddy.cn/docs/skill>）：

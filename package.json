@@ -1,8 +1,70 @@
 {
-  "name": "announcement-skill",
-  "version": "1.5.1",
-  "description": "面向各类机构的公告、披露、公文、合同生成、搜索、解析、审核与管理系统",
-  "private": true,
+  "name": "dsh-announcement-skill",
+  "version": "1.6.0",
+  "description": "Announcement and contract compliance toolkit for DeepSeek Harness: 93 templates, deterministic audits, six-dimension risk analysis and 28 MCP tools.",
+  "license": "MIT",
+  "author": "Skill of Me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaciyiding24/announcement-skill.git"
+  },
+  "homepage": "https://github.com/xiaciyiding24/announcement-skill#readme",
+  "bugs": {
+    "url": "https://github.com/xiaciyiding24/announcement-skill/issues"
+  },
+  "icon": "./icon.svg",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "assets",
+    "skill",
+    "scripts",
+    "templates",
+    "rules",
+    "presets",
+    "references",
+    "fonts",
+    "agents",
+    "README.md",
+    "LICENSE",
+    "SKILL.md",
+    "requirements.txt",
+    "pyproject.toml",
+    "setup.sh"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-market",
+    "announcement",
+    "contract",
+    "compliance",
+    "mcp",
+    "公告",
+    "合同",
+    "合规",
+    "审核",
+    "公文",
+    "信息披露",
+    "template",
+    "audit"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "dependencies": {
     "docx": "^9.7.1",
     "image-size": "^2.0.2"

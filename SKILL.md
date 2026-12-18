@@ -1,6 +1,6 @@
 ---
 name: announcement-skill
-version: 1.5.1
+version: 1.6.0
 display_name: 公告与合同生成管理
 display_name_en: "Announcement & Contract Generator"
 author: "Skill of Me"
@@ -19,7 +19,7 @@ license: MIT
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 
-# 公告技能 v1.5.1
+# 公告技能 v1.6.0
 
 面向各类机构的**公告、披露、通告、公文、合同**生成、搜索、解析、审核与管理一体化工具。默认采用**免 API Key 核心流程**，适用于起草：
 
@@ -34,7 +34,8 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 
 ## 版本要点
 
-- **v1.5.1（当前版本）— 技能规范合规**：能力与模板内容不变，按
+- **v1.6.0（当前版本）— DSH 原生插件**：新增 DSH 插件清单、`cordis.patch.yml`、中英文 locale、`docs/preview.svg`、`icon.svg`、市场图标和 DSH 短指南 `skill/announcement-contract-toolkit/SKILL.md`。28 个工具改由内置 stdio JSON-RPC 服务提供，默认无需安装 `mcp` 包；修复模板列表混入合同模板，工具 schema 从函数签名派生并校验参数，错误统一脱敏。在 DSH 安装 dsh-announcement-skill 并启用后，先调用 `mcp__announcement__check_environment`。
+- **v1.5.1 — 技能规范合规**：能力与模板内容不变，按
   <https://open.workbuddy.cn/docs/skill> 补齐交付形态。
   - frontmatter 补 `examples_zh` / `examples_en` 各 3 条（详情页「试试这样用」），
     `description` 保持"用途 + 触发词"一句式；

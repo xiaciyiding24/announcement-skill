@@ -1,0 +1,44 @@
+# dsh-announcement-skill bundle patch layer.
+#
+# Two rows make up the DSH plugin:
+#   1. announcement-skill-mcp   - the in-box MCP client bridge launches the
+#      packaged Python stdio server through scripts/dsh_mcp_launcher.cjs.
+#   2. announcement-skill-guide - the in-box skill-filesystem provider exposes
+#      the short DSH usage guide in skill/announcement-contract-toolkit.
+#
+# Paths are resolved from the installed package (Loader baseUrl), never from
+# the current working directory. Set ANNOUNCEMENT_SKILL_PYTHON before starting
+# DSH when Python 3.8+ is not on PATH.
+
+- insert:
+    - id: announcement-skill-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: announcement
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-announcement-skill/package.json')), 'scripts', 'dsh_mcp_launcher.cjs')
+        cwd: !!js process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-announcement-skill/package.json'))
+        toolCallTimeoutMs: 120000
+        startupTimeoutMs: 30000
+        closeTimeoutMs: 5000
+        failOnStartupError: true
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+          ANNOUNCEMENT_SKILL_PYTHON: !!js process.env.ANNOUNCEMENT_SKILL_PYTHON || ''
+
+    - id: announcement-skill-guide
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: announcement-skill-plugin
+        includeDefaultRoots: false
+        watch: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-announcement-skill/package.json')), 'skill')

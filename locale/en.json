@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Announcement & Contract Compliance Toolkit",
+    "description": "End-to-end announcement, disclosure, official-document and contract toolkit for institutions: 93 announcement templates across 25 institution types and 6 contract templates, with template drafting, Markdown/HTML previews, Word export, public-source search, PDF/image parsing, deterministic compliance audit, six-dimension risk analysis and clause comparison. Exposes 28 mcp__announcement__* tools to DSH. Core generation and audit run locally without an API key and require Python 3.8+. Start with mcp__announcement__check_environment to check the interpreter and dependencies. Search, PDF/OCR and Word export depend on optional installed packages; online lookups or optional cloud AI may send your query, submitted text or images to the relevant service. Disabling the plugin removes its tools and guide without deleting exported files. Audit and risk results are decision support, not legal advice.",
+    "detail": "docs/DETAIL.md"
+  }
+}

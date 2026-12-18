@@ -1,4 +1,4 @@
-# announcement-skill v1.5.1 Python 依赖
+# announcement-skill v1.6.0 Python 依赖
 # ======================================
 # 三层依赖，按需安装（逐层单独给命令，pip 没有"只装某一层"的开关）：
 #
@@ -15,10 +15,10 @@
 #   第3层 云端增强（需 API Key，不装也能跑完整流程）
 #     pip install "openai>=1.0.0"     # httpx 由 openai SDK 自动带入
 #
-#   MCP Server 运行时（只有 scripts/mcp_server.py 需要，其余脚本不需要）
-#     pip install "mcp>=1.0.0"
-#     没装也能自检：python scripts/mcp_server.py check 会列出 24 个工具与依赖状态；
-#     但直接启动服务会打印安装提示并以退出码 2 结束（不提供 stdio 服务）。
+#   MCP 兼容层（可选；默认 stdio 服务使用内置 JSON-RPC，零第三方依赖）
+#     python scripts/mcp_server.py stdio      # 默认，无需安装 mcp 包
+#     python scripts/mcp_server.py check      # 自检，列出 28 个工具与依赖状态
+#     pip install "mcp>=1.0.0"                # 只有 --sdk 兼容路径才需要
 #
 # 一次装齐第1+2层（第3层在文件里是注释状态，需要时取消注释或单独执行上面的命令）：
 #   pip install -r requirements.txt
@@ -55,6 +55,6 @@ playwright>=1.40.0        # HTML→PDF 浏览器渲染（非 OCR，与上一层�
 # httpx>=0.25.0           # openai SDK 底层依赖，通常无需显式安装
 
 # ============================================================
-# MCP Server 运行时（不进 -r 默认安装，对应 pyproject 的 mcp 分组）
+# 可选 MCP 兼容层（不进 -r 默认安装，对应 pyproject 的 mcp 分组；仅 --sdk 需要）
 # ============================================================
-# mcp>=1.0.0              # scripts/mcp_server.py 的 FastMCP 服务端
+# mcp>=1.0.0              # 只有 python scripts/mcp_server.py --sdk 才导入

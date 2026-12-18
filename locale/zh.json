@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "公告与合同合规工具",
+    "description": "面向各类机构的公告、披露、公文与合同全流程工具：93 套公告模板、25 类机构、6 套合同模板，支持模板生成、Markdown/HTML 预览、Word 导出、公开源检索、PDF/图片解析、确定性合规审核、六维风险分析与条款对比，通过 28 个 mcp__announcement__* 工具接入 DSH。核心生成与审核在本地完成、无需 API Key，需要本机 Python 3.8+，并建议先调用 mcp__announcement__check_environment 检查环境与依赖；搜索、PDF/OCR、Word 导出按需使用已安装的依赖，联网搜索或可选云端 AI 可能向相应服务发送查询、所提交的文本或图片。停用插件会移除工具与指南，不删除已导出的文件。审核与风险结果仅作辅助，不构成法律意见。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

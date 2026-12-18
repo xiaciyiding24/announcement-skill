@@ -17,13 +17,15 @@ announcement-skill MCP Server (stdio)
 
 启动
 ----
-    python scripts/mcp_server.py            # 以 stdio 协议启动 MCP Server
+    python scripts/mcp_server.py            # 以 stdio 协议启动（内置协议实现，零依赖）
     python scripts/mcp_server.py check      # 自检（不依赖 mcp 包）
+    python scripts/mcp_server.py --sdk       # 可选：改用已安装的 mcp SDK 启动
 """
 from __future__ import annotations
 
 import contextlib
 import io
+import inspect
 import json
 import os
 import sys
@@ -36,7 +38,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 
 
 # ---------------------------------------------------------------------------
@@ -643,14 +645,35 @@ def list_style_presets() -> dict:
 # ===========================================================================
 # (F) 环境自检
 # ===========================================================================
+MCP_PY_DEPS = (
+    "requests", "bs4", "lxml", "httpx", "openpyxl", "docx", "PIL",
+    "fitz", "pdfplumber", "paddleocr", "pytesseract", "playwright", "openai",
+)
+MCP_SYS_PY311_DEPS = ("fitz", "pdfplumber", "paddleocr", "pytesseract", "playwright", "PIL")
+
+
 def check_environment() -> dict:
-    """探测运行环境：Python 版本/系统 py3.11/关键可选依赖/字体/外部工具(LO/tesseract/node docx)/环境变量。"""
+    """探测运行环境与可选能力就绪度。
+
+    ok 只表示内置 MCP 基础运行时可用（本工具能执行），不代表可选依赖齐全；
+    各能力的依赖探测见 capabilities（import 探测，不是端到端实测）。
+    """
     try:
+        import platform
         import env_check as ec
-        report = {"skill_dir": str(SKILL_DIR)}
-        py_default, py_ver = ec.find_python()
-        report["python"] = {"default": py_default, "version": py_ver,
-                            "system_py311": ec.resolve_sys_py311()}
+        py_default, py311 = ec.find_python()
+        current_deps = ec.check_py_deps(py_default or "", list(MCP_PY_DEPS))
+        sys311_deps = ec.check_py_deps(py311 or "", list(MCP_SYS_PY311_DEPS))
+        report = {
+            "skill_dir": str(SKILL_DIR),
+            "python": {
+                "default": py_default,
+                "version": platform.python_version(),
+                "system_py311": py311,
+                "dependencies": current_deps,
+                "system_py311_dependencies": sys311_deps,
+            },
+        }
         for fn_name in ("check_fonts", "check_libreoffice", "check_tesseract",
                         "check_node_docx", "check_env_vars"):
             fn = getattr(ec, fn_name, None)
@@ -662,7 +685,53 @@ def check_environment() -> dict:
                     report[key] = fn()
             except Exception as inner:  # noqa: BLE001
                 report[key] = {"error": str(inner)}
-        report["ok"] = True
+
+        def missing_for(names):
+            return [name for name in names if not current_deps.get(name)]
+
+        def capability(ready, missing, note=""):
+            item = {"ready": bool(ready), "missing": list(missing)}
+            if note:
+                item["note"] = note
+            return item
+
+        env_vars = report.get("env_vars") or {}
+        ocr_cloud = bool(current_deps.get("PIL") and current_deps.get("openai")
+                         and env_vars.get("OPENAI_API_KEY"))
+        ocr_ready = bool(current_deps.get("PIL") and (current_deps.get("paddleocr") or ocr_cloud))
+        ocr_missing = []
+        if not current_deps.get("PIL"):
+            ocr_missing.append("PIL")
+        if not ocr_ready:
+            ocr_missing.append("paddleocr")
+        libreoffice_ready = bool(report.get("libreoffice"))
+        sys311_playwright = bool(py311 and sys311_deps.get("playwright"))
+        pdf_export_ready = libreoffice_ready or sys311_playwright
+        pdf_export_missing = [] if pdf_export_ready else ["LibreOffice or system_py311 playwright"]
+        report["capabilities"] = {
+            "core_draft_preview_audit": capability(report.get("skill_dir") is not None, []),
+            "docx_export": capability(
+                not missing_for(("docx",)), missing_for(("docx",)),
+                "Word 导出走 python-docx；node_docx 只是旧 CLI 自检项。"),
+            "public_search_and_crawl": capability(
+                not missing_for(("requests", "bs4", "lxml")),
+                missing_for(("requests", "bs4", "lxml"))),
+            "pdf_parse": capability(
+                not missing_for(("fitz", "pdfplumber")),
+                missing_for(("fitz", "pdfplumber")),
+                "ready 表示可解析带文本层的 PDF；扫描页另需 paddleocr。"),
+            "image_ocr": capability(
+                ocr_ready, ocr_missing,
+                "默认用本地 PaddleOCR；缺本地依赖时仅在用户同意并配置 OPENAI_API_KEY 后可用 gpt_fallback=True。"),
+            "pdf_export": capability(
+                pdf_export_ready, pdf_export_missing,
+                "有 LibreOffice 或系统 Python 3.11 能 import playwright 即记为 ready；未探测 Chromium 二进制。"),
+        }
+        report["ok"] = bool(py_default)
+        report["ok_scope"] = "basic_runtime_only"
+        report["readiness_note"] = (
+            "ok 只表示内置 MCP 基础运行时可用，不代表可选依赖已经齐全；"
+            "capabilities.ready 汇总当前解释器的 import 探测结果（不是端到端实测）。")
         return report
     except Exception as e:  # noqa: BLE001
         return _missing(e)
@@ -706,25 +775,248 @@ TOOL_NAMES = [name for name, _ in TOOL_DEFS]
 TOOL_COUNT = len(TOOL_DEFS)
 
 
+def _json_type(annotation) -> str:
+    """把函数类型注解映射为 JSON Schema 的 type（本文件只用内置标量类型）。"""
+    if annotation is inspect.Parameter.empty:
+        return "string"
+    name = annotation.strip() if isinstance(annotation, str) else getattr(annotation, "__name__", str(annotation))
+    return {"str": "string", "int": "integer", "bool": "boolean", "float": "number"}.get(name, "string")
+
+
+def tool_input_schema(fn) -> dict:
+    """从函数签名派生 MCP inputSchema（单一事实源，避免手写 schema 漂移）。"""
+    properties = {}
+    required = []
+    for p in inspect.signature(fn).parameters.values():
+        if p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD):
+            continue
+        spec = {"type": _json_type(p.annotation)}
+        if p.default is inspect.Parameter.empty:
+            required.append(p.name)
+        elif isinstance(p.default, (str, int, float, bool)):
+            spec["default"] = p.default
+        properties[p.name] = spec
+    schema = {"type": "object", "properties": properties, "additionalProperties": False}
+    if required:
+        schema["required"] = required
+    return schema
+
+
+def tool_definition(name: str, fn) -> dict:
+    """单条 tools/list 条目：名称、完整说明和输入 schema。"""
+    return {
+        "name": name,
+        "description": (fn.__doc__ or name).strip(),
+        "inputSchema": tool_input_schema(fn),
+    }
+
+
+def list_tool_definitions() -> list:
+    """所有可发现工具的 MCP 定义。"""
+    return [tool_definition(name, fn) for name, fn in TOOL_DEFS]
+
+
+TOOL_BY_NAME = dict(TOOL_DEFS)
+
+
+class ToolArgumentError(ValueError):
+    """tools/call 的参数不合签名时抛出（属于协议层 Invalid Params）。"""
+
+
+def _validate_arguments(name: str, arguments) -> dict:
+    """严格校验参数名/缺失项/JSON 标量类型，避免把错误参数静默喂给工具。"""
+    if arguments is None:
+        arguments = {}
+    if not isinstance(arguments, dict):
+        raise ToolArgumentError("arguments must be a JSON object")
+    fn = TOOL_BY_NAME[name]
+    schema = tool_input_schema(fn)
+    props = schema["properties"]
+    unknown = sorted(set(arguments) - set(props))
+    if unknown:
+        raise ToolArgumentError(f"unknown argument(s): {', '.join(unknown)}")
+    missing = [k for k in schema.get("required", []) if k not in arguments]
+    if missing:
+        raise ToolArgumentError(f"missing required argument(s): {', '.join(missing)}")
+    clean = {}
+    for key, value in arguments.items():
+        expected = props[key]["type"]
+        ok = True
+        if expected == "string":
+            ok = isinstance(value, str)
+        elif expected == "integer":
+            ok = isinstance(value, int) and not isinstance(value, bool)
+        elif expected == "boolean":
+            ok = isinstance(value, bool)
+        elif expected == "number":
+            ok = isinstance(value, (int, float)) and not isinstance(value, bool)
+        if not ok:
+            raise ToolArgumentError(f"argument {key!r} must be of type {expected}")
+        clean[key] = value
+    return clean
+
+
+def call_tool(name: str, arguments=None):
+    """按名称调用一个已注册工具，返回 (结构化结果, 是否工具级失败)。
+
+    参数形状错误由调用方转为 JSON-RPC -32602；工具内部的业务/依赖错误则作为
+    isError: true 的 CallToolResult 返回，模型可读到 error 并据此重试。
+    """
+    if name not in TOOL_BY_NAME:
+        raise KeyError(name)
+    clean = _validate_arguments(name, arguments)
+    fn = TOOL_BY_NAME[name]
+    try:
+        with _silent():
+            result = fn(**clean)
+    except Exception as e:  # noqa: BLE001 - 工具失败也必须回一个结构化结果
+        result = {"ok": False, "error": _redact(e)}
+    if not isinstance(result, dict):
+        result = {"ok": True, "result": result}
+    is_error = result.get("ok") is False or bool(result.get("error"))
+    return result, is_error
+
+
+# ---------------------------------------------------------------------------
+# 内置 stdio MCP（JSON-RPC 2.0，换行分隔）。不依赖 mcp SDK，装好插件即可用。
+# ---------------------------------------------------------------------------
+PROTOCOL_VERSION = "2025-06-18"
+SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
+SERVER_INSTRUCTIONS = (
+    "Announcement & Contract Generator (announcement-skill): draft announcements, disclosures, "
+    "official documents and contracts from 93 local templates; search public sources; parse "
+    "PDF/image documents; run deterministic compliance audits, six-dimension contract risk "
+    "analysis and clause comparison; manage templates. Start with check_environment, then "
+    "list_announcement_templates / list_contract_templates to find template_id. Core generation "
+    "and auditing work offline without an API key; OCR, PDF conversion, search and DOCX export "
+    "may need optional local dependencies and return an actionable error when missing. Output is "
+    "a reviewable draft, not legal advice. 中文：先调用 check_environment，再按需调用模板、审核、"
+    "对比等工具；核心流程免 API Key，缺少可选依赖时结果里会说明安装方法。"
+)
+
+
+def _rpc_error(msg_id, code: int, message: str) -> dict:
+    return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": str(message)}}
+
+
+def _rpc_result(msg_id, result: dict) -> dict:
+    return {"jsonrpc": "2.0", "id": msg_id, "result": result}
+
+
+def _initialize_result(params: dict) -> dict:
+    requested = params.get("protocolVersion") if isinstance(params, dict) else None
+    version = requested if isinstance(requested, str) and requested in SUPPORTED_PROTOCOL_VERSIONS else PROTOCOL_VERSION
+    return {
+        "protocolVersion": version,
+        "capabilities": {"tools": {"listChanged": False}},
+        "serverInfo": {"name": "announcement-skill", "version": VERSION},
+        "instructions": SERVER_INSTRUCTIONS,
+    }
+
+
+def handle_message(message):
+    """处理一条 JSON-RPC 消息；通知返回 None（stdio 上永不回应通知）。"""
+    if not isinstance(message, dict) or message.get("jsonrpc") != "2.0":
+        return _rpc_error(None, -32600, "Invalid Request: expected JSON-RPC 2.0 object")
+    msg_id = message.get("id")
+    has_id = "id" in message
+    method = message.get("method")
+    if not isinstance(method, str):
+        # 客户端对服务端请求的响应（本服务不发请求），忽略即可。
+        return None if not has_id else _rpc_error(msg_id, -32600, "Invalid Request: missing method")
+    if not has_id:
+        return None  # notifications/initialized、notifications/cancelled 等无需回应
+
+    params = message.get("params")
+    if params is None:
+        params = {}
+    if not isinstance(params, dict):
+        return _rpc_error(msg_id, -32602, "Invalid params: must be an object")
+
+    if method == "initialize":
+        return _rpc_result(msg_id, _initialize_result(params))
+    if method == "ping":
+        return _rpc_result(msg_id, {})
+    if method == "tools/list":
+        return _rpc_result(msg_id, {"tools": list_tool_definitions()})
+    if method == "tools/call":
+        name = params.get("name")
+        if not isinstance(name, str) or name not in TOOL_BY_NAME:
+            return _rpc_error(msg_id, -32602, f"Unknown tool: {name}")
+        try:
+            result, is_error = call_tool(name, params.get("arguments"))
+        except ToolArgumentError as e:
+            return _rpc_error(msg_id, -32602, f"Invalid arguments: {e}")
+        return _rpc_result(msg_id, {
+            "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, default=str)}],
+            "structuredContent": result,
+            "isError": bool(is_error),
+        })
+    if method in ("resources/list", "resources/templates/list"):
+        return _rpc_result(msg_id, {"resources": []} if method == "resources/list" else {"resourceTemplates": []})
+    if method == "prompts/list":
+        return _rpc_result(msg_id, {"prompts": []})
+    return _rpc_error(msg_id, -32601, f"Method not found: {method}")
+
+
+def serve_stdio(stream_in=None, stream_out=None) -> int:
+    """读换行分隔的 JSON-RPC 消息并逐条回应，直到 stdin EOF。"""
+    stream_in = stream_in if stream_in is not None else sys.stdin.buffer
+    stream_out = stream_out if stream_out is not None else sys.stdout.buffer
+    while True:
+        raw = stream_in.readline()
+        if not raw:
+            return 0
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8", errors="replace")
+        raw = raw.lstrip("\ufeff")  # Windows 管道可能带 BOM
+        if not raw.strip():
+            continue
+        try:
+            message = json.loads(raw)
+        except json.JSONDecodeError as e:
+            response = _rpc_error(None, -32700, f"Parse error: {e}")
+        else:
+            try:
+                response = handle_message(message)
+            except Exception as e:  # noqa: BLE001 - 协议循环不可因单条消息倒下
+                response = _rpc_error(message.get("id") if isinstance(message, dict) else None,
+                                      -32603, f"Internal error: {_redact(e)}")
+        if response is not None:
+            stream_out.write((json.dumps(response, ensure_ascii=False, default=str) + "\n").encode("utf-8"))
+            stream_out.flush()
+
+
+def _mcp_sdk_server_class():
+    """mcp 2.x 把 FastMCP 改名为 MCPServer；1.x 仍用 FastMCP。两者都兼容。"""
+    try:
+        from mcp.server.mcpserver import MCPServer
+        return MCPServer
+    except Exception:
+        from mcp.server.fastmcp import FastMCP
+        return FastMCP
+
+
 def build_server():
-    """创建并返回已注册全部工具的 FastMCP server。mcp 包缺失时抛 ImportError。"""
-    from mcp.server.fastmcp import FastMCP
-    server = FastMCP("announcement-skill")
+    """可选 SDK 路径：创建已注册全部工具的 MCP server（需要 pip install mcp）。"""
+    server_class = _mcp_sdk_server_class()
+    server = server_class("announcement-skill")
     for name, fn in TOOL_DEFS:
-        server.add_tool(fn, name=name, description=(fn.__doc__ or name).strip().splitlines()[0])
+        server.add_tool(fn, name=name, description=(fn.__doc__ or name).strip())
     return server
 
 
 def self_check() -> dict:
-    """不依赖 mcp 包的自检：工具数量、底层能力模块可导入性、核心脚本依赖可用性。"""
+    """不依赖 mcp 包的自检：工具数量、底层能力模块可导入性、SDK 可用性。"""
     result = {"version": VERSION, "tool_count": TOOL_COUNT, "tools": TOOL_NAMES,
-              "mcp_available": False, "module_import": {}}
+              "transport": "stdio", "protocol": PROTOCOL_VERSION,
+              "server_mode": "builtin", "mcp_available": False, "module_import": {}}
     try:
-        import mcp  # noqa: F401
-        from mcp.server.fastmcp import FastMCP  # noqa: F401
+        server_class = _mcp_sdk_server_class()
         result["mcp_available"] = True
-    except ImportError:
-        result["mcp_available"] = False
+        result["mcp_sdk"] = server_class.__name__
+    except Exception as e:  # noqa: BLE001
+        result["mcp_error"] = _redact(e)
     for mod in ("chat_generate", "chat_generate_contract", "contract_diff",
                 "contract_risk_analysis", "audit_document", "text_quality",
                 "audit_contract", "audit_announcement", "custom_rules",
@@ -742,21 +1034,30 @@ def self_check() -> dict:
 
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in ("check", "--check", "-c"):
+    command = argv[0] if argv else "serve"
+    if command in ("check", "--check", "-c"):
         print(json.dumps(self_check(), ensure_ascii=False, indent=2))
         return 0
-    try:
-        server = build_server()
-    except ImportError:
-        print("需要 mcp 包：pip install mcp", file=sys.stderr)
-        print(json.dumps(self_check(), ensure_ascii=False, indent=2))
-        return 2
-    server.run()  # stdio transport
-    return 0
+    if command in ("--version", "-V"):
+        print(VERSION)
+        return 0
+    if command in ("serve", "stdio", "mcp"):
+        return serve_stdio()
+    if command in ("--sdk", "sdk"):
+        try:
+            server = build_server()
+        except Exception as e:  # noqa: BLE001
+            print(f"MCP SDK 启动失败（内置模式不需要 SDK）：{_redact(e)}", file=sys.stderr)
+            return 2
+        server.run(transport="stdio")
+        return 0
+    print("用法: python scripts/mcp_server.py [serve|check|--sdk|--version]", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 # ---------------------------------------------------------------- 决策块
 # LOGGING_AND_COMMENTS_DECISIONS:

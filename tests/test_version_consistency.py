@@ -23,6 +23,8 @@ SCRIPTS = ROOT / "scripts"
 REFS = ROOT / "references"
 BANNED_SUFFIXES = {".pyc", ".pyo", ".pyd", ".so", ".dll", ".png", ".jpg", ".jpeg",
                    ".gif", ".ico", ".svg", ".db", ".sqlite3", ".exe", ".whl"}
+# DSH bundle 只允许这三份固定配图；其余内容型二进制仍禁入源码。
+DSH_ARTWORK = {"icon.svg", "docs/preview.svg", "assets/store-icon.png", "assets/cover.png"}
 
 
 def _read(p: Path) -> str:
@@ -164,10 +166,10 @@ class TestDistributionHygiene:
         """内容型二进制一律禁止。.pyc/__pycache__ 属跑测试的可再生缓存，
         由 build_skill_zip.py 在打包前清理，不在此列。"""
         content_binaries = BANNED_SUFFIXES - {".pyc", ".pyo"}
-        # README 的功能配图是唯一豁免的文档资产；其余内容二进制仍然禁止。
-        hits = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
+        # README 功能配图与 DSH 公告插件配图属审核过的文档资产；其余内容二进制仍然禁止。
+        hits = [str(p.relative_to(ROOT)).replace("\\", "/") for p in ROOT.rglob("*")
                 if p.is_file() and p.suffix.lower() in content_binaries
-                and p.relative_to(ROOT).as_posix() != "assets/cover.png"]
+                and str(p.relative_to(ROOT)).replace("\\", "/") not in DSH_ARTWORK]
         assert not hits, f"源目录存在平台禁止的内容文件：{hits}"
 
     def test_no_hook_state_dirs(self):
