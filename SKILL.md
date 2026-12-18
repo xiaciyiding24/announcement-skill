@@ -15,6 +15,8 @@ examples_en:
 description_zh: "面向各类机构的公告、披露、公文、合同一体化生成与合规管理工具。默认免 API Key：本地模板生成（93 套公告模板、25 类机构）、公开源公告搜索、PDF 与图片本地解析入库、确定性合规审核（措辞、逻辑、格式三引擎）、合同生成与审核、六维风险分析、条款对比、模板库管理、压缩包批量导入，另以 stdio MCP Server 暴露 28 个工具供 agent 直接调用。"
 description_en: "Institution-wide tool for generating, searching, parsing, reviewing and managing announcements, disclosures, official documents and contracts. The core flow needs no API key: local template generation (93 announcement templates across 25 institution categories), public-source search, offline PDF and image parsing, deterministic compliance review, contract generation with six-dimension risk analysis and clause diffing, template library management and zip batch import, plus a stdio MCP Server exposing 28 tools."
 description: "面向各类机构的公告、披露、公文、合同一体化生成与合规管理工具，默认免 API Key。核心能力：本地模板生成（93 套公告模板、25 类机构）、公开源公告搜索、PDF 与图片本地解析入库、确定性合规审核（措辞、逻辑、格式三引擎）、合同生成、合同审核、六维风险分析、条款对比、模板库管理、压缩包批量导入、Word 与 PDF 排版导出，并以 stdio MCP Server 暴露 28 个工具。当用户需要起草或审核公告、公文、红头文件、信息披露、年报、季报、半年报、业绩预告、董事会决议、股东大会通知、分红派息、招股或募集说明书、基金报告、基金经理变更、政府公告、人事任免、招生简章、司法或拍卖公告、评级报告，或需要采购、销售、服务、劳动、借款、担保、租赁等合同的生成、审核、风险审查与条款比对时使用。"
+license: MIT
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 
 # 公告技能 v1.5.1
