@@ -39,10 +39,10 @@ SKILL_MD = ROOT / "SKILL.md"
 PY = sys.executable
 
 ALLOWED_DIRS = ("scripts", "templates", "rules", "references", "presets", "fonts")
-ROOT_FILES = ("SKILL.md", "package.json", "pyproject.toml", "requirements.txt", "setup.sh")
+ROOT_FILES = ("SKILL.md", "package.json", "pyproject.toml", "requirements.txt", "setup.sh", "LICENSE")
 DEV_ONLY = ("build_skill_zip.py", "build_expert_package.py", "make_avatar.py",
             "clean.py", "README.md", "CHANGELOG.md", ".gitignore", "pytest.ini",
-            "cordis.patch.yml", "icon.svg")
+            "cordis.patch.yml", "icon.svg", ".gitattributes")
 # DSH bundle 的目录与资产不进入旧 WorkBuddy 上传 zip。
 DEV_ONLY_DIRS = ("agents", ".codebuddy-plugin", "avatars", "skills", "_avatar_assets",
                  "docs", "locale", "skill", "assets")
