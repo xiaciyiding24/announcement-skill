@@ -74,7 +74,7 @@ references/   # 方法论文档
 
 ## License
 
-MIT
+MIT License © 2026 xiaciyiding24 · 可自由使用、复制、修改、合并、发布、分发、再许可及销售，须保留版权与许可声明。见 [LICENSE](LICENSE)。
 ## English
 
 **Announcement & contract generator with compliance management (v1.5.1).** One tool for institutional announcements, disclosures, official documents and contracts: 93 announcement templates × 25 institution types, public-source announcement search, local PDF/image parsing, deterministic 3-engine compliance review (wording/logic/format), clause-level contract audit with replacement wording, six-dimension risk analysis, template-library management and a stdio MCP server exposing 28 tools. No API key required by default.
