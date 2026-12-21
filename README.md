@@ -8,6 +8,8 @@
 >
 > **English** · Announcement and contract generator: 93 templates across 25 institution types, three-engine compliance review, clause-level contract audit, 28 MCP tools, no API key
 
+**Start here / 从这里开始** · [⚡ Quickstart / 30 秒上手](#quickstart) · [English](#english) · [Download ZIP / 下载](https://github.com/xiaciyiding24/announcement-skill/releases/latest/download/announcement-skill.zip) · [All 29 Skills / 全部合集](https://github.com/xiaciyiding24/xiaciyiding24)
+
 **中文** · [English](#english)
 
 [![Listed on m8ven.ai](https://img.shields.io/badge/m8ven.ai-Listed-7c3aed?style=for-the-badge)](https://m8ven.ai/mcp/xiaciyiding24/announcement-skill)
@@ -113,6 +115,13 @@ git clone https://github.com/xiaciyiding24/announcement-skill.git
 - Disabling the plugin unregisters its MCP tools and guide. It does **not** delete exported files, source documents or existing template-library data.
 
 See [SKILL.md](SKILL.md) for detailed workflows and references, [the bundled DSH guide](skill/announcement-contract-toolkit/SKILL.md) for the concise operating checklist, and [references/changelog.md](references/changelog.md) for changes. Marketplace copy lives in [locale/zh.json](locale/zh.json) and [locale/en.json](locale/en.json); the marketplace detail image is [docs/preview.svg](docs/preview.svg), referenced from [docs/DETAIL.md](docs/DETAIL.md).
+
+
+
+## 使用边界 / Usage boundaries
+
+- **中文**：请先阅读 `SKILL.md` 与仓库内的 `references/`；核验输入、来源、假设与输出，再用于实际决策。涉及外部发送、提交、付款、投资或隐私数据时，最终操作由用户确认。
+- **English**: Read `SKILL.md` and the repository references first. Verify inputs, sources, assumptions and outputs before acting. For external messages, submissions, payments, investments or private data, the user should make the final decision.
 
 ## License
 
